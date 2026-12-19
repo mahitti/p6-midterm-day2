@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ติวสอบ ป.6 วันที่ 2 (ฉบับสั้น 150 ข้อ): วิทย์ · สังคม · อังกฤษ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8fafc, #0f172a);
+  --surface: light-dark(#ffffff, #1e293b);
+  --surface2: light-dark(#f1f5f9, #0f172a);
+  --ink: light-dark(#0f172a, #f1f5f9);
+  --mut: light-dark(#475569, #94a3b8);
+  --line: light-dark(#e2e8f0, #334155);
+  --ok: light-dark(#15803d, #4ade80);
+  --ok-bg: light-dark(#dcfce7, #14532d);
+  --no: light-dark(#dc2626, #f87171);
+  --no-bg: light-dark(#fee2e2, #7f1d1d);
+  --fix-bg: light-dark(#fff7ed, #431407);
+  --fix-bd: light-dark(#fb923c, #ea580c);
+  --fix-ink: light-dark(#9a3412, #fed7aa);
+  --c: #0f766e;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 Sarabun, system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, h4, .m { font-family: Mitr, Sarabun, sans-serif; font-weight: 500; line-height: 1.25; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(14px, 4vw, 28px); }
+
+/* Header / Hero */
+.hero {
+  background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+  color: #fff;
+  padding: clamp(20px, 3.5vw, 38px) 0 clamp(18px, 3vw, 28px);
+}
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.hero h1 { margin: 0 0 6px; font-size: clamp(24px, 3.8vw, 38px); }
+.hero p { margin: 0; color: #e0f2fe; max-width: 48em; font-size: 16px; }
+.hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pill-btn {
+  font: 500 14.5px Mitr, sans-serif;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,.35);
+  border-radius: 999px;
+  padding: 8px 15px;
+  cursor: pointer;
+  min-height: 40px;
+  transition: background .15s;
+}
+.pill-btn:hover { background: rgba(255,255,255,.28); }
+.pill-btn[aria-pressed="true"] { background: #fff; color: #0f172a; border-color: #fff; }
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.ov-card {
+  background: rgba(255,255,255,.14);
+  border: 1.5px solid rgba(255,255,255,.24);
+  border-radius: 14px;
+  padding: 12px 15px;
+  cursor: pointer;
+  text-align: left;
+  color: #fff;
+  transition: transform .15s, background .15s;
+}
+.ov-card:hover { background: rgba(255,255,255,.22); transform: translateY(-2px); }
+.ov-card.active { background: #fff; color: #0f172a; border-color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+.ov-card .ov-title { font: 600 18px Mitr, sans-serif; display: flex; justify-content: space-between; align-items: center; }
+.ov-card .ov-sub { font-size: 13.5px; opacity: .88; margin-top: 2px; }
+.ov-bar { height: 6px; border-radius: 999px; background: rgba(148,163,184,.35); margin-top: 8px; overflow: hidden; }
+.ov-bar i { display: block; height: 100%; width: 0; background: var(--c); transition: width .3s; }
+
+/* Sticky control bar */
+.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 10px rgba(0,0,0,.04);
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 0 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tab {
+  font: 500 16px Mitr, sans-serif;
+  border: 2px solid var(--line);
+  background: var(--surface2);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 42px;
+}
+.tab[aria-selected="true"] {
+  background: var(--c);
+  border-color: var(--c);
+  color: #fff;
+}
+
+.sbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0 12px;
+}
+.score-box { display: flex; align-items: center; gap: 12px; flex: 1 1 260px; }
+.score-num { font: 600 30px/1 Mitr, sans-serif; color: var(--c); min-width: 44px; }
+.score-meta { flex: 1; }
+.score-meta span { display: block; font-size: 14.5px; color: var(--mut); }
+.meter { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 4px; }
+.meter i { display: block; height: 100%; width: 0; background: var(--c); transition: width .3s; }
+
+.tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.tbtn {
+  font: 500 14px Mitr, sans-serif;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 13px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.tbtn:hover { border-color: var(--c); }
+.tbtn[aria-pressed="true"] { background: var(--c); color: #fff; border-color: var(--c); }
+
+.filts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 0 0 12px;
+}
+.fbtn {
+  font: 14px Sarabun, sans-serif;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 4px 12px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.fbtn[aria-pressed="true"] { background: var(--c); color: #fff; border-color: var(--c); font-weight: 600; }
+.fbtn.warn[aria-pressed="true"] { background: #ea580c; border-color: #ea580c; }
+
+/* Main quiz area */
+main { padding: 20px 0 48px; }
+.subj-head {
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.subj-head h2 { margin: 0; font-size: clamp(22px, 3vw, 30px); color: var(--c); }
+.subj-head p { margin: 0; color: var(--mut); font-size: 15px; }
+
+.qs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.q {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--c);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.03);
+}
+.q.right { border-color: var(--ok); border-top-color: var(--ok); }
+.q.wrong { border-color: var(--no); border-top-color: var(--no); }
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mut);
+  margin-bottom: 6px;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+}
+.badge-fix {
+  background: var(--fix-bg);
+  border-color: var(--fix-bd);
+  color: var(--fix-ink);
+  font-weight: 600;
+}
+.q h4 { margin: 4px 0 12px; font-size: 18px; font-family: Sarabun, sans-serif; font-weight: 700; line-height: 1.45; }
+
+/* Visuals & Passages */
+.visual { margin: 0 0 12px; display: flex; justify-content: center; }
+.illus { width: 100%; max-width: 380px; height: auto; border-radius: 12px; display: block; }
+.sign-svg { width: 112px; height: 112px; display: block; filter: drop-shadow(0 3px 6px rgba(0,0,0,.12)); }
+.passage {
+  background: var(--surface2);
+  border-left: 4px solid var(--c);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.qtable { width: 100%; overflow-x: auto; }
+.qtable table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--surface2); border-radius: 8px; overflow: hidden; }
+.qtable th, .qtable td { padding: 6px 10px; border: 1px solid var(--line); text-align: center; }
+.qtable th { background: color-mix(in srgb, var(--c) 14%, var(--surface2)); font-family: Mitr, sans-serif; font-weight: 500; }
+
+/* Choices */
+.ch { display: grid; gap: 8px; }
+.ch button {
+  text-align: left;
+  font: 16.5px/1.4 Sarabun, sans-serif;
+  border: 2px solid var(--line);
+  background: var(--surface2);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 10px 13px;
+  min-height: 46px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+.ch button:hover:not(:disabled) {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 8%, var(--surface));
+}
+.ch button:disabled { cursor: default; }
+.ch button.ok {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  color: var(--ink);
+  font-weight: 700;
+}
+.ch button.no {
+  border-color: var(--no);
+  background: var(--no-bg);
+  color: var(--ink);
+}
+
+/* Explanation */
+.ex-box {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  background: var(--surface2);
+  border-left: 4px solid var(--ok);
+}
+.q.wrong .ex-box { border-left-color: var(--no); }
+.ex-status { font: 600 15.5px Mitr, sans-serif; margin-bottom: 4px; }
+.q.right .ex-status { color: var(--ok); }
+.q.wrong .ex-status { color: var(--no); }
+.fix-note {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--fix-bg);
+  border: 1px solid var(--fix-bd);
+  color: var(--fix-ink);
+  font-size: 14.5px;
+}
+
+.done-card {
+  margin-top: 22px;
+  background: var(--surface);
+  border: 2px solid var(--c);
+  border-radius: 16px;
+  padding: 18px 22px;
+}
+.done-card h3 { margin: 0 0 6px; color: var(--c); font-size: 22px; }
+.empty-msg {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--mut);
+  background: var(--surface);
+  border: 1.5px dashed var(--line);
+  border-radius: 16px;
+}
+
+footer {
+  text-align: center;
+  color: var(--mut);
+  font-size: 14px;
+  padding: 20px 16px 36px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 860px) {
+  .qs { grid-template-columns: minmax(0, 1fr); }
+  .overview { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ov-card, .ch button, .meter i, .ov-bar i { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>ติวสอบ ป.6 วันที่ 2 — ฉบับสั้น (วิชาละ 50 ข้อ)</h1>
+        <p>คัดเน้นเฉพาะข้อสำคัญไม่ซ้ำกัน วิชาละ 50 ข้อ (รวม 150 ข้อ) พร้อมภาพประกอบ SVG ตรวจคำตอบทันทีและเฉลยละเอียดทุกข้อ</p>
+      </div>
+      <div class="hero-actions">
+        <a class="pill-btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">สลับไปฉบับเต็ม (218 ข้อ)</a>
+        <button class="pill-btn" id="themeBtn" type="button">โหมดกลางคืน</button>
+        <button class="pill-btn" id="resetAllBtn" type="button">ล้างคะแนนทั้งหมด</button>
+      </div>
+    </div>
+    <div class="overview" id="overview"></div>
+  </div>
+</header>
+
+<div class="sticky">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="เลือกวิชา" id="tabs"></div>
+    <div class="sbar" aria-live="polite">
+      <div class="score-box">
+        <span class="score-num" id="scoreNum">0</span>
+        <div class="score-meta">
+          <span id="scoreInfo">ถูก 0 · ตอบแล้ว 0 / 0 ข้อ</span>
+          <div class="meter"><i id="scoreBar"></i></div>
+        </div>
+      </div>
+      <div class="tools">
+        <button class="tbtn" id="shufBtn" type="button">สลับลำดับข้อ</button>
+        <button class="tbtn" id="resetSubjBtn" type="button">เริ่มวิชานี้ใหม่</button>
+      </div>
+    </div>
+    <div class="filts" id="filts"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="subj-head">
+    <h2 id="subjTitle"></h2>
+    <p id="subjDesc"></p>
+  </div>
+  <ol class="qs" id="qlist"></ol>
+  <div class="done-card" id="doneCard" hidden>
+    <h3>สรุปผลคะแนนวิชานี้</h3>
+    <p id="doneText" style="margin:0"></p>
+  </div>
+</main>
+
+<footer>
+  แบบฝึกหัดทบทวนสอบกลางภาค ป.6 · วิทยาศาสตร์ · สังคมศึกษา · ภาษาอังกฤษ
+</footer>
+
+<script>
+const SVGS = {"rock_cycle": "<svg viewBox=\"0 0 360 175\" class=\"illus\" role=\"img\" aria-label=\"แผนภาพวัฏจักรหิน\">\n  <defs><marker id=\"arw\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#0f766e\"/></marker></defs>\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"167\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#99f6e4\"/>\n  <rect x=\"130\" y=\"14\" width=\"100\" height=\"34\" rx=\"8\" fill=\"#dc2626\"/>\n  <text x=\"180\" y=\"36\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"13\" font-weight=\"700\">แมกมา / ลาวา</text>\n  <rect x=\"24\" y=\"114\" width=\"94\" height=\"38\" rx=\"8\" fill=\"#0f766e\"/>\n  <text x=\"71\" y=\"138\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"13\" font-weight=\"700\">หินอัคนี</text>\n  <rect x=\"133\" y=\"114\" width=\"94\" height=\"38\" rx=\"8\" fill=\"#d97706\"/>\n  <text x=\"180\" y=\"138\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"13\" font-weight=\"700\">หินตะกอน</text>\n  <rect x=\"242\" y=\"114\" width=\"94\" height=\"38\" rx=\"8\" fill=\"#7c3aed\"/>\n  <text x=\"289\" y=\"138\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"13\" font-weight=\"700\">หินแปร</text>\n  <path d=\"M130 34 Q68 42 68 108\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" marker-end=\"url(#arw)\"/>\n  <text x=\"58\" y=\"76\" font-size=\"11\" fill=\"#0f766e\">เย็นตัว</text>\n  <path d=\"M118 133 L129 133\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" marker-end=\"url(#arw)\"/>\n  <text x=\"123\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">ผุพัง ทับถม</text>\n  <path d=\"M227 133 L238 133\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" marker-end=\"url(#arw)\"/>\n  <text x=\"234\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">ความร้อน+ความดัน</text>\n  <path d=\"M292 114 Q292 42 234 34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" marker-end=\"url(#arw)\"/>\n  <text x=\"296\" y=\"76\" font-size=\"11\" fill=\"#dc2626\">หลอมเหลว</text>\n</svg>", "igneous_types": "<svg viewBox=\"0 0 360 155\" class=\"illus\" role=\"img\" aria-label=\"การเกิดหินอัคนีแทรกซอนและหินอัคนีพุ\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"147\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <rect x=\"4\" y=\"78\" width=\"352\" height=\"73\" rx=\"0\" fill=\"#d6d3d1\"/>\n  <path d=\"M100 78 L165 24 L195 24 L260 78 Z\" fill=\"#78716c\"/>\n  <path d=\"M172 24 L188 24 L205 148 L155 148 Z\" fill=\"#ef4444\"/>\n  <path d=\"M176 24 Q145 36 125 66\" fill=\"none\" stroke=\"#f97316\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <path d=\"M184 24 Q215 36 235 66\" fill=\"none\" stroke=\"#f97316\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <ellipse cx=\"115\" cy=\"118\" rx=\"34\" ry=\"18\" fill=\"#fca5a5\" stroke=\"#b91c1c\" stroke-width=\"2\"/>\n  <text x=\"115\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#7f1d1d\">เย็นช้า ใต้ผิวโลก</text>\n  <text x=\"72\" y=\"96\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">หินอัคนีแทรกซอน</text>\n  <text x=\"275\" y=\"48\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\">ลาวาเย็นเร็วบนผิวโลก</text>\n  <text x=\"275\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">(หินอัคนีพุ)</text>\n</svg>", "river_pebbles": "<svg viewBox=\"0 0 360 120\" class=\"illus\" role=\"img\" aria-label=\"ก้อนหินในลำธารน้ำไหลเชี่ยว\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"112\" rx=\"12\" fill=\"#ecfeff\" stroke=\"#a5f3fc\"/>\n  <path d=\"M16 42 Q80 28 140 42 T260 42 T344 42\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"3\"/>\n  <path d=\"M16 58 Q80 44 140 58 T260 58 T344 58\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n  <polygon points=\"38,94 56,74 78,80 72,102 46,104\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <text x=\"58\" y=\"114\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">ต้นน้ำ (เหลี่ยมคม)</text>\n  <text x=\"155\" y=\"92\" font-size=\"18\" fill=\"#0284c7\">→ น้ำพัดพา ขัดสี →</text>\n  <ellipse cx=\"290\" cy=\"88\" rx=\"22\" ry=\"15\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <ellipse cx=\"322\" cy=\"94\" rx=\"14\" ry=\"10\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <text x=\"302\" y=\"114\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0f766e\" font-weight=\"700\">กลมมน ผิวเรียบ</text>\n</svg>", "sep_sediment": "<svg viewBox=\"0 0 360 140\" class=\"illus\" role=\"img\" aria-label=\"การตกตะกอน รูป ก วางไว้ 5 นาที เป็น รูป ข\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"132\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <!-- Beaker A -->\n  <rect x=\"42\" y=\"34\" width=\"76\" height=\"72\" rx=\"6\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <circle cx=\"58\" cy=\"54\" r=\"3\" fill=\"#475569\"/><circle cx=\"76\" cy=\"64\" r=\"3\" fill=\"#475569\"/>\n  <circle cx=\"96\" cy=\"52\" r=\"3\" fill=\"#475569\"/><circle cx=\"66\" cy=\"82\" r=\"3\" fill=\"#475569\"/>\n  <circle cx=\"88\" cy=\"88\" r=\"3\" fill=\"#475569\"/><circle cx=\"102\" cy=\"74\" r=\"3\" fill=\"#475569\"/>\n  <text x=\"80\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">รูป ก (สารเนื้อผสม)</text>\n  <!-- Arrow -->\n  <text x=\"176\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">วางไว้ 5 นาที</text>\n  <path d=\"M136 72 L212 72\" stroke=\"#0f766e\" stroke-width=\"3\"/>\n  <polygon points=\"212,66 224,72 212,78\" fill=\"#0f766e\"/>\n  <!-- Beaker B -->\n  <rect x=\"236\" y=\"34\" width=\"76\" height=\"72\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <rect x=\"238\" y=\"88\" width=\"72\" height=\"16\" rx=\"3\" fill=\"#78716c\"/>\n  <text x=\"274\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">รูป ข</text>\n  <text x=\"318\" y=\"64\" font-size=\"11\" fill=\"#0284c7\" font-weight=\"700\">← ของเหลว A</text>\n  <text x=\"318\" y=\"99\" font-size=\"11\" fill=\"#78716c\" font-weight=\"700\">← ของแข็ง B</text>\n</svg>", "sep_methods": "<svg viewBox=\"0 0 360 115\" class=\"illus\" role=\"img\" aria-label=\"วิธีแยกสารเนื้อผสม 4 วิธีหลัก\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"107\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#99f6e4\"/>\n  <!-- Sifting -->\n  <g transform=\"translate(18,16)\">\n    <ellipse cx=\"36\" cy=\"24\" rx=\"28\" ry=\"10\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/>\n    <circle cx=\"28\" cy=\"48\" r=\"2.2\" fill=\"#b45309\"/><circle cx=\"36\" cy=\"54\" r=\"2.2\" fill=\"#b45309\"/><circle cx=\"44\" cy=\"46\" r=\"2.2\" fill=\"#b45309\"/>\n    <text x=\"36\" y=\"78\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">การร่อน</text>\n  </g>\n  <!-- Filtering -->\n  <g transform=\"translate(102,16)\">\n    <polygon points=\"14,14 58,14 40,42 32,42\" fill=\"#fff\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n    <rect x=\"22\" y=\"46\" width=\"28\" height=\"20\" rx=\"3\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/>\n    <text x=\"36\" y=\"78\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">การกรอง</text>\n  </g>\n  <!-- Magnet -->\n  <g transform=\"translate(186,16)\">\n    <path d=\"M22 44 L22 24 A14 14 0 0 1 50 24 L50 44\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"7\"/>\n    <rect x=\"18.5\" y=\"40\" width=\"7\" height=\"8\" fill=\"#94a3b8\"/>\n    <rect x=\"46.5\" y=\"40\" width=\"7\" height=\"8\" fill=\"#94a3b8\"/>\n    <circle cx=\"24\" cy=\"56\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"48\" cy=\"56\" r=\"2.5\" fill=\"#334155\"/>\n    <text x=\"36\" y=\"78\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">แม่เหล็กดึงดูด</text>\n  </g>\n  <!-- Evaporation -->\n  <g transform=\"translate(270,16)\">\n    <path d=\"M16 42 Q36 58 56 42 Z\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2\"/>\n    <path d=\"M28 34 Q31 24 28 16 M38 34 Q41 24 38 16 M48 34 Q51 24 48 16\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n    <path d=\"M32 62 Q36 52 40 62\" fill=\"#f97316\"/>\n    <text x=\"36\" y=\"78\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">ระเหยแห้ง/ระเหิด</text>\n  </g>\n</svg>", "sep_funnel": "<svg viewBox=\"0 0 360 130\" class=\"illus\" role=\"img\" aria-label=\"กรวยแยกของเหลวที่ไม่รวมเป็นเนื้อเดียวกัน\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"122\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#fde68a\"/>\n  <polygon points=\"130,20 190,20 165,78 155,78\" fill=\"#bae6fd\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <polygon points=\"136,20 184,20 176,46 144,46\" fill=\"#facc15\"/>\n  <rect x=\"157\" y=\"78\" width=\"6\" height=\"28\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <rect x=\"148\" y=\"84\" width=\"24\" height=\"6\" rx=\"2\" fill=\"#dc2626\"/>\n  <text x=\"210\" y=\"36\" font-size=\"12\" font-weight=\"700\" fill=\"#b45309\">← ชั้นบน (ความหนาแน่นน้อย เช่น น้ำมัน)</text>\n  <text x=\"210\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#0284c7\">← ชั้นล่าง (ความหนาแน่นมาก เช่น น้ำ)</text>\n  <text x=\"160\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">กรวยแยก (Separatory Funnel)</text>\n</svg>", "table_abcd": "<div class=\"qtable\"><table><thead><tr><th>ชนิดของสาร</th><th>การร่อนด้วยตะแกรง</th><th>การละลายในน้ำ</th></tr></thead><tbody><tr><td><b>A</b></td><td>ผ่าน</td><td>ละลาย</td></tr><tr><td><b>B</b></td><td>ไม่ผ่าน</td><td>ละลาย</td></tr><tr><td><b>C</b></td><td>ผ่าน</td><td>ไม่ละลาย</td></tr><tr><td><b>D</b></td><td>ไม่ผ่าน</td><td>ไม่ละลาย</td></tr></tbody></table></div>", "table_ab": "<div class=\"qtable\"><table><thead><tr><th>สารผสม</th><th>ส่วนประกอบ</th></tr></thead><tbody><tr><td><b>สารผสม A</b></td><td>ของแข็ง + ของเหลว</td></tr><tr><td><b>สารผสม B</b></td><td>ของแข็ง + ของแข็ง</td></tr></tbody></table></div>", "rattanakosin_map": "<svg viewBox=\"0 0 360 155\" class=\"illus\" role=\"img\" aria-label=\"แผนผังการย้ายราชธานีจากฝั่งธนบุรีมาฝั่งรัตนโกสินทร์\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"147\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#fcd34d\"/>\n  <path d=\"M168 4 Q126 78 188 151\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"34\"/>\n  <text x=\"162\" y=\"82\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0369a1\" transform=\"rotate(-78 162 82)\">แม่น้ำเจ้าพระยา</text>\n  <rect x=\"20\" y=\"26\" width=\"110\" height=\"86\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#f87171\" stroke-width=\"2\"/>\n  <text x=\"75\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#b91c1c\">ฝั่งธนบุรี (ตะวันตก)</text>\n  <text x=\"75\" y=\"68\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">• เมืองอกแตก</text>\n  <text x=\"75\" y=\"84\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">• ขนาบด้วยวัด 2 ด้าน</text>\n  <text x=\"75\" y=\"100\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">• น้ำกัดเซาะตลิ่ง</text>\n  <rect x=\"216\" y=\"26\" width=\"126\" height=\"86\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#34d399\" stroke-width=\"2\"/>\n  <text x=\"279\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#047857\">ฝั่งรัตนโกสินทร์ (ตะวันออก)</text>\n  <text x=\"279\" y=\"68\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">• ที่ราบลุ่มกว้าง ขยายเมืองได้</text>\n  <text x=\"279\" y=\"84\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">• แม่น้ำเป็นปราการธรรมชาติ</text>\n  <text x=\"279\" y=\"100\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">• ค้าขายทางน้ำสะดวก</text>\n  <path d=\"M132 126 L210 126\" stroke=\"#b45309\" stroke-width=\"3\"/>\n  <polygon points=\"210,120 222,126 210,132\" fill=\"#b45309\"/>\n  <text x=\"176\" y=\"143\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b45309\">ย้ายราชธานี 21 เม.ย. 2325 (ร.1)</text>\n</svg>", "chatusadom": "<svg viewBox=\"0 0 360 135\" class=\"illus\" role=\"img\" aria-label=\"แผนผังการปกครองส่วนกลางสมัยรัตนโกสินทร์ตอนต้น\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"127\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#fde68a\"/>\n  <rect x=\"110\" y=\"12\" width=\"140\" height=\"28\" rx=\"7\" fill=\"#b45309\"/>\n  <text x=\"180\" y=\"31\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\" font-weight=\"700\">พระมหากษัตริย์</text>\n  <line x1=\"180\" y1=\"40\" x2=\"180\" y2=\"54\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <line x1=\"90\" y1=\"54\" x2=\"270\" y2=\"54\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <rect x=\"26\" y=\"54\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"90\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">สมุหนายก (พลเรือน)</text>\n  <rect x=\"206\" y=\"54\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"270\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">สมุหพระกลาโหม (ทหาร)</text>\n  <rect x=\"26\" y=\"96\" width=\"308\" height=\"26\" rx=\"6\" fill=\"#fff\" stroke=\"#d97706\"/>\n  <text x=\"180\" y=\"113\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#78350f\">จตุสดมภ์ 4 กรม: กรมเวียง · กรมวัง · กรมคลัง · กรมนา</text>\n</svg>", "sakdina": "<svg viewBox=\"0 0 360 140\" class=\"illus\" role=\"img\" aria-label=\"โครงสร้างชนชั้นระบบศักดินา 5 ระดับ\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"132\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#fde68a\"/>\n  <polygon points=\"150,14 210,14 230,36 130,36\" fill=\"#b45309\"/>\n  <text x=\"180\" y=\"30\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11.5\" font-weight=\"700\">1. พระมหากษัตริย์</text>\n  <polygon points=\"130,39 230,39 250,61 110,61\" fill=\"#d97706\"/>\n  <text x=\"180\" y=\"55\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11.5\" font-weight=\"700\">2. เชื้อพระวงศ์</text>\n  <polygon points=\"110,64 250,64 270,86 90,86\" fill=\"#f59e0b\"/>\n  <text x=\"180\" y=\"80\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11.5\" font-weight=\"700\">3. ขุนนาง</text>\n  <polygon points=\"90,89 270,89 296,115 64,115\" fill=\"#fcd34d\"/>\n  <text x=\"180\" y=\"106\" text-anchor=\"middle\" fill=\"#78350f\" font-size=\"11.5\" font-weight=\"700\">4–5. ไพร่ (สามัญชน) และ ทาส</text>\n  <rect x=\"278\" y=\"24\" width=\"68\" height=\"44\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n  <text x=\"312\" y=\"44\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#92400e\">พระสงฆ์</text>\n  <text x=\"312\" y=\"59\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#78350f\">(ชนชั้นพิเศษ)</text>\n</svg>", "sasanapiti": "<svg viewBox=\"0 0 360 112\" class=\"illus\" role=\"img\" aria-label=\"ศาสนพิธี 4 ประเภท\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"104\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#fde68a\"/>\n  <rect x=\"14\" y=\"18\" width=\"78\" height=\"76\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"53\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">1. บุญพิธี</text>\n  <text x=\"53\" y=\"60\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">ทำบุญวันเกิด</text>\n  <text x=\"53\" y=\"75\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">ขึ้นบ้านใหม่</text>\n  <rect x=\"98\" y=\"18\" width=\"78\" height=\"76\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/>\n  <text x=\"137\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#9a3412\">2. กุศลพิธี</text>\n  <text x=\"137\" y=\"60\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">พุทธมามกะ</text>\n  <text x=\"137\" y=\"75\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">รักษาศีล บวช</text>\n  <rect x=\"182\" y=\"18\" width=\"78\" height=\"76\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <text x=\"221\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#166534\">3. ทานพิธี</text>\n  <text x=\"221\" y=\"60\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">สังฆทาน กฐิน</text>\n  <text x=\"221\" y=\"75\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">ทอดผ้าป่า</text>\n  <rect x=\"266\" y=\"18\" width=\"80\" height=\"76\" rx=\"8\" fill=\"#e0e7ff\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/>\n  <text x=\"306\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#3730a3\">4. ปกิณกะพิธี</text>\n  <text x=\"306\" y=\"60\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">อาราธนาศีล</text>\n  <text x=\"306\" y=\"75\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">ประเคน จุดธูป</text>\n</svg>", "sign_info": "<svg viewBox=\"0 0 110 110\" class=\"sign-svg\" role=\"img\" aria-label=\"Information sign\">\n  <circle cx=\"55\" cy=\"55\" r=\"46\" fill=\"#2563eb\"/>\n  <circle cx=\"55\" cy=\"31\" r=\"7\" fill=\"#fff\"/>\n  <rect x=\"48\" y=\"45\" width=\"14\" height=\"38\" rx=\"4\" fill=\"#fff\"/>\n</svg>", "sign_pedestrian": "<svg viewBox=\"0 0 110 110\" class=\"sign-svg\" role=\"img\" aria-label=\"Pedestrian crossing sign\">\n  <polygon points=\"55,10 100,94 10,94\" fill=\"#facc15\" stroke=\"#dc2626\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n  <circle cx=\"55\" cy=\"40\" r=\"6\" fill=\"#111827\"/>\n  <path d=\"M55 48 L55 66 M55 52 L44 62 M55 52 L66 60 M55 66 L46 82 M55 66 L64 82\" stroke=\"#111827\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <line x1=\"30\" y1=\"86\" x2=\"80\" y2=\"86\" stroke=\"#111827\" stroke-width=\"4\" stroke-dasharray=\"8 6\"/>\n</svg>", "sign_nofood": "<svg viewBox=\"0 0 110 110\" class=\"sign-svg\" role=\"img\" aria-label=\"No food or drink sign\">\n  <circle cx=\"55\" cy=\"55\" r=\"44\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"9\"/>\n  <rect x=\"33\" y=\"40\" width=\"16\" height=\"32\" rx=\"2\" fill=\"#1e293b\"/>\n  <line x1=\"41\" y1=\"30\" x2=\"45\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n  <path d=\"M56 54 Q68 42 80 54 Z\" fill=\"#1e293b\"/>\n  <rect x=\"55\" y=\"56\" width=\"26\" height=\"6\" rx=\"2\" fill=\"#1e293b\"/>\n  <rect x=\"56\" y=\"64\" width=\"24\" height=\"8\" rx=\"3\" fill=\"#1e293b\"/>\n  <line x1=\"25\" y1=\"25\" x2=\"85\" y2=\"85\" stroke=\"#dc2626\" stroke-width=\"9\"/>\n</svg>", "sign_speed50": "<svg viewBox=\"0 0 110 110\" class=\"sign-svg\" role=\"img\" aria-label=\"Speed limit 50 sign\">\n  <circle cx=\"55\" cy=\"55\" r=\"44\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"10\"/>\n  <text x=\"55\" y=\"70\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"800\" fill=\"#111827\" font-family=\"sans-serif\">50</text>\n</svg>", "sign_disabled": "<svg viewBox=\"0 0 110 110\" class=\"sign-svg\" role=\"img\" aria-label=\"Disabled wheelchair access sign\">\n  <rect x=\"10\" y=\"10\" width=\"90\" height=\"90\" rx=\"14\" fill=\"#2563eb\"/>\n  <circle cx=\"54\" cy=\"30\" r=\"7\" fill=\"#fff\"/>\n  <path d=\"M52 40 L52 62 L72 62 L78 79\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M48 54 A17 17 0 1 0 68 72\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6.5\" stroke-linecap=\"round\"/>\n</svg>", "sign_noparking": "<svg viewBox=\"0 0 110 110\" class=\"sign-svg\" role=\"img\" aria-label=\"No parking sign\">\n  <circle cx=\"55\" cy=\"55\" r=\"44\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"9\"/>\n  <text x=\"55\" y=\"74\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"800\" fill=\"#111827\" font-family=\"sans-serif\">P</text>\n  <line x1=\"25\" y1=\"25\" x2=\"85\" y2=\"85\" stroke=\"#dc2626\" stroke-width=\"9\"/>\n</svg>", "sign_nophoto": "<svg viewBox=\"0 0 110 110\" class=\"sign-svg\" role=\"img\" aria-label=\"No photography sign\">\n  <circle cx=\"55\" cy=\"55\" r=\"44\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"9\"/>\n  <rect x=\"30\" y=\"40\" width=\"50\" height=\"32\" rx=\"5\" fill=\"#111827\"/>\n  <rect x=\"42\" y=\"33\" width=\"18\" height=\"9\" rx=\"2\" fill=\"#111827\"/>\n  <circle cx=\"55\" cy=\"56\" r=\"10\" fill=\"#fff\"/>\n  <circle cx=\"55\" cy=\"56\" r=\"6\" fill=\"#111827\"/>\n  <line x1=\"25\" y1=\"25\" x2=\"85\" y2=\"85\" stroke=\"#dc2626\" stroke-width=\"9\"/>\n</svg>", "sign_roadwork": "<svg viewBox=\"0 0 110 110\" class=\"sign-svg\" role=\"img\" aria-label=\"Road work / Construction sign\">\n  <polygon points=\"55,10 100,94 10,94\" fill=\"#facc15\" stroke=\"#dc2626\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n  <circle cx=\"58\" cy=\"40\" r=\"6\" fill=\"#111827\"/>\n  <path d=\"M56 48 L48 64 L40 82 M56 48 L64 66 L68 82 M54 52 L40 62\" stroke=\"#111827\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <line x1=\"36\" y1=\"58\" x2=\"52\" y2=\"82\" stroke=\"#111827\" stroke-width=\"4\"/>\n  <path d=\"M24 84 Q34 68 46 84 Z\" fill=\"#111827\"/>\n</svg>", "sign_fireexit": "<svg viewBox=\"0 0 110 110\" class=\"sign-svg\" role=\"img\" aria-label=\"Fire exit sign\">\n  <rect x=\"8\" y=\"18\" width=\"94\" height=\"74\" rx=\"10\" fill=\"#15803d\"/>\n  <rect x=\"64\" y=\"28\" width=\"26\" height=\"54\" rx=\"3\" fill=\"#fff\"/>\n  <circle cx=\"44\" cy=\"36\" r=\"6\" fill=\"#fff\"/>\n  <path d=\"M44 44 L40 60 L28 74 M40 60 L54 74 M42 48 L56 46 M42 48 L30 56\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>", "sign_poison": "<svg viewBox=\"0 0 110 110\" class=\"sign-svg\" role=\"img\" aria-label=\"Poison sign\">\n  <polygon points=\"55,10 100,94 10,94\" fill=\"#facc15\" stroke=\"#111827\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n  <circle cx=\"55\" cy=\"52\" r=\"14\" fill=\"#111827\"/>\n  <circle cx=\"49\" cy=\"50\" r=\"3.2\" fill=\"#facc15\"/><circle cx=\"61\" cy=\"50\" r=\"3.2\" fill=\"#facc15\"/>\n  <rect x=\"49\" y=\"61\" width=\"12\" height=\"7\" rx=\"2\" fill=\"#111827\"/>\n  <line x1=\"36\" y1=\"74\" x2=\"74\" y2=\"84\" stroke=\"#111827\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <line x1=\"74\" y1=\"74\" x2=\"36\" y2=\"84\" stroke=\"#111827\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n</svg>", "sign_danger": "<svg viewBox=\"0 0 110 110\" class=\"sign-svg\" role=\"img\" aria-label=\"Danger warning sign\">\n  <polygon points=\"55,10 100,94 10,94\" fill=\"#facc15\" stroke=\"#111827\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n  <rect x=\"50\" y=\"34\" width=\"10\" height=\"32\" rx=\"4\" fill=\"#111827\"/>\n  <circle cx=\"55\" cy=\"78\" r=\"6\" fill=\"#111827\"/>\n</svg>", "sign_toilet": "<svg viewBox=\"0 0 110 110\" class=\"sign-svg\" role=\"img\" aria-label=\"Toilet restroom sign\">\n  <rect x=\"10\" y=\"14\" width=\"90\" height=\"82\" rx=\"12\" fill=\"#1e3a8a\"/>\n  <circle cx=\"34\" cy=\"34\" r=\"6\" fill=\"#fff\"/>\n  <rect x=\"27\" y=\"43\" width=\"14\" height=\"22\" rx=\"3\" fill=\"#fff\"/>\n  <rect x=\"28\" y=\"65\" width=\"5\" height=\"16\" fill=\"#fff\"/><rect x=\"35\" y=\"65\" width=\"5\" height=\"16\" fill=\"#fff\"/>\n  <line x1=\"55\" y1=\"26\" x2=\"55\" y2=\"84\" stroke=\"#93c5fd\" stroke-width=\"3\"/>\n  <circle cx=\"76\" cy=\"34\" r=\"6\" fill=\"#fff\"/>\n  <polygon points=\"76,42 64,68 88,68\" fill=\"#fff\"/>\n  <rect x=\"70\" y=\"68\" width=\"4.5\" height=\"13\" fill=\"#fff\"/><rect x=\"77.5\" y=\"68\" width=\"4.5\" height=\"13\" fill=\"#fff\"/>\n</svg>", "fossil_steps": "<svg viewBox=\"0 0 360 120\" class=\"illus\" role=\"img\" aria-label=\"4 ขั้นตอนการเกิดซากดึกดำบรรพ์\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"112\" rx=\"12\" fill=\"#f0fdf4\" stroke=\"#86efac\"/>\n  <g transform=\"translate(12,14)\">\n    <rect x=\"0\" y=\"0\" width=\"76\" height=\"92\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#0284c7\"/>\n    <rect x=\"0\" y=\"54\" width=\"76\" height=\"38\" rx=\"0\" fill=\"#fde68a\"/>\n    <ellipse cx=\"38\" cy=\"48\" rx=\"16\" ry=\"8\" fill=\"#64748b\"/>\n    <polygon points=\"22,48 12,42 12,54\" fill=\"#64748b\"/>\n    <text x=\"38\" y=\"16\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0369a1\">2. ตาย+ทับถม</text>\n    <text x=\"38\" y=\"84\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#78350f\">จมลงก้นน้ำ</text>\n  </g>\n  <g transform=\"translate(98,14)\">\n    <rect x=\"0\" y=\"0\" width=\"76\" height=\"92\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\"/>\n    <line x1=\"18\" y1=\"54\" x2=\"58\" y2=\"54\" stroke=\"#78350f\" stroke-width=\"2.5\"/>\n    <line x1=\"26\" y1=\"46\" x2=\"26\" y2=\"62\" stroke=\"#78350f\" stroke-width=\"2\"/>\n    <line x1=\"36\" y1=\"45\" x2=\"36\" y2=\"63\" stroke=\"#78350f\" stroke-width=\"2\"/>\n    <line x1=\"46\" y1=\"46\" x2=\"46\" y2=\"62\" stroke=\"#78350f\" stroke-width=\"2\"/>\n    <text x=\"38\" y=\"16\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#92400e\">4. เหลือส่วนแข็ง</text>\n    <text x=\"38\" y=\"84\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#78350f\">ส่วนอ่อนย่อยสลาย</text>\n  </g>\n  <g transform=\"translate(184,14)\">\n    <rect x=\"0\" y=\"0\" width=\"76\" height=\"92\" rx=\"8\" fill=\"#fed7aa\" stroke=\"#ea580c\"/>\n    <rect x=\"0\" y=\"24\" width=\"76\" height=\"18\" fill=\"#fdba74\"/>\n    <rect x=\"0\" y=\"42\" width=\"76\" height=\"22\" fill=\"#d97706\" opacity=\"0.4\"/>\n    <line x1=\"18\" y1=\"54\" x2=\"58\" y2=\"54\" stroke=\"#78350f\" stroke-width=\"2.5\"/>\n    <text x=\"38\" y=\"16\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#9a3412\">3. กดทับเป็นหิน</text>\n    <text x=\"38\" y=\"84\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#78350f\">ตะกอนเพิ่มชั้น</text>\n  </g>\n  <g transform=\"translate(270,14)\">\n    <rect x=\"0\" y=\"0\" width=\"78\" height=\"92\" rx=\"8\" fill=\"#d6d3d1\" stroke=\"#57534e\"/>\n    <rect x=\"10\" y=\"38\" width=\"58\" height=\"32\" rx=\"6\" fill=\"#78716c\"/>\n    <line x1=\"18\" y1=\"54\" x2=\"58\" y2=\"54\" stroke=\"#f5f5f4\" stroke-width=\"2.5\"/>\n    <line x1=\"28\" y1=\"47\" x2=\"28\" y2=\"61\" stroke=\"#f5f5f4\" stroke-width=\"2\"/>\n    <line x1=\"40\" y1=\"47\" x2=\"40\" y2=\"61\" stroke=\"#f5f5f4\" stroke-width=\"2\"/>\n    <text x=\"39\" y=\"16\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1c1917\">1. แร่ธาตุแทนที่</text>\n    <text x=\"39\" y=\"84\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1c1917\">กลายเป็นหิน</text>\n  </g>\n</svg>", "fossil_strata": "<svg viewBox=\"0 0 360 128\" class=\"illus\" role=\"img\" aria-label=\"ชั้นหินซากดึกดำบรรพ์ ล่างทะเล บนแผ่นดิน\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"120\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <rect x=\"24\" y=\"16\" width=\"210\" height=\"44\" fill=\"#a16207\" opacity=\"0.75\"/>\n  <text x=\"129\" y=\"43\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\" font-weight=\"700\">ชั้นบน: ใบไม้ + กระดูกสัตว์บก</text>\n  <rect x=\"24\" y=\"62\" width=\"210\" height=\"46\" fill=\"#0284c7\" opacity=\"0.28\" stroke=\"#0284c7\"/>\n  <text x=\"129\" y=\"90\" text-anchor=\"middle\" fill=\"#0369a1\" font-size=\"12.5\" font-weight=\"700\">ชั้นล่าง: หอยทะเล + ปะการัง</text>\n  <path d=\"M258 100 L258 24\" stroke=\"#0f766e\" stroke-width=\"3\"/>\n  <polygon points=\"252,26 258,14 264,26\" fill=\"#0f766e\"/>\n  <text x=\"306\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f766e\">เกิดทีหลัง</text>\n  <text x=\"306\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">(แผ่นดิน)</text>\n  <text x=\"306\" y=\"86\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0369a1\">เกิดก่อน</text>\n  <text x=\"306\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">(อดีตทะเล)</text>\n</svg>", "sedimentary_cliff": "<svg viewBox=\"0 0 360 112\" class=\"illus\" role=\"img\" aria-label=\"หน้าผาหินเรียงเป็นชั้นพบเปลือกหอย\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"104\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#fde68a\"/>\n  <rect x=\"24\" y=\"16\" width=\"312\" height=\"20\" fill=\"#fde68a\"/>\n  <rect x=\"24\" y=\"36\" width=\"312\" height=\"20\" fill=\"#d97706\" opacity=\"0.65\"/>\n  <rect x=\"24\" y=\"56\" width=\"312\" height=\"20\" fill=\"#b45309\" opacity=\"0.7\"/>\n  <rect x=\"24\" y=\"76\" width=\"312\" height=\"20\" fill=\"#78350f\" opacity=\"0.8\"/>\n  <circle cx=\"95\" cy=\"46\" r=\"6\" fill=\"#fff\" stroke=\"#78350f\"/>\n  <circle cx=\"245\" cy=\"66\" r=\"6\" fill=\"#fff\" stroke=\"#78350f\"/>\n  <text x=\"180\" y=\"30\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#78350f\">หน้าผาหินเรียงเป็นชั้น ๆ หลายสี + พบเปลือกหอยฝังในเนื้อหิน</text>\n</svg>", "desert_scene": "<svg viewBox=\"0 0 360 125\" class=\"illus\" role=\"img\" aria-label=\"Atacama Desert illustration\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"117\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#fcd34d\"/>\n  <circle cx=\"305\" cy=\"34\" r=\"18\" fill=\"#f59e0b\"/>\n  <path d=\"M4 96 Q90 72 180 92 T356 88 L356 121 L4 121 Z\" fill=\"#fde68a\"/>\n  <path d=\"M26 96 L80 48 L138 96 Z\" fill=\"#d97706\" opacity=\"0.45\"/>\n  <rect x=\"214\" y=\"46\" width=\"16\" height=\"54\" rx=\"8\" fill=\"#15803d\"/>\n  <path d=\"M214 70 L198 70 L198 56\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M230 64 L246 64 L246 52\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <ellipse cx=\"152\" cy=\"94\" rx=\"16\" ry=\"10\" fill=\"#78716c\"/>\n  <circle cx=\"166\" cy=\"88\" r=\"8\" fill=\"#78716c\"/>\n  <ellipse cx=\"163\" cy=\"76\" rx=\"3\" ry=\"8\" fill=\"#78716c\"/>\n  <ellipse cx=\"169\" cy=\"76\" rx=\"3\" ry=\"8\" fill=\"#78716c\"/>\n  <circle cx=\"169\" cy=\"87\" r=\"1.5\" fill=\"#fff\"/>\n  <text x=\"152\" y=\"114\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#78350f\" font-weight=\"700\">viscacha (mammal)</text>\n  <text x=\"222\" y=\"114\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#166534\" font-weight=\"700\">thick stems (water)</text>\n</svg>", "farm_scene": "<svg viewBox=\"0 0 360 120\" class=\"illus\" role=\"img\" aria-label=\"Tim's Amazing Saturday at the farm\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"112\" rx=\"12\" fill=\"#f0fdf4\" stroke=\"#86efac\"/>\n  <circle cx=\"52\" cy=\"30\" r=\"15\" fill=\"#facc15\"/>\n  <rect x=\"112\" y=\"54\" width=\"14\" height=\"46\" fill=\"#92400e\"/>\n  <circle cx=\"119\" cy=\"44\" r=\"26\" fill=\"#16a34a\"/>\n  <circle cx=\"104\" cy=\"48\" r=\"16\" fill=\"#22c55e\"/>\n  <circle cx=\"134\" cy=\"48\" r=\"16\" fill=\"#22c55e\"/>\n  <text x=\"119\" y=\"110\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#166534\" font-weight=\"700\">mango tree (noon)</text>\n  <ellipse cx=\"268\" cy=\"84\" rx=\"58\" ry=\"20\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n  <text x=\"268\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" fill=\"#fff\" font-weight=\"700\">small pond (swam)</text>\n  <circle cx=\"48\" cy=\"88\" r=\"16\" fill=\"#15803d\"/>\n  <circle cx=\"66\" cy=\"92\" r=\"13\" fill=\"#16a34a\"/>\n  <circle cx=\"82\" cy=\"94\" r=\"6\" fill=\"#e2e8f0\" stroke=\"#64748b\"/>\n  <ellipse cx=\"80\" cy=\"84\" rx=\"2\" ry=\"6\" fill=\"#e2e8f0\" stroke=\"#64748b\"/>\n  <ellipse cx=\"84\" cy=\"84\" rx=\"2\" ry=\"6\" fill=\"#e2e8f0\" stroke=\"#64748b\"/>\n</svg>", "waste_bins_4": "<svg viewBox=\"0 0 360 118\" class=\"illus\" role=\"img\" aria-label=\"ถังขยะ 4 สีสำหรับคัดแยกขยะ\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"110\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <g transform=\"translate(18,14)\">\n    <rect x=\"8\" y=\"14\" width=\"56\" height=\"62\" rx=\"6\" fill=\"#2563eb\"/>\n    <rect x=\"4\" y=\"8\" width=\"64\" height=\"10\" rx=\"4\" fill=\"#1d4ed8\"/>\n    <text x=\"36\" y=\"48\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\">น้ำเงิน</text>\n    <text x=\"36\" y=\"92\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10.5\" font-weight=\"700\">ขยะทั่วไป</text>\n  </g>\n  <g transform=\"translate(102,14)\">\n    <rect x=\"8\" y=\"14\" width=\"56\" height=\"62\" rx=\"6\" fill=\"#16a34a\"/>\n    <rect x=\"4\" y=\"8\" width=\"64\" height=\"10\" rx=\"4\" fill=\"#15803d\"/>\n    <text x=\"36\" y=\"48\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\">เขียว</text>\n    <text x=\"36\" y=\"92\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10.5\" font-weight=\"700\">ขยะอินทรีย์</text>\n  </g>\n  <g transform=\"translate(186,14)\">\n    <rect x=\"8\" y=\"14\" width=\"56\" height=\"62\" rx=\"6\" fill=\"#eab308\"/>\n    <rect x=\"4\" y=\"8\" width=\"64\" height=\"10\" rx=\"4\" fill=\"#ca8a04\"/>\n    <text x=\"36\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"11\" font-weight=\"700\">เหลือง</text>\n    <text x=\"36\" y=\"92\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10.5\" font-weight=\"700\">ขยะรีไซเคิล</text>\n  </g>\n  <g transform=\"translate(270,14)\">\n    <rect x=\"8\" y=\"14\" width=\"56\" height=\"62\" rx=\"6\" fill=\"#dc2626\"/>\n    <rect x=\"4\" y=\"8\" width=\"64\" height=\"10\" rx=\"4\" fill=\"#b91c1c\"/>\n    <text x=\"36\" y=\"48\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"700\">แดง</text>\n    <text x=\"36\" y=\"92\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10.5\" font-weight=\"700\">ขยะอันตราย</text>\n  </g>\n</svg>", "fossil_3types": "<svg viewBox=\"0 0 360 112\" class=\"illus\" role=\"img\" aria-label=\"ซากดึกดำบรรพ์ 3 ประเภท\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"104\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#99f6e4\"/>\n  <rect x=\"14\" y=\"16\" width=\"104\" height=\"80\" rx=\"8\" fill=\"#fff\" stroke=\"#0f766e\" stroke-width=\"1.5\"/>\n  <text x=\"66\" y=\"38\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f766e\">1. ซากสัตว์</text>\n  <text x=\"66\" y=\"58\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">กระดูก ฟัน เปลือกหอย</text>\n  <text x=\"66\" y=\"76\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0f766e\">(เช่น ไดโนเสาร์ ปลา)</text>\n  <rect x=\"128\" y=\"16\" width=\"104\" height=\"80\" rx=\"8\" fill=\"#fff\" stroke=\"#15803d\" stroke-width=\"1.5\"/>\n  <text x=\"180\" y=\"38\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#15803d\">2. ซากพืช</text>\n  <text x=\"180\" y=\"58\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">ใบไม้ ลำต้น เมล็ด</text>\n  <text x=\"180\" y=\"76\" text-anchor=\"middle\" font-size=\"10\" fill=\"#15803d\">(เช่น ไม้กลายเป็นหิน)</text>\n  <rect x=\"242\" y=\"16\" width=\"104\" height=\"80\" rx=\"8\" fill=\"#fff\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n  <text x=\"294\" y=\"38\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#b45309\">3. ร่องรอย</text>\n  <text x=\"294\" y=\"58\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">รอยเท้า รอยคลาน รู</text>\n  <text x=\"294\" y=\"76\" text-anchor=\"middle\" font-size=\"10\" fill=\"#b45309\">(พฤติกรรมสัตว์โบราณ)</text>\n</svg>", "igneous_rocks_4": "<svg viewBox=\"0 0 360 112\" class=\"illus\" role=\"img\" aria-label=\"หินอัคนี 4 ชนิดสำคัญ\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"104\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#99f6e4\"/>\n  <g transform=\"translate(14,14)\">\n    <rect x=\"0\" y=\"0\" width=\"76\" height=\"84\" rx=\"8\" fill=\"#fff\" stroke=\"#0f766e\"/>\n    <circle cx=\"38\" cy=\"30\" r=\"16\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <circle cx=\"32\" cy=\"26\" r=\"2.5\" fill=\"#1e293b\"/><circle cx=\"43\" cy=\"24\" r=\"2.5\" fill=\"#f8fafc\"/><circle cx=\"38\" cy=\"35\" r=\"2.5\" fill=\"#64748b\"/>\n    <text x=\"38\" y=\"60\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">แกรนิต</text>\n    <text x=\"38\" y=\"74\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">หยาบ ผลึกใหญ่</text>\n  </g>\n  <g transform=\"translate(99,14)\">\n    <rect x=\"0\" y=\"0\" width=\"76\" height=\"84\" rx=\"8\" fill=\"#fff\" stroke=\"#334155\"/>\n    <circle cx=\"38\" cy=\"30\" r=\"16\" fill=\"#334155\"/>\n    <text x=\"38\" y=\"60\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">บะซอลต์</text>\n    <text x=\"38\" y=\"74\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">ละเอียด สีดำ</text>\n  </g>\n  <g transform=\"translate(184,14)\">\n    <rect x=\"0\" y=\"0\" width=\"76\" height=\"84\" rx=\"8\" fill=\"#fff\" stroke=\"#0284c7\"/>\n    <rect x=\"12\" y=\"34\" width=\"52\" height=\"14\" rx=\"4\" fill=\"#bae6fd\"/>\n    <circle cx=\"38\" cy=\"28\" r=\"13\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-dasharray=\"2 2\"/>\n    <circle cx=\"34\" cy=\"25\" r=\"1.5\" fill=\"#64748b\"/><circle cx=\"42\" cy=\"29\" r=\"1.5\" fill=\"#64748b\"/>\n    <text x=\"38\" y=\"60\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0369a1\">พัมมิซ</text>\n    <text x=\"38\" y=\"74\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">รูพรุน ลอยน้ำ</text>\n  </g>\n  <g transform=\"translate(269,14)\">\n    <rect x=\"0\" y=\"0\" width=\"77\" height=\"84\" rx=\"8\" fill=\"#fff\" stroke=\"#0f172a\"/>\n    <polygon points=\"38,14 54,32 46,44 28,44 22,28\" fill=\"#0f172a\"/>\n    <line x1=\"32\" y1=\"24\" x2=\"42\" y2=\"20\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    <text x=\"38\" y=\"60\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">ออบซิเดียน</text>\n    <text x=\"38\" y=\"74\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">แก้วดำ มันวาว</text>\n  </g>\n</svg>", "metamorphic_pairs": "<svg viewBox=\"0 0 360 116\" class=\"illus\" role=\"img\" aria-label=\"คู่หินเดิมและหินแปร 4 คู่\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"108\" rx=\"12\" fill=\"#faf5ff\" stroke=\"#d8b4fe\"/>\n  <text x=\"180\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#6b21a8\">ความร้อน + ความดันสูง → หินแปร</text>\n  <g font-size=\"11.5\" font-weight=\"700\">\n    <rect x=\"16\" y=\"34\" width=\"156\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#a855f7\"/>\n    <text x=\"94\" y=\"53\" text-anchor=\"middle\" fill=\"#3b0764\">หินปูน → หินอ่อน</text>\n    <rect x=\"188\" y=\"34\" width=\"156\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#a855f7\"/>\n    <text x=\"266\" y=\"53\" text-anchor=\"middle\" fill=\"#3b0764\">หินทราย → ควอร์ตไซต์</text>\n    <rect x=\"16\" y=\"72\" width=\"156\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#a855f7\"/>\n    <text x=\"94\" y=\"91\" text-anchor=\"middle\" fill=\"#3b0764\">หินดินดาน → หินชนวน</text>\n    <rect x=\"188\" y=\"72\" width=\"156\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#a855f7\"/>\n    <text x=\"266\" y=\"91\" text-anchor=\"middle\" fill=\"#3b0764\">หินแกรนิต → หินไนส์</text>\n  </g>\n</svg>", "sep_sublimation": "<svg viewBox=\"0 0 360 115\" class=\"illus\" role=\"img\" aria-label=\"เปรียบเทียบการระเหิดและการระเหยแห้ง\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"107\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#fed7aa\"/>\n  <rect x=\"14\" y=\"16\" width=\"158\" height=\"82\" rx=\"9\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"1.5\"/>\n  <text x=\"93\" y=\"36\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#c2410c\">การระเหิด (Sublimation)</text>\n  <text x=\"93\" y=\"56\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">ของแข็ง → แก๊ส</text>\n  <text x=\"93\" y=\"76\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748b\">พิมเสน · การบูร · เกล็ดไอโอดีน</text>\n  <rect x=\"188\" y=\"16\" width=\"158\" height=\"82\" rx=\"9\" fill=\"#fff\" stroke=\"#0284c7\" stroke-width=\"1.5\"/>\n  <text x=\"267\" y=\"36\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0369a1\">การระเหยแห้ง (Evaporation)</text>\n  <text x=\"267\" y=\"56\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">ของเหลว → แก๊ส</text>\n  <text x=\"267\" y=\"76\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748b\">น้ำเกลือ · นาเกลือ (น้ำทะเล)</text>\n</svg>", "sep_3step": "<svg viewBox=\"0 0 360 108\" class=\"illus\" role=\"img\" aria-label=\"ลำดับแยกสาร 3 ชนิด ผงเหล็ก ทราย เกลือ\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"100\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#99f6e4\"/>\n  <rect x=\"14\" y=\"18\" width=\"96\" height=\"72\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/>\n  <text x=\"62\" y=\"42\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#991b1b\">1. แม่เหล็กดูด</text>\n  <text x=\"62\" y=\"64\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">แยกผงตะไบเหล็ก</text>\n  <text x=\"120\" y=\"58\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#0f766e\">→</text>\n  <rect x=\"132\" y=\"18\" width=\"96\" height=\"72\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#0284c7\"/>\n  <text x=\"180\" y=\"42\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0369a1\">2. เติมน้ำ+กรอง</text>\n  <text x=\"180\" y=\"64\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">แยกทรายออก</text>\n  <text x=\"238\" y=\"58\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#0f766e\">→</text>\n  <rect x=\"250\" y=\"18\" width=\"96\" height=\"72\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\"/>\n  <text x=\"298\" y=\"42\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#92400e\">3. ระเหยแห้ง</text>\n  <text x=\"298\" y=\"64\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">แยกเกลือจากน้ำ</text>\n</svg>", "filter_compare": "<svg viewBox=\"0 0 360 105\" class=\"illus\" role=\"img\" aria-label=\"เปรียบเทียบผ้าขาวบางกับกระดาษกรอง\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"97\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <rect x=\"20\" y=\"18\" width=\"148\" height=\"68\" rx=\"8\" fill=\"#fff\" stroke=\"#94a3b8\"/>\n  <path d=\"M40 30 L40 54 M52 30 L52 54 M64 30 L64 54 M32 38 L72 38 M32 48 L72 48\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <text x=\"118\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">ผ้าขาวบาง</text>\n  <text x=\"118\" y=\"58\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">รูใหญ่กว่า กรองกากใหญ่</text>\n  <rect x=\"192\" y=\"18\" width=\"148\" height=\"68\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <rect x=\"206\" y=\"28\" width=\"38\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#16a34a\" stroke-dasharray=\"2 2\"/>\n  <text x=\"292\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#166534\">กระดาษกรอง</text>\n  <text x=\"292\" y=\"58\" text-anchor=\"middle\" font-size=\"10\" fill=\"#15803d\">รูละเอียด กรองตะกอนเล็ก</text>\n</svg>", "thai_3regions": "<svg viewBox=\"0 0 360 124\" class=\"illus\" role=\"img\" aria-label=\"ภูมิศาสตร์ 3 ภาคของไทย\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"116\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <rect x=\"14\" y=\"14\" width=\"104\" height=\"96\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#15803d\"/>\n  <text x=\"66\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#166534\">ภาคเหนือ (9 จ.)</text>\n  <polygon points=\"36,62 56,40 74,62\" fill=\"#15803d\"/><polygon points=\"58,62 76,46 94,62\" fill=\"#22c55e\"/>\n  <text x=\"66\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">ภูเขาสูง · ดอยอินทนนท์</text>\n  <text x=\"66\" y=\"94\" text-anchor=\"middle\" font-size=\"10\" fill=\"#166534\">ปิง วัง ยม น่าน</text>\n\n  <rect x=\"128\" y=\"14\" width=\"104\" height=\"96\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#1d4ed8\"/>\n  <text x=\"180\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e40af\">ภาคกลาง (22 จ.)</text>\n  <path d=\"M142 54 Q180 44 218 54\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"5\"/>\n  <text x=\"180\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">ที่ราบลุ่ม · อู่ข้าวอู่น้ำ</text>\n  <text x=\"180\" y=\"94\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e40af\">เจ้าพระยา · ป่าสัก</text>\n\n  <rect x=\"242\" y=\"14\" width=\"104\" height=\"96\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#c2410c\"/>\n  <text x=\"294\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#9a3412\">ภาคอีสาน (20 จ.)</text>\n  <path d=\"M254 46 Q294 64 334 46\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"4\"/>\n  <text x=\"294\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">ที่ราบสูงแอ่งกระทะ</text>\n  <text x=\"294\" y=\"94\" text-anchor=\"middle\" font-size=\"10\" fill=\"#9a3412\">มูล ชี โขง · ดินทราย</text>\n</svg>", "monsoon_winds": "<svg viewBox=\"0 0 360 108\" class=\"illus\" role=\"img\" aria-label=\"ลมมรสุม 2 ชนิด\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"100\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#bfdbfe\"/>\n  <rect x=\"14\" y=\"16\" width=\"158\" height=\"76\" rx=\"8\" fill=\"#fff\" stroke=\"#0284c7\" stroke-width=\"1.5\"/>\n  <text x=\"93\" y=\"36\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0369a1\">มรสุมตะวันตกเฉียงใต้</text>\n  <text x=\"93\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">พ.ค.–ต.ค. (จากทะเล)</text>\n  <text x=\"93\" y=\"74\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0284c7\">นำฝนมา → ฤดูฝน</text>\n  <rect x=\"188\" y=\"16\" width=\"158\" height=\"76\" rx=\"8\" fill=\"#fff\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/>\n  <text x=\"267\" y=\"36\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#3730a3\">มรสุมตะวันออกเฉียงเหนือ</text>\n  <text x=\"267\" y=\"54\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">ต.ค.–ก.พ. (จากจีน)</text>\n  <text x=\"267\" y=\"74\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#4f46e5\">หนาวแห้ง → ฤดูหนาว</text>\n</svg>", "ordain_compare": "<svg viewBox=\"0 0 360 112\" class=\"illus\" role=\"img\" aria-label=\"เปรียบเทียบบรรพชาและอุปสมบท\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"104\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#fcd34d\"/>\n  <rect x=\"16\" y=\"16\" width=\"156\" height=\"80\" rx=\"9\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"94\" y=\"36\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#b45309\">บรรพชา (บวชเณร)</text>\n  <text x=\"94\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">สามเณร · ศีล 10 ข้อ</text>\n  <text x=\"94\" y=\"76\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748b\">อายุต่ำกว่า 20 ปี</text>\n  <rect x=\"188\" y=\"16\" width=\"156\" height=\"80\" rx=\"9\" fill=\"#fff\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n  <text x=\"266\" y=\"36\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#92400e\">อุปสมบท (บวชพระ)</text>\n  <text x=\"266\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">พระภิกษุ · ศีล 227 ข้อ</text>\n  <text x=\"266\" y=\"76\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748b\">ชายอายุ 20+ ปี · ในพระอุโบสถ</text>\n</svg>", "tax_4types": "<svg viewBox=\"0 0 360 104\" class=\"illus\" role=\"img\" aria-label=\"ภาษี 4 ประเภทสมัยรัตนโกสินทร์ตอนต้น\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"96\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#fde68a\"/>\n  <g text-anchor=\"middle\" font-size=\"11\">\n    <rect x=\"14\" y=\"16\" width=\"78\" height=\"72\" rx=\"8\" fill=\"#fff\" stroke=\"#b45309\"/>\n    <text x=\"53\" y=\"40\" font-weight=\"700\" fill=\"#92400e\">อากร</text>\n    <text x=\"53\" y=\"60\" font-size=\"9.5\" fill=\"#475569\">ภาษีจากอาชีพ</text>\n    <text x=\"53\" y=\"74\" font-size=\"9.5\" fill=\"#475569\">ค่านา สวน</text>\n    <rect x=\"98\" y=\"16\" width=\"78\" height=\"72\" rx=\"8\" fill=\"#fff\" stroke=\"#b45309\"/>\n    <text x=\"137\" y=\"40\" font-weight=\"700\" fill=\"#92400e\">ส่วย</text>\n    <text x=\"137\" y=\"60\" font-size=\"9.5\" fill=\"#475569\">เงิน/ของส่ง</text>\n    <text x=\"137\" y=\"74\" font-size=\"9.5\" fill=\"#475569\">แทนแรงงาน</text>\n    <rect x=\"182\" y=\"16\" width=\"78\" height=\"72\" rx=\"8\" fill=\"#fff\" stroke=\"#b45309\"/>\n    <text x=\"221\" y=\"40\" font-weight=\"700\" fill=\"#92400e\">จังกอบ</text>\n    <text x=\"221\" y=\"60\" font-size=\"9.5\" fill=\"#475569\">ภาษีผ่านด่าน</text>\n    <text x=\"221\" y=\"74\" font-size=\"9.5\" fill=\"#475569\">ขนอนสินค้า</text>\n    <rect x=\"266\" y=\"16\" width=\"80\" height=\"72\" rx=\"8\" fill=\"#fff\" stroke=\"#b45309\"/>\n    <text x=\"306\" y=\"40\" font-weight=\"700\" fill=\"#92400e\">ฤชา</text>\n    <text x=\"306\" y=\"60\" font-size=\"9.5\" fill=\"#475569\">ค่าธรรมเนียม</text>\n    <text x=\"306\" y=\"74\" font-size=\"9.5\" fill=\"#475569\">ติดต่อราชการ</text>\n  </g>\n</svg>", "prep_positions": "<svg viewBox=\"0 0 360 112\" class=\"illus\" role=\"img\" aria-label=\"Prepositions of place diagram\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"104\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#bfdbfe\"/>\n  <g transform=\"translate(14,16)\" text-anchor=\"middle\">\n    <rect x=\"16\" y=\"40\" width=\"34\" height=\"24\" rx=\"4\" fill=\"#93c5fd\" stroke=\"#1d4ed8\"/>\n    <circle cx=\"33\" cy=\"22\" r=\"9\" fill=\"#ef4444\"/>\n    <text x=\"33\" y=\"80\" font-size=\"11\" font-weight=\"700\" fill=\"#1e3a8a\">above</text>\n  </g>\n  <g transform=\"translate(84,16)\" text-anchor=\"middle\">\n    <rect x=\"12\" y=\"34\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#93c5fd\" stroke=\"#1d4ed8\"/>\n    <circle cx=\"50\" cy=\"48\" r=\"9\" fill=\"#ef4444\"/>\n    <text x=\"35\" y=\"80\" font-size=\"11\" font-weight=\"700\" fill=\"#1e3a8a\">next to</text>\n  </g>\n  <g transform=\"translate(154,16)\" text-anchor=\"middle\">\n    <rect x=\"6\" y=\"36\" width=\"20\" height=\"24\" rx=\"4\" fill=\"#93c5fd\" stroke=\"#1d4ed8\"/>\n    <circle cx=\"36\" cy=\"48\" r=\"8\" fill=\"#ef4444\"/>\n    <rect x=\"46\" y=\"36\" width=\"20\" height=\"24\" rx=\"4\" fill=\"#93c5fd\" stroke=\"#1d4ed8\"/>\n    <text x=\"36\" y=\"80\" font-size=\"11\" font-weight=\"700\" fill=\"#1e3a8a\">between</text>\n  </g>\n  <g transform=\"translate(226,16)\" text-anchor=\"middle\">\n    <rect x=\"16\" y=\"28\" width=\"32\" height=\"30\" rx=\"4\" fill=\"#93c5fd\" stroke=\"#1d4ed8\"/>\n    <circle cx=\"32\" cy=\"54\" r=\"9\" fill=\"#ef4444\"/>\n    <text x=\"32\" y=\"80\" font-size=\"11\" font-weight=\"700\" fill=\"#1e3a8a\">in front of</text>\n  </g>\n  <g transform=\"translate(292,16)\" text-anchor=\"middle\">\n    <circle cx=\"32\" cy=\"30\" r=\"9\" fill=\"#ef4444\"/>\n    <rect x=\"14\" y=\"34\" width=\"34\" height=\"28\" rx=\"4\" fill=\"#93c5fd\" stroke=\"#1d4ed8\"/>\n    <text x=\"31\" y=\"80\" font-size=\"11\" font-weight=\"700\" fill=\"#1e3a8a\">behind</text>\n  </g>\n</svg>", "conj_cheatsheet": "<svg viewBox=\"0 0 360 96\" class=\"illus\" role=\"img\" aria-label=\"Conjunctions summary\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"88\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#bfdbfe\"/>\n  <g text-anchor=\"middle\" font-size=\"11\">\n    <rect x=\"12\" y=\"16\" width=\"62\" height=\"64\" rx=\"8\" fill=\"#fff\" stroke=\"#2563eb\"/>\n    <text x=\"43\" y=\"40\" font-weight=\"700\" fill=\"#1d4ed8\">and</text>\n    <text x=\"43\" y=\"60\" font-size=\"9.5\" fill=\"#475569\">และ (คล้อยตาม)</text>\n    <rect x=\"81\" y=\"16\" width=\"62\" height=\"64\" rx=\"8\" fill=\"#fff\" stroke=\"#dc2626\"/>\n    <text x=\"112\" y=\"40\" font-weight=\"700\" fill=\"#b91c1c\">but</text>\n    <text x=\"112\" y=\"60\" font-size=\"9.5\" fill=\"#475569\">แต่ (ขัดแย้ง)</text>\n    <rect x=\"150\" y=\"16\" width=\"62\" height=\"64\" rx=\"8\" fill=\"#fff\" stroke=\"#d97706\"/>\n    <text x=\"181\" y=\"40\" font-weight=\"700\" fill=\"#b45309\">or</text>\n    <text x=\"181\" y=\"60\" font-size=\"9.5\" fill=\"#475569\">หรือ (เลือก)</text>\n    <rect x=\"219\" y=\"16\" width=\"62\" height=\"64\" rx=\"8\" fill=\"#fff\" stroke=\"#16a34a\"/>\n    <text x=\"250\" y=\"40\" font-weight=\"700\" fill=\"#15803d\">so</text>\n    <text x=\"250\" y=\"60\" font-size=\"9.5\" fill=\"#475569\">ดังนั้น (ผล)</text>\n    <rect x=\"288\" y=\"16\" width=\"60\" height=\"64\" rx=\"8\" fill=\"#fff\" stroke=\"#7c3aed\"/>\n    <text x=\"318\" y=\"40\" font-weight=\"700\" fill=\"#6d28d9\">because</text>\n    <text x=\"318\" y=\"60\" font-size=\"9.5\" fill=\"#475569\">เพราะ (เหตุ)</text>\n  </g>\n</svg>", "past_simple_rule": "<svg viewBox=\"0 0 360 98\" class=\"illus\" role=\"img\" aria-label=\"Past Simple Tense rules\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"90\" rx=\"12\" fill=\"#eef2ff\" stroke=\"#c7d2fe\"/>\n  <rect x=\"14\" y=\"16\" width=\"104\" height=\"66\" rx=\"8\" fill=\"#fff\" stroke=\"#4f46e5\"/>\n  <text x=\"66\" y=\"38\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#3730a3\">บอกเล่า (+)</text>\n  <text x=\"66\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">S + V.2</text>\n  <text x=\"66\" y=\"73\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#64748b\">went, wrote, flew</text>\n  <rect x=\"128\" y=\"16\" width=\"104\" height=\"66\" rx=\"8\" fill=\"#fff\" stroke=\"#dc2626\"/>\n  <text x=\"180\" y=\"38\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#991b1b\">ปฏิเสธ (-)</text>\n  <text x=\"180\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">didn't + V.1</text>\n  <text x=\"180\" y=\"73\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#64748b\">didn't eat / go</text>\n  <rect x=\"242\" y=\"16\" width=\"104\" height=\"66\" rx=\"8\" fill=\"#fff\" stroke=\"#0284c7\"/>\n  <text x=\"294\" y=\"38\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0369a1\">คำถาม (?)</text>\n  <text x=\"294\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">Did + S + V.1?</text>\n  <text x=\"294\" y=\"73\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#64748b\">Did Jack see?</text>\n</svg>", "penguins_ice": "<svg viewBox=\"0 0 360 112\" class=\"illus\" role=\"img\" aria-label=\"Penguins on ice and sea\">\n  <rect x=\"4\" y=\"4\" width=\"352\" height=\"104\" rx=\"12\" fill=\"#e0f2fe\" stroke=\"#7dd3fc\"/>\n  <rect x=\"4\" y=\"74\" width=\"180\" height=\"34\" fill=\"#0284c7\" opacity=\"0.5\"/>\n  <path d=\"M160 76 L210 62 L356 62 L356 108 L160 108 Z\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n  <!-- Penguin -->\n  <ellipse cx=\"245\" cy=\"54\" rx=\"13\" ry=\"18\" fill=\"#0f172a\"/>\n  <ellipse cx=\"245\" cy=\"57\" rx=\"8\" ry=\"12\" fill=\"#fff\"/>\n  <circle cx=\"245\" cy=\"34\" r=\"9\" fill=\"#0f172a\"/>\n  <polygon points=\"253,33 261,36 253,38\" fill=\"#f97316\"/>\n  <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0c4a6e\">live in the sea</text>\n  <text x=\"260\" y=\"94\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">stand on ice &amp; nests on land</text>\n</svg>"};
+const DATA = {"sci": {"name": "วิทยาศาสตร์", "en": "Science", "color": "#0f766e", "soft": "#ccfbf1", "choiceLabels": "กขคง", "desc": "ฉบับสั้น 50 ข้อคัดเน้น: หินและวัฏจักรหิน, หินแปร, การแยกสารเนื้อผสม, ซากดึกดำบรรพ์ และถังขยะ 4 สี", "questions": [{"t": "หินและวัฏจักรหิน", "q": "เราสามารถจำแนกหินโดยใช้ลักษณะภายนอกเป็นเกณฑ์ได้จากสมบัติใดบ้าง?", "c": ["สี เนื้อหิน น้ำหนัก และความหนาแน่น", "อายุของหินและราคาในตลาด", "ชื่อจังหวัดที่พบหินเพียงอย่างเดียว", "อุณหภูมิของอากาศในวันที่เก็บหิน"], "e": "ลักษณะภายนอกของหินที่สังเกตและวัดได้ ได้แก่ สี เนื้อหิน (หยาบ/ละเอียด/มีรูพรุน) น้ำหนัก และความหนาแน่น (D = M/V) รวมถึงลวดลายและความแข็ง"}, {"t": "หินและวัฏจักรหิน", "q": "นักธรณีวิทยาจำแนกหินแต่ละชนิดออกเป็น 3 ประเภทใหญ่ โดยใช้อะไรเป็นเกณฑ์หลัก?", "c": ["ลักษณะการเกิด (กระบวนการเกิดหิน)", "สีและลวดลายภายนอกของหิน", "ขนาดและน้ำหนักของก้อนหิน", "ความแข็งแรงในการนำไปก่อสร้าง"], "e": "นักธรณีวิทยาจำแนกหินตามลักษณะการเกิด (กระบวนการเกิด) ออกเป็น 3 ประเภท คือ หินอัคนี หินตะกอน และหินแปร"}, {"t": "หินและวัฏจักรหิน", "q": "การเปลี่ยนแปลงหมุนเวียนอย่างต่อเนื่องของหินอัคนี หินตะกอน และหินแปร เรียกว่าอะไร?", "c": ["วัฏจักรหิน", "การผุพังของหิน", "การกร่อนของเปลือกโลก", "การทับถมของตะกอน"], "e": "วัฏจักรหิน (Rock Cycle) คือกระบวนการที่หินทั้ง 3 ประเภทเปลี่ยนแปลงหมุนเวียนกลับไปกลับมาอย่างต่อเนื่อง", "img": "rock_cycle"}, {"t": "หินและวัฏจักรหิน", "q": "หินอัคนีแบ่งลักษณะการเกิดได้กี่แบบ อะไรบ้าง?", "c": ["2 แบบ คือ หินอัคนีแทรกซอน และหินอัคนีพุ", "2 แบบ คือ หินอัคนีชั้น และหินอัคนีแปร", "3 แบบ คือ หินกรวด หินทราย และหินปูน", "1 แบบ คือ เกิดจากลาวาบนผิวโลกเท่านั้น"], "e": "หินอัคนีเกิดได้ 2 แบบ: หินอัคนีแทรกซอน (แมกมาเย็นตัวช้า ๆ ใต้ผิวโลก) และหินอัคนีพุ (ลาวาเย็นตัวเร็วบนผิวโลก)", "img": "igneous_types"}, {"t": "หินและวัฏจักรหิน", "q": "ข้อใดคือตัวอย่างของ <b>หินอัคนีแทรกซอน</b> ทั้งหมด?", "c": ["หินแกรนิต หินไดออไรต์ หินแกบโบร", "หินบะซอลต์ หินพัมมิซ หินออบซิเดียน", "หินปูน หินทราย หินดินดาน", "หินอ่อน หินชนวน หินไนส์"], "e": "หินแกรนิต ไดออไรต์ และแกบโบร เป็นหินอัคนีแทรกซอน (เย็นตัวช้าใต้ผิวโลก ผลึกใหญ่เนื้อหยาบ) ส่วนบะซอลต์ พัมมิซ ออบซิเดียน เป็นหินอัคนีพุ"}, {"t": "หินและวัฏจักรหิน", "q": "หินแกรนิต มีลักษณะเนื้อหินเป็นอย่างไร?", "c": ["เนื้อหยาบ ผลึกแร่ขนาดใหญ่มองเห็นชัด แวววาว แน่นแข็ง ไม่มีรูพรุน", "เนื้อละเอียดสีดำ มีรูพรุนมาก ลอยน้ำได้", "เนื้อคล้ายแก้ว สีดำ ผิวเรียบมันวาว", "เนื้อเป็นชั้นบาง ๆ แตกง่าย มีซากดึกดำบรรพ์"], "e": "หินแกรนิตเย็นตัวช้า ๆ ใต้เปลือกโลก ทำให้ผลึกแร่โตเต็มที่ มองเห็นแร่หลายสีปนกันชัดเจน เนื้อแน่นแข็ง ไม่มีรูพรุน", "img": "igneous_rocks_4"}, {"t": "หินและวัฏจักรหิน", "q": "หินบะซอลต์ มีลักษณะเนื้อหินอย่างไร?", "c": ["เนื้อละเอียด ผลึกเล็กมองด้วยตาเปล่าไม่เห็น สีเข้ม (ดำ/เทาเข้ม) บางก้อนมีรูพรุนเล็ก ๆ แข็งทนทาน", "เนื้อหยาบสีขาว ผลึกขนาดใหญ่แวววาว", "เนื้อนิ่มสีเหลือง ละลายน้ำได้ง่าย", "เนื้อเป็นแผ่นบาง ๆ แยกชั้นได้คล้ายกระดาษ"], "e": "หินบะซอลต์เป็นหินอัคนีพุที่เย็นตัวเร็ว ผลึกแร่จึงเล็กมาก เนื้อละเอียด สีดำหรือเทาเข้ม แข็งแรงทนทาน", "img": "igneous_rocks_4"}, {"t": "หินและวัฏจักรหิน", "q": "หินชนิดใดที่เนื้อหินแข็งและสาก มีรูพรุนจากฟองอากาศแทรกอยู่จำนวนมาก จนมีน้ำหนักเบาและ <b>ลอยน้ำได้</b>?", "c": ["หินพัมมิซ", "หินออบซิเดียน", "หินแกรนิต", "หินบะซอลต์"], "e": "หินพัมมิซ (Pumice) เป็นหินอัคนีพุที่มีฟองแก๊สจำนวนมากแทรกอยู่ในเนื้อหิน ทำให้พรุน น้ำหนักเบา และลอยน้ำได้", "img": "igneous_rocks_4"}, {"t": "หินและวัฏจักรหิน", "q": "หินชนิดใดมีลักษณะเนื้อหิน <b>เหมือนแก้ว สีดำ ผิวเรียบ มันวาว</b>?", "c": ["หินออบซิเดียน", "หินพัมมิซ", "หินปูน", "หินทราย"], "e": "หินออบซิเดียน (Obsidian) เกิดจากลาวาเย็นตัวลงอย่างรวดเร็วมากจนไม่มีเวลาตกผลึก เนื้อหินจึงเรียบมันวาวคล้ายแก้วสีดำ", "img": "igneous_rocks_4"}, {"t": "หินและวัฏจักรหิน", "q": "ข้อใดอธิบายลักษณะการเกิดของ <b>หินตะกอน (หินชั้น)</b> ได้ถูกต้อง?", "c": ["เกิดจากการสะสม ทับถม และเชื่อมประสานของเศษหิน แร่ ซากพืชซากสัตว์ หรือตะกอนบนผิวโลก", "เกิดจากการเย็นตัวและตกผลึกของแมกมาใต้ผิวโลก", "เกิดจากการหลอมเหลวของหินเดิมจนกลายเป็นลาวา", "เกิดจากการระเบิดของภูเขาไฟใต้ทะเลเพียงอย่างเดียว"], "e": "หินตะกอนเกิดจากเศษหิน กรวด ทราย โคลน หรือซากสิ่งมีชีวิตถูกพัดพามาทับถมเป็นชั้น ๆ แล้วถูกกดอัดและเชื่อมประสานจนแข็งเป็นหิน"}, {"t": "หินและวัฏจักรหิน", "q": "<b>หินแปร</b> เกิดขึ้นได้อย่างไร?", "c": ["เกิดจากการแปรสภาพของหินอัคนี หินตะกอน หรือหินแปรเดิม ด้วยความร้อน ความดันสูง และปฏิกิริยาเคมี", "เกิดจากการตกตะกอนของทรายในทะเล", "เกิดจากการเย็นตัวของลาวาบนปากปล่องภูเขาไฟ", "เกิดจากการผุพังของหินด้วยลมและฝน"], "e": "หินแปรเกิดจากหินเดิมได้รับความร้อน ความดันสูง และปฏิกิริยาทางเคมีใต้เปลือกโลกจนเนื้อหินและแร่เปลี่ยนไป เช่น หินปูนแปรเป็นหินอ่อน", "img": "metamorphic_pairs"}, {"t": "หินและวัฏจักรหิน", "q": "ก้อนหินที่พบในลำธารที่มีกระแสน้ำไหลเชี่ยวมักมีลักษณะอย่างไร?", "c": ["มีลักษณะกลมมน ผิวเรียบ", "มีเหลี่ยมคมแหลมมากขึ้น", "มีขนาดใหญ่ขึ้นเรื่อย ๆ", "มีรูพรุนและลอยน้ำได้"], "e": "กระแสน้ำที่ไหลเชี่ยวจะพัดพาก้อนหินให้กลิ้งกระทบและขัดสีกันตลอดเวลา จนเหลี่ยมคมหายไปกลายเป็นก้อนกลมมนและผิวเรียบ", "img": "river_pebbles"}, {"t": "หินและวัฏจักรหิน", "q": "สาเหตุใดที่ทำให้หินเกิดการเปลี่ยนแปลงรูปร่างและขนาดได้ <b>เร็วที่สุด</b>?", "c": ["การกระทำของมนุษย์ เช่น การระเบิดหินหรือทำเหมือง", "การพัดพาของกระแสลม", "การเปลี่ยนแปลงอุณหภูมิกลางวันและกลางคืน", "การชอนไชของรากพืช"], "e": "การระเบิดหินและการขุดเจาะโดยมนุษย์ทำให้หินแตกและเปลี่ยนรูปร่างได้ในเวลาอันสั้น เร็วกว่ากระบวนการทางธรรมชาติมาก"}, {"t": "หินและวัฏจักรหิน", "q": "การผุพังของหินโดย <b>กระบวนการทางเคมี</b> มีสาเหตุมาจากอะไร?", "c": ["ปฏิกิริยาทางเคมีระหว่างแร่ประกอบหินกับสารในสิ่งแวดล้อม เช่น น้ำฝนที่มีฤทธิ์เป็นกรด", "การที่ก้อนหินกลิ้งกระทบกันในแม่น้ำ", "การที่ลมหอบเม็ดทรายมากระทบผิวหิน", "การระเบิดหินเพื่อนำไปทำถนน"], "e": "ฝนกรดหรือน้ำฝนที่ละลายแก๊สคาร์บอนไดออกไซด์เกิดเป็นกรดอ่อน จะทำปฏิกิริยาเคมีกับแร่ในหิน (เช่น หินปูน) ทำให้หินผุกร่อนละลายไป"}, {"t": "การแยกสารเนื้อผสม", "q": "ถ้าต้องการแยก <b>ทรายกับเปลือกหอย</b> หรือ <b>เกลือเม็ดใหญ่กับน้ำตาลทราย</b> หรือ <b>เมล็ดถั่วแดงกับเมล็ดถั่วเขียว</b> วิธีใดเหมาะสมที่สุด?", "c": ["การหยิบออก (ใช้มือ ช้อน หรือตะเกียบ)", "การใช้แม่เหล็กดึงดูด", "การระเหยแห้ง", "การกลั่นลำดับส่วน"], "e": "เป็นของแข็งผสมกับของแข็งที่มีขนาดหรือสีแตกต่างกันมองเห็นได้ชัดเจน จึงแยกด้วยวิธี การหยิบออก"}, {"t": "การแยกสารเนื้อผสม", "q": "การแยก <b>แป้งมันกับเมล็ดสาคู</b>, <b>ก้อนกรวดกับทราย</b>, หรือ <b>ทรายหยาบกับทรายละเอียด</b> ควรใช้วิธีใดและอุปกรณ์ใด?", "c": ["การร่อน โดยใช้ตะแกรง", "การกรอง โดยใช้กระดาษกรอง", "การรินออก โดยใช้บีกเกอร์", "การระเหิด โดยใช้ตะเกียงแอลกอฮอล์"], "e": "ของแข็งที่มีขนาดอนุภาคต่างกันมาก (เล็กกับใหญ่) และมีปริมาณมาก ใช้การร่อนผ่านตะแกรงจะแยกได้รวดเร็ว"}, {"t": "การแยกสารเนื้อผสม", "q": "การแยก <b>แกลบออกจากข้าวสาร</b> (แกลบมีน้ำหนักเบากว่าข้าวสารมาก) วิธีใดในชีวิตประจำวันที่เหมาะสมที่สุด?", "c": ["การฝัด (ใช้กระด้งอาศัยลมเป่าแกลบออก)", "การระเหยแห้ง", "การใช้แม่เหล็กดึงดูด", "การกรองด้วยกระดาษกรอง"], "e": "แกลบมีน้ำหนักเบามาก เมื่อใช้กระด้งฝัด แกลบจะปลิวออกไปตามลม เหลือข้าวสารที่มีน้ำหนักมากกว่าอยู่บนกระด้ง"}, {"t": "การแยกสารเนื้อผสม", "q": "การแยก <b>กากผลไม้กับน้ำปั่น</b>, <b>กากมะพร้าวกับน้ำกะทิ (คั้นกะทิ)</b>, <b>ใบชากับน้ำชา</b> หรือ <b>น้ำใบเตยกับกากใบเตย</b> ควรใช้วิธีใด?", "c": ["การกรอง (ใช้ผ้าขาวบาง กระชอน หรือกระดาษกรอง)", "การระเหิด", "การใช้แม่เหล็กดึงดูด", "การร่อน"], "e": "เป็นการแยกของแข็งที่ไม่ละลายน้ำออกจากของเหลว จึงใช้ การกรอง ให้ของเหลวผ่านผ้าขาวบาง/กระชอน และกักกากของแข็งไว้"}, {"t": "การแยกสารเนื้อผสม", "q": "การแยกเส้น <b>ลอดช่องออกจากน้ำกะทิ</b> ควรใช้วิธีใดที่เหมาะสมตามหลักวิทยาศาสตร์?", "c": ["การกรอง (ใช้กระชอนตักกรองแยกเส้นลอดช่องออกจากน้ำกะทิ)", "การหยิบออกด้วยมือเปล่า", "การระเหยแห้ง", "การใช้แม่เหล็กดึงดูด"], "e": "ลอดช่องเป็นของแข็งชิ้นนิ่มที่ลอยอยู่ในของเหลว (น้ำกะทิ) การใช้กระชอนกรองจะแยกของแข็งออกจากของเหลวได้สะอาดและรวดเร็ว"}, {"t": "การแยกสารเนื้อผสม", "q": "การกรองผ่าน <b>ผ้าขาวบาง</b> กับ <b>กระดาษกรอง</b> วัสดุใดมีข้อดีกว่าในการแยกตะกอนขนาดเล็ก เพราะเหตุใด?", "c": ["กระดาษกรอง เพราะมีรูพรุนละเอียดกว่า แยกตะกอนเล็ก ๆ ได้ดีกว่า", "ผ้าขาวบาง เพราะกรองได้ละเอียดกว่ากระดาษกรอง", "ผ้าขาวบาง เพราะสามารถแยกเกลือที่ละลายในน้ำออกได้", "ไม่แตกต่างกันเพราะมีขนาดรูเท่ากัน"], "e": "กระดาษกรองมีรูพรุนขนาดเล็กและละเอียดกว่าผ้าขาวบาง จึงดักจับอนุภาคตะกอนขนาดเล็กได้สะอาดกว่า", "img": "filter_compare"}, {"t": "การแยกสารเนื้อผสม", "q": "การแยก <b>วุ้นเส้นกับน้ำ</b>, <b>ข้าวสารกับน้ำซาวข้าว</b> หรือ <b>น้ำผสมเมล็ดถั่วเขียว</b> วิธีใดสะดวกและเหมาะสมที่สุด?", "c": ["การรินออก", "การระเหิด", "การใช้แม่เหล็กดึงดูด", "การกลั่นลำดับส่วน"], "e": "ของแข็งจมอยู่ก้นภาชนะและไม่ละลายน้ำ จึงสามารถค่อย ๆ รินน้ำด้านบนออกได้ทันที"}, {"t": "การแยกสารเนื้อผสม", "q": "การแยก <b>ผงเหล็กกับผงถ่าน</b>, <b>เศษเหล็กปนกับขยะ</b>, <b>ตะปูเหล็กกับกรวด/น้ำตาล</b> หรือ <b>ผงตะไบเหล็กกับทราย</b> ต้องใช้วิธีใด?", "c": ["การใช้แม่เหล็กดึงดูด", "การร่อนด้วยตะแกรง", "การตกตะกอน", "การระเหยแห้ง"], "e": "เหล็กเป็นสารแม่เหล็ก จึงใช้แม่เหล็กดึงดูดแยกเหล็กออกจากสารอื่นที่ไม่ใช่สารแม่เหล็กได้อย่างหมดจด"}, {"t": "การแยกสารเนื้อผสม", "q": "จากภาพ สารเนื้อผสมรูป ก เมื่อวางทิ้งไว้ 5 นาที กลายเป็นรูป ข (ของแข็ง B อยู่ก้นภาชนะ ของเหลว A ใสอยู่ด้านบน) เป็นการแยกสารด้วยวิธีใด?", "c": ["การตกตะกอน", "การระเหยแห้ง", "การร่อน", "การระเหิด"], "e": "เมื่อตั้งสารผสมทิ้งไว้สักครู่ ของแข็ง B ที่ไม่ละลายน้ำและหนักกว่าจะตกตะกอนลงสู่ก้นภาชนะ ส่วนของเหลว A ด้านบนจะใสขึ้น", "img": "sep_sediment"}, {"t": "การแยกสารเนื้อผสม", "q": "น้องมะลินำ <b>เกลือผสมพิมเสน</b>, <b>การบูรผสมเกลือ</b> หรือ <b>เกล็ดไอโอดีนผสมทราย</b> ควรใช้วิธีใดในการแยกสาร?", "c": ["การระเหิด", "การร่อน", "การกรอง", "การตกตะกอน"], "e": "พิมเสน การบูร และเกล็ดไอโอดีน เป็นของแข็งที่ระเหิดได้ (เปลี่ยนจากของแข็งเป็นแก๊สเมื่อได้รับความร้อน) จึงแยกออกจากเกลือหรือทรายได้ด้วย การระเหิด", "img": "sep_sublimation"}, {"t": "การแยกสารเนื้อผสม", "q": "การแยกสารละลายที่ของแข็งละลายเป็นเนื้อเดียวกับของเหลว โดยให้ความร้อนจนของเหลวเปลี่ยนสถานะเป็นแก๊ส เหลือของแข็งไว้ (เช่น การทำนาเกลือจากน้ำทะเล) เรียกว่าวิธีใด?", "c": ["การระเหยแห้ง", "การระเหิด", "การตกตะกอน", "การกรอง"], "e": "การระเหยแห้ง (Evaporation) คือการทำให้น้ำ (ของเหลว) ระเหยเป็นไอ (แก๊ส) เหลือเกลือ (ของแข็ง) ไว้ ส่วน 'การระเหิด' คือของแข็งกลายเป็นแก๊สโดยไม่ผ่านของเหลว", "img": "sep_sublimation"}, {"t": "การแยกสารเนื้อผสม", "q": "หากต้องการแยก <b>ผงตะไบเหล็กออกจากน้ำเกลือ</b> และ <b>แยกเกลือออกจากน้ำ</b> ต้องใช้วิธีใดตามลำดับ?", "c": ["ใช้แม่เหล็กดึงดูดผงตะไบเหล็กออกก่อน แล้วจึงระเหยแห้งเพื่อแยกเกลือออกจากน้ำ", "กรองด้วยผ้าขาวบางก่อน แล้วใช้แม่เหล็กดึงดูดเกลือ", "ระเหิดน้ำเกลือก่อน แล้วร่อนผงตะไบเหล็ก", "ตั้งทิ้งไว้ให้เกลือตกตะกอน แล้วรินน้ำออก"], "e": "ขั้นที่ 1 ใช้แม่เหล็กดึงดูดผงตะไบเหล็กออก (หรือกรอง) ขั้นที่ 2 นำน้ำเกลือไประเหยแห้งเพื่อให้น้ำระเหยไป เหลือเกลือไว้", "img": "sep_3step"}, {"t": "การแยกสารเนื้อผสม", "q": "ในอุตสาหกรรมปิโตรเลียม การแยกน้ำมันดิบออกเป็นน้ำมันเบนซิน ดีเซล และแก๊สหุงต้ม ใช้วิธีการใด?", "c": ["การกลั่นลำดับส่วน", "การกรอง", "การระเหิด", "การตกตะกอน"], "e": "น้ำมันดิบประกอบด้วยของเหลวหลายชนิดที่มีจุดเดือดต่างกัน จึงแยกด้วยวิธี การกลั่นลำดับส่วน"}, {"t": "การแยกสารเนื้อผสม", "q": "จากตาราง ถ้าสารทั้ง 4 ชนิดผสมอยู่ด้วยกัน เมื่อนำมาร่อนด้วยตะแกรง แล้วนำสารที่ <b>ผ่านตะแกรง</b> ไปละลายน้ำ สารที่ <b>ไม่ละลายน้ำ</b> เหลือเป็นตะกอนคือสารชนิดใด?", "c": ["สารชนิด C", "สารชนิด A", "สารชนิด B", "สารชนิด D"], "e": "สารที่ผ่านตะแกรงได้คือ A และ C เมื่อนำไปละลายน้ำ สาร A ละลายน้ำ ส่วนสาร C ไม่ละลายน้ำ จึงเหลือตะกอนเป็น สารชนิด C", "img": "table_abcd"}, {"t": "การแยกสารเนื้อผสม", "q": "สารผสมชนิดใดต่อไปนี้เหมาะสมที่สุดที่จะใช้ <b>กรวยแยก</b> ในการแยกสาร?", "c": ["น้ำผสมน้ำมัน", "น้ำผสมเกลือ", "น้ำผสมลูกเหม็น", "น้ำผสมน้ำตาล"], "e": "กรวยแยกใช้แยกของเหลวตั้งแต่ 2 ชนิดขึ้นไปที่ไม่รวมเป็นเนื้อเดียวกันและมีความหนาแน่นต่างกัน เช่น น้ำกับน้ำมัน (น้ำมันลอยอยู่ชั้นบน น้ำอยู่ชั้นล่าง)", "img": "sep_funnel"}, {"t": "การแยกสารเนื้อผสม", "q": "จากตาราง สารผสม A (ของแข็ง + ของเหลว) และสารผสม B (ของแข็ง + ของแข็ง) ควรเลือกใช้วิธีแยกสารคู่ใดจึงจะเหมาะสม?", "c": ["A: การกรองหรือตกตะกอน · B: การหยิบออกหรือการร่อน", "A: การร่อนด้วยตะแกรง · B: การระเหยแห้ง", "A: การฝัด · B: การรินออก", "A: การหยิบออกเท่านั้น · B: การกรองด้วยกระดาษกรอง"], "e": "ของแข็ง+ของเหลว (A) แยกด้วยการกรอง ตกตะกอน รินออก หรือระเหยแห้ง ส่วนของแข็ง+ของแข็ง (B) แยกด้วยการหยิบออก ร่อน ฝัด ใช้แม่เหล็กดึงดูด หรือระเหิด", "img": "table_ab"}, {"t": "การแยกสารเนื้อผสม", "q": "ข้อใดถูกแม่เหล็กดึงดูดได้ <b>ทั้ง 2 อย่าง</b>?", "c": ["ตะปูเหล็ก และลวดเย็บกระดาษ", "ช้อนพลาสติก และตะปูเหล็ก", "กระป๋องอะลูมิเนียม และทราย", "ยางลบ และเศษไม้"], "e": "ตะปูและลวดเย็บกระดาษทำจากเหล็ก จึงถูกแม่เหล็กดึงดูดทั้งคู่ ระวัง! อะลูมิเนียมและทองแดงเป็นโลหะที่แม่เหล็กไม่ดึงดูด"}, {"t": "การแยกสารเนื้อผสม", "q": "มีสารผสมของ <b>ทราย เกลือ และผงตะไบเหล็ก</b> ลำดับการแยกข้อใดถูกต้องที่สุด?", "c": ["ใช้แม่เหล็กดึงผงตะไบเหล็กออก → เติมน้ำแล้วกรองแยกทราย → นำน้ำเกลือไประเหยแห้ง", "กรองทันที → ใช้แม่เหล็กดึงดูด → นำไประเหิด", "ระเหยแห้ง → ร่อน → หยิบออก", "ใช้แม่เหล็กดึงดูด → ร่อน → นำไประเหิด"], "e": "1) ใช้แม่เหล็กดูดผงตะไบเหล็กออกก่อน 2) เติมน้ำให้เกลือละลายแล้วกรองแยกทรายออก 3) ระเหยแห้งน้ำเกลือเพื่อให้ได้เกลือคืน", "img": "sep_3step"}, {"t": "หินและวัฏจักรหิน", "q": "หน้าผาในภาพมีหินเรียงเป็นชั้น ๆ หลายสี และพบเปลือกหอยฝังอยู่ในเนื้อหิน หินนี้น่าจะเป็นหินประเภทใด?", "c": ["หินตะกอน", "หินอัคนี", "หินแปร", "บอกไม่ได้"], "e": "ลักษณะเด่นของหินตะกอนคือ มักเรียงตัวเป็นชั้น ๆ และเป็นหินประเภทที่พบซากดึกดำบรรพ์ (เช่น เปลือกหอย) มากที่สุด", "img": "sedimentary_cliff"}, {"t": "หินและวัฏจักรหิน", "q": "ข้อใดจับคู่ <b>หินเดิม → หินแปร</b> ที่เกิดขึ้นได้ <b>ไม่ถูกต้อง</b>?", "c": ["หินดินดาน → หินอ่อน", "หินปูน → หินอ่อน", "หินทราย → หินควอร์ตไซต์", "หินแกรนิต → หินไนส์"], "e": "หินดินดานแปรสภาพเป็น <b>หินชนวน</b> (ไม่ใช่หินอ่อน) ส่วนหินปูนแปรเป็นหินอ่อน, หินทรายแปรเป็นหินควอร์ตไซต์, หินแกรนิตแปรเป็นหินไนส์", "img": "metamorphic_pairs"}, {"t": "ซากดึกดำบรรพ์", "q": "ข้อใด <b>ไม่ใช่</b> ซากดึกดำบรรพ์ (Fossil)?", "c": ["กระดูกวัวที่เพิ่งตายเมื่อปีที่แล้ว", "รอยเท้าไดโนเสาร์ในชั้นหิน", "ไม้กลายเป็นหิน", "แมลงที่ติดอยู่ในอำพัน"], "e": "ซากดึกดำบรรพ์คือซากหรือร่องรอยของสิ่งมีชีวิตในอดีตที่ผ่านมานานมาก (หลายพันถึงหลายล้านปี) กระดูกวัวอายุ 1 ปียังเป็นซากธรรมดา"}, {"t": "ซากดึกดำบรรพ์", "q": "เรียงลำดับขั้นตอนการเกิดซากดึกดำบรรพ์ให้ถูกต้อง: (1) แร่ธาตุแทนที่ ซากกลายเป็นหิน · (2) สิ่งมีชีวิตตายและถูกตะกอนทับถมเร็ว · (3) ตะกอนทับถมเพิ่ม กดทับเป็นหินตะกอน · (4) ส่วนอ่อนนุ่มย่อยสลาย เหลือส่วนแข็ง", "c": ["2 → 4 → 3 → 1", "4 → 2 → 1 → 3", "2 → 3 → 4 → 1", "1 → 2 → 4 → 3"], "e": "เริ่มจากสิ่งมีชีวิตตายและถูกตะกอนทับถมเร็ว (2) → ส่วนอ่อนย่อยสลายเหลือส่วนแข็ง (4) → ตะกอนทับถมเพิ่มเป็นหินตะกอน (3) → แร่ธาตุแทนที่กลายเป็นหิน (1)", "img": "fossil_steps"}, {"t": "ซากดึกดำบรรพ์", "q": "ส่วนใดของปลามีโอกาสกลายเป็นซากดึกดำบรรพ์มากที่สุด?", "c": ["ก้างและฟัน", "ครีบ", "เนื้อปลา", "ลูกตา"], "e": "จำง่าย ๆ: ส่วนแข็งเหลือ (ก้าง ฟัน กระดูก เปลือกหอย) ส่วนอ่อนหาย (เนื้อ ครีบ ลูกตา) เพราะส่วนแข็งย่อยสลายช้าและแร่ธาตุเข้าไปแทนที่ได้"}, {"t": "ซากดึกดำบรรพ์", "q": "นักธรณีวิทยาพบซากดึกดำบรรพ์ของ <b>หอยน้ำจืด</b> จำนวนมากในชั้นหิน แสดงว่าบริเวณนั้นในอดีตเคยเป็นอะไร?", "c": ["แหล่งน้ำจืด เช่น บึง หรือแม่น้ำ", "ทะเลลึก", "ทะเลทราย", "ปล่องภูเขาไฟ"], "e": "หอยน้ำจืดอาศัยในแหล่งน้ำจืด จึงบ่งชี้ว่าบริเวณนั้นในอดีตเคยเป็นบึง หนอง หรือแม่น้ำ (อ่านให้ดีว่าเป็นหอยน้ำจืดหรือหอยทะเล!)"}, {"t": "ซากดึกดำบรรพ์", "q": "แหล่งขุดค้นซากดึกดำบรรพ์ <b>ไดโนเสาร์ภูเวียง</b> อยู่ในจังหวัดใด?", "c": ["ขอนแก่น", "กระบี่", "ตาก", "เชียงใหม่"], "e": "จำคู่สำคัญในไทย: ไดโนเสาร์ภูเวียง → จ.ขอนแก่น · สุสานหอย → จ.กระบี่ · ไม้กลายเป็นหิน → จ.ตาก"}, {"t": "ซากดึกดำบรรพ์", "q": "ชั้นหินในภาพไม่เคยถูกพลิกกลับ ชั้นล่างพบซากหอยทะเลและปะการัง ชั้นบนพบซากใบไม้และกระดูกสัตว์บก ข้อสรุปใดถูกต้องที่สุด?", "c": ["บริเวณนี้เคยเป็นทะเล ต่อมาจึงกลายเป็นแผ่นดิน", "บริเวณนี้เคยเป็นแผ่นดิน ต่อมาจึงกลายเป็นทะเล", "บริเวณนี้เป็นป่ามาตลอด", "สัตว์ทะเลกับสัตว์บกอาศัยอยู่ในที่เดียวกันในเวลาเดียวกัน"], "e": "อ่านชั้นหินจากล่างขึ้นบน: ชั้นล่างเกิดก่อน (เป็นทะเล) ชั้นบนเกิดทีหลัง (กลายเป็นแผ่นดิน)", "img": "fossil_strata"}, {"t": "ซากดึกดำบรรพ์", "q": "ข้อใด <b>ไม่ใช่</b> ประโยชน์ของซากดึกดำบรรพ์?", "c": ["ใช้พยากรณ์อากาศของวันพรุ่งนี้", "บอกสภาพแวดล้อมของบริเวณนั้นในอดีต", "ช่วยบอกอายุของชั้นหิน", "ช่วยให้รู้จักสิ่งมีชีวิตในอดีต"], "e": "ซากดึกดำบรรพ์บอกเรื่องราวในอดีต (สภาพแวดล้อม อายุชั้นหิน สิ่งมีชีวิตโบราณ และเป็นแหล่งเรียนรู้/ท่องเที่ยว) ไม่ได้ใช้พยากรณ์อากาศในอนาคต"}, {"t": "หินและวัฏจักรหิน", "q": "ปราสาทหินโบราณในแถบภาคอีสาน กัมพูชา และลาว หลายแห่งสร้างจากหินชนิดใด และหินใดนิยมนำมาทำ <b>หินลับมีด</b>?", "c": ["หินศิลาแลง (ปราสาทหิน) · หินทราย (หินลับมีด)", "หินพัมมิซ (ปราสาทหิน) · หินอ่อน (หินลับมีด)", "หินดินดาน (ปราสาทหิน) · หินปูน (หินลับมีด)", "หินออบซิเดียน (ปราสาทหิน) · หินแกรนิต (หินลับมีด)"], "e": "ปราสาทหินโบราณในอีสานนิยมสร้างด้วย <b>หินศิลาแลง</b> (และหินทราย) ส่วน <b>หินทราย</b> มีเนื้อหยาบเม็ดทรายแข็งจึงนิยมนำมาทำหินลับมีด"}, {"t": "หินและวัฏจักรหิน", "q": "หากพบหินชนิดหนึ่ง เมื่อนำไปแช่น้ำแล้วมี <b>กลิ่นโคลนเปียก ๆ</b> และนิยมใช้ในอุตสาหกรรมเครื่องปั้นดินเผา/เซรามิก หินชนิดนั้นคือข้อใด?", "c": ["หินดินดาน", "หินปูน", "หินอ่อน", "หินพัมมิซ"], "e": "<b>หินดินดาน</b> เกิดจากตะกอนดินเหนียวทับถมกันแน่น เมื่อเปียกน้ำจึงมีกลิ่นดินโคลน และใช้ทำเครื่องปั้นดินเผา เซรามิก"}, {"t": "หินและวัฏจักรหิน", "q": "แร่ชนิดใดเป็นแร่ประกอบของหินอัคนีที่นิยมนำมาเป็นส่วนผสมใน <b>ยาสีฟัน</b> เพื่อป้องกันฟันผุ?", "c": ["แร่ฟลูออไรต์", "แร่ควอตซ์", "แร่ยิปซัม", "แร่ดีบุก"], "e": "<b>แร่ฟลูออไรต์ (Fluorite)</b> นำมาใช้ผลิตฟลูออไรด์เป็นส่วนผสมในยาสีฟันเพื่อช่วยป้องกันฟันผุ"}, {"t": "หินและวัฏจักรหิน", "q": "ข้อใดกล่าว <b>ไม่ถูกต้อง</b> เกี่ยวกับประโยชน์ของแร่?", "c": ["นำแร่มาใช้เป็นเครื่องประดับได้เท่านั้น", "แร่ประกอบหินบางชนิดใช้ทำยาสีฟันได้", "แร่ประกอบหินบางชนิดใช้ทำกระจกได้", "แร่บางชนิดใช้ในทางการแพทย์ได้"], "e": "แร่มีประโยชน์หลากหลายมาก ทั้งทำยาสีฟัน (ฟลูออไรต์), ทำกระจก (ควอตซ์/ทรายแก้ว), ทำเฝือกทางการแพทย์ (ยิปซัม) และเครื่องประดับ ไม่ใช่แค่เครื่องประดับเท่านั้น"}, {"t": "ซากดึกดำบรรพ์", "q": "ซากดึกดำบรรพ์แบ่งตามลักษณะสิ่งมีชีวิตและร่องรอยออกเป็น 3 ประเภท คือข้อใด?", "c": ["ซากดึกดำบรรพ์สัตว์, ซากดึกดำบรรพ์พืช และซากดึกดำบรรพ์ร่องรอย", "หินอัคนี, หินตะกอน และหินแปร", "กระดูก, ฟัน และเปลือกหอยเท่านั้น", "แบบคงสภาพ, แบบละลายน้ำ และแบบระเหิด"], "e": "แบ่งเป็น 3 ประเภท: 1) ซากดึกดำบรรพ์สัตว์ (กระดูก ฟัน เปลือกหอย) 2) ซากดึกดำบรรพ์พืช (ไม้กลายเป็นหิน ใบไม้) 3) ซากดึกดำบรรพ์ร่องรอย (รอยเท้า รอยคลาน)", "img": "fossil_3types"}, {"t": "ซากดึกดำบรรพ์", "q": "กระบวนการเกิดซากดึกดำบรรพ์ของ <b>“ภูเวียงโกซอรัส สิรินธรเน”</b> (ไดโนเสาร์กินพืชคอยาว จ.กาฬสินธุ์/ขอนแก่น) จัดเป็นซากดึกดำบรรพ์แบบใด?", "c": ["แบบซากกลายเป็นหิน (แร่ธาตุแทรกซึมแทนที่โครงสร้างกระดูก)", "แบบคงสภาพในน้ำแข็ง", "แบบคงสภาพในยางไม้อำพัน", "แบบร่องรอยการเดิน"], "e": "กระดูกไดโนเสาร์ภูเวียงโกซอรัส สิรินธรเน เกิดจากแร่ธาตุแทรกซึมเข้าไปแทนที่โครงสร้างกระดูกจนแข็งกลายเป็นหิน (แบบซากกลายเป็นหิน)"}, {"t": "ซากดึกดำบรรพ์", "q": "<b>ช้างแมมมอธ</b> ที่ถูกแช่แข็งในน้ำแข็ง และ <b>แมลงที่ติดอยู่ในอำพัน</b> จัดเป็นซากดึกดำบรรพ์แบบใด?", "c": ["แบบคงสภาพ", "แบบซากกลายเป็นหิน", "แบบรอยพิมพ์", "แบบร่องรอย"], "e": "ทั้งน้ำแข็งและยางไม้ (อำพัน) ช่วยเก็บรักษาซากสิ่งมีชีวิตให้คงรูปร่างเดิมไว้ได้แทบสมบูรณ์ เรียกว่า ซากดึกดำบรรพ์ <b>แบบคงสภาพ</b>"}, {"t": "ซากดึกดำบรรพ์", "q": "การพบซากดึกดำบรรพ์ของ <b>ปะการังและสาหร่าย</b> บริเวณ อ.โคกสำโรง จ.ลพบุรี บ่งชี้ว่าในอดีตพื้นที่นี้เคยมีสภาพแวดล้อมเป็นอย่างไร?", "c": ["เคยเป็นทะเลหรือมหาสมุทรมาก่อน", "เคยเป็นทะเลทรายแห้งแล้ง", "เคยเป็นภูเขาไฟที่กำลังปะทุ", "เคยเป็นทุ่งหิมะและธารน้ำแข็ง"], "e": "ปะการังและสาหร่ายทะเลอาศัยอยู่ในทะเล จึงบ่งชี้ว่าบริเวณ อ.โคกสำโรง จ.ลพบุรี ในอดีตเคยเป็นทะเลมาก่อน"}, {"t": "การคัดแยกขยะ", "q": "จากภาพถังขยะ 4 สี ข้อใดจับคู่ <b>สีถังขยะ — ประเภทขยะ — ตัวอย่าง</b> ได้ถูกต้องทั้งหมด?", "c": ["น้ำเงิน=ทั่วไป (กล่องโฟม) · เขียว=อินทรีย์ (เศษอาหาร) · เหลือง=รีไซเคิล (ขวดพลาสติก) · แดง=อันตราย (แบตเตอรี่)", "น้ำเงิน=รีไซเคิล · เขียว=อันตราย · เหลือง=ทั่วไป · แดง=อินทรีย์", "น้ำเงิน=อินทรีย์ · เขียว=รีไซเคิล · เหลือง=อันตราย · แดง=ทั่วไป", "น้ำเงิน=อันตราย · เขียว=ทั่วไป · เหลือง=อินทรีย์ · แดง=รีไซเคิล"], "e": "จำง่าย ๆ: <b>น้ำเงิน</b> = ทั่วไป (ย่อยยาก เช่น โฟม), <b>เขียว</b> = อินทรีย์/เปียก (เศษอาหาร), <b>เหลือง</b> = รีไซเคิล (ขวดพลาสติก กระดาษ แก้ว), <b>แดง</b> = อันตราย (ถ่านไฟฉาย แบตเตอรี่ หลอดไฟ)", "img": "waste_bins_4"}]}, "soc": {"name": "สังคมศึกษา", "en": "Social Studies", "color": "#b45309", "soft": "#fef3c7", "choiceLabels": "กขคง", "desc": "ฉบับสั้น 50 ข้อครบทุกบท: ศาสนพิธี 4 หมวด, พุทธมามกะ, บรรพชา-อุปสมบท, ภูมิศาสตร์ 3 ภาค และสมัยรัตนโกสินทร์ตอนต้น", "questions": [{"t": "รัตนโกสินทร์: การปกครอง", "q": "การปกครองส่วนกลางสมัยรัตนโกสินทร์ตอนต้น ใช้ระบบใด?", "c": ["ระบบจตุสดมภ์ (เวียง วัง คลัง นา)", "ระบบมณฑลเทศาภิบาล", "ระบบประชาธิปไตยแบบรัฐสภา", "ระบบพ่อปกครองลูก"], "e": "รัตนโกสินทร์ตอนต้นรับแบบแผนมาจากอยุธยา ใช้ระบบจตุสดมภ์ 4 กรม ได้แก่ กรมเวียง กรมวัง กรมคลัง และกรมนา", "img": "chatusadom"}, {"t": "รัตนโกสินทร์: การปกครอง", "q": "ในการปกครองส่วนกลางสมัยรัตนโกสินทร์ตอนต้น ผู้ที่ดูแล <b>ฝ่ายพลเรือน</b> และ <b>ฝ่ายทหาร</b> คือตำแหน่งใดตามลำดับ?", "c": ["สมุหนายก (พลเรือน) และ สมุหพระกลาโหม (ทหาร)", "สมุหพระกลาโหม (พลเรือน) และ สมุหนายก (ทหาร)", "เจ้าพระยาคลัง (พลเรือน) และ กรมวัง (ทหาร)", "ขุนนาง (พลเรือน) และ ไพร่ (ทหาร)"], "e": "สมุหนายกดูแลฝ่ายพลเรือน (และหัวเมืองฝ่ายเหนือ) ส่วนสมุหพระกลาโหมดูแลฝ่ายทหาร (และหัวเมืองฝ่ายใต้)", "img": "chatusadom"}, {"t": "รัตนโกสินทร์: การปกครอง", "q": "การปกครองส่วนภูมิภาคในสมัยรัตนโกสินทร์ตอนต้น แบ่งหัวเมืองออกเป็นกี่ประเภท อะไรบ้าง?", "c": ["3 ประเภท ได้แก่ หัวเมืองชั้นใน หัวเมืองชั้นนอก และเมืองประเทศราช", "2 ประเภท ได้แก่ กรุงเทพฯ และต่างจังหวัด", "4 ประเภท ได้แก่ ภาคเหนือ ภาคกลาง ภาคอีสาน และภาคใต้", "3 ประเภท ได้แก่ อำเภอ ตำบล และหมู่บ้าน"], "e": "หัวเมืองแบ่งเป็น 3 ระดับ: หัวเมืองชั้นใน (ใกล้ราชธานี), หัวเมืองชั้นนอก (เมืองพระยามหานคร), และเมืองประเทศราช (ส่งเครื่องราชบรรณาการ)"}, {"t": "รัตนโกสินทร์: การปกครอง", "q": "ในรัชกาลที่ 1 ทรงโปรดเกล้าฯ ให้ชำระสะสางและประกาศใช้กฎหมายใดเพื่อความยุติธรรมและเป็นบรรทัดฐานในการปกครอง?", "c": ["กฎหมายตราสามดวง", "รัฐธรรมนูญแห่งราชอาณาจักรไทย", "กฎหมายลักษณะโจร", "สนธิสัญญาเบาว์ริง"], "e": "รัชกาลที่ 1 โปรดเกล้าฯ ให้ชำระกฎหมายเก่าและประทับตรา 3 ดวง (ราชสีห์ คชสีห์ บัวแก้ว) เรียกว่า กฎหมายตราสามดวง"}, {"t": "รัตนโกสินทร์: เศรษฐกิจ", "q": "ลักษณะเศรษฐกิจทั่วไปในสมัยรัตนโกสินทร์ตอนต้นเป็นแบบใด?", "c": ["แบบยังชีพ (เกษตรกรรม พึ่งพาตนเอง)", "แบบอุตสาหกรรมขนาดใหญ่และส่งออกเทคโนโลยี", "แบบพาณิชยกรรมเสรีเต็มรูปแบบ", "แบบสังคมนิยมวางแผนจากส่วนกลาง"], "e": "ประชาชนส่วนใหญ่ทำเกษตรกรรมแบบยังชีพ (ปลูกข้าว พืชผักไว้กินเองในครอบครัว เหลือจึงนำไปแลกเปลี่ยนหรือขาย)"}, {"t": "รัตนโกสินทร์: เศรษฐกิจ", "q": "การค้าขายกับต่างประเทศในสมัยรัตนโกสินทร์ตอนต้น (โดยเฉพาะ ร.2–ร.3) มีลักษณะเด่นอย่างไร?", "c": ["การค้าสำเภากับต่างประเทศ เช่น จีน และชาติตะวันตก (อังกฤษ ฮอลันดา)", "การขนส่งสินค้าทางเครื่องบิน", "ไม่ติดต่อค้าขายกับต่างประเทศเลย", "ค้าขายเฉพาะกับประเทศเพื่อนบ้านทางบกเท่านั้น"], "e": "สมัยรัตนโกสินทร์ตอนต้นมีการแต่งเรือสำเภาไปค้าขายกับจีนและชาติตะวันตกอย่างคึกคัก โดยเฉพาะในสมัยรัชกาลที่ 3"}, {"t": "รัตนโกสินทร์: เศรษฐกิจ", "q": "ภาษี 4 ประเภทในสมัยรัตนโกสินทร์ตอนต้น ข้อใดจับคู่ความหมายได้ <b>ถูกต้อง</b>?", "c": ["จังกอบ = ภาษีผ่านด่านสินค้า · ส่วย = สิ่งของหรือเงินส่งแทนแรงงาน", "อากร = ค่าธรรมเนียมติดต่อราชการ · ฤชา = ภาษีผ่านด่านสินค้า", "ส่วย = ภาษีที่เก็บจากรายได้การทำนา · จังกอบ = ค่าธรรมเนียมศาล", "ฤชา = เงินส่งแทนการเกณฑ์แรงงาน · อากร = ภาษีผ่านด่านทางน้ำ"], "e": "จำง่าย ๆ: อากร = ภาษีจากรายได้/อาชีพ, ส่วย = ส่งแทนแรงงาน, จังกอบ = ภาษีผ่านด่านสินค้า, ฤชา = ค่าธรรมเนียมติดต่อราชการ", "img": "tax_4types"}, {"t": "รัตนโกสินทร์: เศรษฐกิจ", "q": "ในรัชกาลที่ 3 เริ่มมีการจัดเก็บภาษีด้วยระบบใดเพื่อเพิ่มรายได้ให้แก่รัฐ?", "c": ["ระบบเจ้าภาษีนายอากร", "ระบบภาษีมูลค่าเพิ่ม (VAT)", "ระบบสหกรณ์การเกษตร", "ระบบธนาคารพาณิชย์"], "e": "รัชกาลที่ 3 ทรงนำระบบ เจ้าภาษีนายอากร (ให้เอกชนประมูลผูกขาดเก็บภาษีส่งรัฐ) มาใช้ ทำให้รัฐมีรายได้เพิ่มขึ้นมาก"}, {"t": "รัตนโกสินทร์: สังคม", "q": "สังคมไทยสมัยรัตนโกสินทร์ตอนต้นใช้ระบบใดในการกำหนดฐานะและสิทธิหน้าที่ของบุคคล?", "c": ["ระบบศักดินา", "ระบบวรรณะ 4 วรรณะ", "ระบบประชาธิปไตย", "ระบบทุนนิยม"], "e": "ระบบศักดินาใช้กำหนดลำดับชั้น ฐานะ และสิทธิหน้าที่ของคนในสังคม (แบ่งชนชั้นหลัก ได้แก่ กษัตริย์ เชื้อพระวงศ์ ขุนนาง ไพร่ ทาส และพระสงฆ์)", "img": "sakdina"}, {"t": "รัตนโกสินทร์: สังคม", "q": "ในโครงสร้างสังคมสมัยรัตนโกสินทร์ตอนต้น ข้อใดกล่าวถึง <b>ไพร่</b> และ <b>ทาส</b> ได้ถูกต้อง?", "c": ["ไพร่คือสามัญชนทั่วไปที่ต้องเข้าเวรรับราชการ ส่วนทาสคือผู้ที่ต้องทำงานรับใช้นายเงินหรือใช้หนี้", "ไพร่คือขุนนางชั้นผู้ใหญ่ ส่วนทาสคือพ่อค้าชาวจีน", "ไพร่และทาสไม่ต้องทำงานรับใช้ใคร มีอิสระเต็มที่", "ไพร่คือพระสงฆ์ ส่วนทาสคือเชื้อพระวงศ์"], "e": "ไพร่เป็นพลเมืองส่วนใหญ่ของประเทศ (สามัญชน) มีหน้าที่เข้าเวรรับราชการหรือส่งส่วย ส่วนทาสเป็นชนชั้นล่างสุดที่ขาดอิสรภาพ เช่น ทาสสินไถ่"}, {"t": "การย้ายราชธานี และ ร.1–ร.3", "q": "ข้อใด <b>ไม่ใช่</b> สาเหตุของการย้ายราชธานีจากกรุงธนบุรีมายังกรุงรัตนโกสินทร์?", "c": ["ฝั่งธนบุรีอยู่ห่างไกลจากแม่น้ำเจ้าพระยา ไม่มีน้ำใช้", "ธนบุรีเป็นเมืองอกแตก แม่น้ำไหลผ่านกลางเมือง ข้าศึกโจมตีได้ง่าย", "พระราชวังกรุงธนบุรีขนาบด้วยวัด 2 ด้าน ขยายเมืองได้ยาก และมีปัญหาน้ำกัดเซาะตลิ่ง", "ฝั่งตะวันออก (รัตนโกสินทร์) เป็นที่ราบกว้าง ขยายเมืองได้สะดวก และมีแม่น้ำเป็นปราการธรรมชาติ"], "e": "กรุงธนบุรีมีแม่น้ำเจ้าพระยาไหลผ่านกลางเมือง (เมืองอกแตก) ขนาบด้วยวัดแจ้งและวัดท้ายตลาด และถูกน้ำกัดเซาะตลิ่ง จึงย้ายมาฝั่งตะวันออกที่กว้างขวางและป้องกันข้าศึกได้ดีกว่า", "img": "rattanakosin_map"}, {"t": "การย้ายราชธานี และ ร.1–ร.3", "q": "กรุงรัตนโกสินทร์ตั้งอยู่บนฝั่งใดของแม่น้ำเจ้าพระยา และใครเป็นผู้สถาปนา?", "c": ["ฝั่งตะวันออก · พระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช (รัชกาลที่ 1)", "ฝั่งตะวันตก · สมเด็จพระเจ้าตากสินมหาราช", "ฝั่งตะวันออก · พระบาทสมเด็จพระพุทธเลิศหล้านภาลัย (รัชกาลที่ 2)", "ฝั่งตะวันตก · พระบาทสมเด็จพระนั่งเกล้าเจ้าอยู่หัว (รัชกาลที่ 3)"], "e": "รัชกาลที่ 1 ทรงย้ายราชธานีจากฝั่งตะวันตก (กรุงธนบุรี) มายังฝั่งตะวันออกของแม่น้ำเจ้าพระยา คือ กรุงรัตนโกสินทร์", "img": "rattanakosin_map"}, {"t": "การย้ายราชธานี และ ร.1–ร.3", "q": "พระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช ทรงสถาปนากรุงรัตนโกสินทร์พร้อมพิธียกเสาหลักเมืองเมื่อวันที่เท่าใด?", "c": ["วันที่ 21 เมษายน พ.ศ. 2325", "วันที่ 6 เมษายน พ.ศ. 2310", "วันที่ 5 ธันวาคม พ.ศ. 2325", "วันที่ 23 ตุลาคม พ.ศ. 2394"], "e": "พิธียกเสาหลักเมืองและสถาปนากรุงรัตนโกสินทร์จัดขึ้นเมื่อวันที่ 21 เมษายน พ.ศ. 2325"}, {"t": "การย้ายราชธานี และ ร.1–ร.3", "q": "เมื่อสถาปนากรุงรัตนโกสินทร์ รัชกาลที่ 1 โปรดเกล้าฯ ให้สร้างพระบรมมหาราชวังและวัดคู่บ้านคู่เมืองวัดใดขึ้นในเขตพระราชฐาน?", "c": ["วัดพระศรีรัตนศาสดาราม (วัดพระแก้ว)", "วัดระฆังโฆสิตาราม", "วัดอรุณราชวราราม (วัดแจ้ง)", "วัดพนัญเชิงวรวิหาร"], "e": "รัชกาลที่ 1 โปรดเกล้าฯ ให้สร้างพระบรมมหาราชวังและวัดพระศรีรัตนศาสดาราม (วัดพระแก้ว) เพื่อประดิษฐานพระแก้วมรกต ส่วนวัดระฆังฯ อยู่ฝั่งธนบุรีและมีมาตั้งแต่สมัยอยุธยา"}, {"t": "การย้ายราชธานี และ ร.1–ร.3", "q": "เหตุการณ์สำคัญใดเกิดขึ้นในสมัย <b>รัชกาลที่ 1</b>?", "c": ["สงครามเก้าทัพ การชำระกฎหมายตราสามดวง และพระราชนิพนธ์รามเกียรติ์", "ยุคทองแห่งวรรณคดี มีกวีเอกสุนทรภู่ และพระราชนิพนธ์อิเหนา", "การทำสนธิสัญญาเบอร์นี และการบูรณะวัดโพธิ์เป็นแหล่งความรู้", "การเลิกทาสและสร้างทางรถไฟสายแรก"], "e": "รัชกาลที่ 1 เป็นยุคก่อตั้งและป้องกันบ้านเมือง มีเหตุการณ์เด่นคือ สงครามเก้าทัพ (พ.ศ. 2328), กฎหมายตราสามดวง และพระราชนิพนธ์รามเกียรติ์"}, {"t": "การย้ายราชธานี และ ร.1–ร.3", "q": "รัชกาลใดได้รับการยกย่องว่าเป็น <b>“ยุคทองแห่งวรรณคดี”</b> มีกวีเอกคือสุนทรภู่ และบทละครเรื่องอิเหนา ไกรทอง สังข์ทอง?", "c": ["รัชกาลที่ 2 (พระบาทสมเด็จพระพุทธเลิศหล้านภาลัย)", "รัชกาลที่ 1 (พระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช)", "รัชกาลที่ 3 (พระบาทสมเด็จพระนั่งเกล้าเจ้าอยู่หัว)", "รัชกาลที่ 4 (พระบาทสมเด็จพระจอมเกล้าเจ้าอยู่หัว)"], "e": "รัชกาลที่ 2 บ้านเมืองสงบสุข พระองค์ทรงปรีชาสามารถด้านศิลปะและวรรณคดี จนสมัยนี้ได้รับยกย่องว่าเป็นยุคทองของวรรณคดีไทย"}, {"t": "การย้ายราชธานี และ ร.1–ร.3", "q": "รัชกาลที่ 3 (พระบาทสมเด็จพระนั่งเกล้าเจ้าอยู่หัว) ทรงได้รับพระราชสมัญญานามว่า <b>“เจ้าสัว”</b> เพราะเหตุใด?", "c": ["ทรงเชี่ยวชาญการค้าสำเภากับต่างประเทศ (โดยเฉพาะจีน) จนสร้างความมั่งคั่งให้บ้านเมือง", "ทรงแต่งวรรณคดีมากที่สุดในสมัยรัตนโกสินทร์", "ทรงเป็นผู้ย้ายเมืองหลวงจากกรุงธนบุรีมาฝั่งตะวันออก", "ทรงประกาศเลิกทาสทั่วราชอาณาจักร"], "e": "รัชกาลที่ 3 ทรงส่งเสริมการค้าสำเภากับจีนจนมีพระราชทรัพย์จำนวนมาก (เงินถุงแดง) และทรงทำสนธิสัญญาเบอร์นีกับอังกฤษ รวมถึงบูรณะวัดโพธิ์"}, {"t": "การย้ายราชธานี และ ร.1–ร.3", "q": "สนธิสัญญาทางการค้ากับอังกฤษที่ทำขึ้นในสมัย <b>รัชกาลที่ 3</b> และวัดที่ทรงบูรณะให้เป็นแหล่งจารึกสรรพวิชาความรู้คือข้อใด?", "c": ["สนธิสัญญาเบอร์นี และ วัดพระเชตุพนวิมลมังคลาราม (วัดโพธิ์)", "สนธิสัญญาเบาว์ริง และ วัดพระแก้ว", "สนธิสัญญาเบอร์นี และ วัดอรุณราชวราราม", "กฎหมายตราสามดวง และ วัดสุทัศนเทพวราราม"], "e": "สมัย ร.3 ทำสนธิสัญญาเบอร์นีกับอังกฤษ (พ.ศ. 2369) และโปรดให้จารึกวิชาความรู้ต่าง ๆ ไว้ที่วัดโพธิ์ จนได้ชื่อว่ามหาวิทยาลัยแห่งแรกของไทย"}, {"t": "ศาสนพิธี", "q": "<b>ศาสนพิธี</b> หมายถึงข้อใด และแบ่งออกเป็นกี่ประเภท?", "c": ["พิธีกรรมและระเบียบพิธีทางศาสนาที่ควรปฏิบัติ แบ่งเป็น 4 ประเภท", "คำสอนเรื่องอริยสัจ 4 แบ่งเป็น 3 ประเภท", "การเดินทางไปท่องเที่ยววัด แบ่งเป็น 2 ประเภท", "การสร้างพระพุทธรูป แบ่งเป็น 5 ประเภท"], "e": "ศาสนพิธีคือระเบียบแบบแผนและพิธีกรรมทางศาสนา แบ่งเป็น 4 ประเภท ได้แก่ บุญพิธี กุศลพิธี ทานพิธี และปกิณกะพิธี", "img": "sasanapiti"}, {"t": "ศาสนพิธี", "q": "พิธีทำบุญเพื่อความสุขและความเจริญ เช่น ทำบุญตักบาตร ทำบุญวันเกิด ทำบุญขึ้นบ้านใหม่ หรือทำบุญอุทิศส่วนกุศล จัดเป็นศาสนพิธีประเภทใด?", "c": ["บุญพิธี", "กุศลพิธี", "ทานพิธี", "ปกิณกะพิธี"], "e": "บุญพิธี คือพิธีทำบุญในโอกาสต่าง ๆ ของชีวิตทั้งงานมงคล (ขึ้นบ้านใหม่ วันเกิด แต่งงาน) และงานอวมงคล (งานศพ อุทิศส่วนกุศล)"}, {"t": "ศาสนพิธี", "q": "พิธีที่เกี่ยวกับการอบรมความดีงาม ฝึกปฏิบัติตนทางศาสนา เช่น การรักษาศีล สวดมนต์ แสดงตนเป็นพุทธมามกะ บรรพชาอุปสมบท จัดอยู่ในหมวดใด?", "c": ["กุศลพิธี", "บุญพิธี", "ทานพิธี", "ปกิณกะพิธี"], "e": "กุศลพิธี เป็นพิธีที่มุ่งฝึกฝนอบรมตนเองให้เกิดกุศลและความดีงามทางศาสนา"}, {"t": "ศาสนพิธี", "q": "การถวายสังฆทาน การทอดกฐิน และการทอดผ้าป่า จัดอยู่ในศาสนพิธีประเภทใด?", "c": ["ทานพิธี", "บุญพิธี", "กุศลพิธี", "ปกิณกะพิธี"], "e": "ทานพิธี คือพิธีที่เกี่ยวข้องกับการให้ทาน ถวายสิ่งของหรือจตุปัจจัยแด่พระสงฆ์ เช่น สังฆทาน กฐิน ผ้าป่า"}, {"t": "ศาสนพิธี", "q": "พิธีเบ็ดเตล็ด มารยาทและวิธีปฏิบัติต่าง ๆ เช่น การอาราธนาศีล การอาราธนาพระปริตร การประเคนของแด่พระสงฆ์ และวิธีจุดธูปเทียน คือข้อใด?", "c": ["ปกิณกะพิธี", "กุศลพิธี", "บุญพิธี", "ทานพิธี"], "e": "ปกิณกะพิธี แปลว่าพิธีเบ็ดเตล็ด ครอบคลุมมารยาทและขั้นตอนย่อยที่ใช้ประกอบในงานพิธีต่าง ๆ"}, {"t": "ศาสนพิธี", "q": "ข้อใด <b>ไม่ใช่</b> ประโยชน์ของศาสนพิธี?", "c": ["ทำให้เกิดความฟุ่มเฟือยและแข่งขันกันอวดฐานะ", "ช่วยขัดเกลากิเลสและเป็นเครื่องยึดเหนี่ยวจิตใจ", "ช่วยสืบทอดพระพุทธศาสนาและวัฒนธรรมอันดีงาม", "ช่วยทำนุบำรุงศาสนาและเป็นแบบอย่างชาวพุทธที่ดี"], "e": "ประโยชน์ของศาสนพิธี ได้แก่ ขัดเกลากิเลส ยึดเหนี่ยวจิตใจ สืบทอดศาสนาและวัฒนธรรม ไม่ใช่เพื่อความฟุ่มเฟือย"}, {"t": "พุทธมามกะ และ บรรพชา-อุปสมบท", "q": "<b>พุทธมามกะ</b> หมายถึงข้อใด และผู้หญิงที่แสดงตนเป็นชาวพุทธเรียกว่าอะไร?", "c": ["ผู้ประกาศตนว่านับถือพระพุทธศาสนา · หญิงเรียก พุทธมามิกา", "ผู้บวชเป็นพระภิกษุ · หญิงเรียก แม่ชี", "ผู้สร้างวัด · หญิงเรียก อุบาสิกา", "ผู้บวชเป็นสามเณร · หญิงเรียก สามเณรี"], "e": "พุทธมามกะคือผู้ประกาศตนนับถือพระพุทธศาสนา ยอมรับพระรัตนตรัยเป็นที่พึ่ง (ชายเรียก พุทธมามกะ · หญิงเรียก พุทธมามิกา)"}, {"t": "พุทธมามกะ และ บรรพชา-อุปสมบท", "q": "การแสดงตนเป็นพุทธมามกะ และการบรรพชาอุปสมบท จัดอยู่ในศาสนพิธีหมวดใด?", "c": ["กุศลพิธี", "บุญพิธี", "ทานพิธี", "ปกิณกะพิธี"], "e": "เป็นพิธีที่ฝึกปฏิบัติตนทางศาสนาเพื่อให้เกิดความดีงาม จึงอยู่ในหมวด กุศลพิธี", "img": "sasanapiti"}, {"t": "พุทธมามกะ และ บรรพชา-อุปสมบท", "q": "ข้อใดเปรียบเทียบ <b>การบรรพชา</b> กับ <b>การอุปสมบท</b> ได้ถูกต้อง?", "c": ["บรรพชา = บวชสามเณร (ศีล 10) · อุปสมบท = บวชพระภิกษุ (ศีล 227, อายุ 20 ปีขึ้นไป)", "บรรพชา = บวชพระภิกษุ (ศีล 227) · อุปสมบท = บวชสามเณร (ศีล 10)", "บรรพชา = ศีล 5 · อุปสมบท = ศีล 8", "ทั้งสองอย่างต้องมีอายุ 20 ปีบริบูรณ์ขึ้นไปเหมือนกัน"], "e": "บรรพชา = บวชเณร (ศีล 10) · อุปสมบท = บวชพระ (ชายอายุ 20 ปีบริบูรณ์ขึ้นไป ศีล 227 และทำพิธีในพระอุโบสถ)", "img": "ordain_compare"}, {"t": "พุทธมามกะ และ บรรพชา-อุปสมบท", "q": "ผู้เตรียมตัวบวชพระ (โกนผม นุ่งขาวห่มขาว) เรียกว่าอะไร และพระผู้เป็นประธานในการบวชเรียกว่าอะไร?", "c": ["นาค และ พระอุปัชฌาย์", "เณร และ มรรคนายก", "อุบาสก และ พระคู่สวด", "พุทธมามกะ และ เจ้าอาวาส"], "e": "ผู้เตรียมบวชพระเรียกว่า นาค และพระภิกษุผู้เป็นประธานรับไว้ในปกครองเรียกว่า พระอุปัชฌาย์"}, {"t": "พุทธมามกะ และ บรรพชา-อุปสมบท", "q": "ข้อใด <b>ไม่ใช่</b> อัฐบริขาร (เครื่องใช้ 8 อย่างของพระภิกษุ)?", "c": ["รองเท้า", "บาตร", "ประคดเอว", "มีดโกน"], "e": "อัฐบริขาร 8 คือ สบง จีวร สังฆาฏิ บาตร มีดโกน เข็ม ประคดเอว และธมกรก (เครื่องกรองน้ำ)"}, {"t": "พุทธมามกะ และ บรรพชา-อุปสมบท", "q": "การทอดกฐินแตกต่างจากการทอดผ้าป่าอย่างไร?", "c": ["กฐินทอดได้ภายใน 1 เดือนหลังออกพรรษา ส่วนผ้าป่าทอดได้ตลอดทั้งปี", "กฐินทอดได้ตลอดทั้งปี ส่วนผ้าป่าทอดได้เฉพาะหลังออกพรรษา", "กฐินเป็นบุญพิธี ส่วนผ้าป่าเป็นกุศลพิธี", "ไม่แตกต่างกันเลย"], "e": "กฐินมีเวลาจำกัด 1 เดือนหลังวันออกพรรษา ส่วนผ้าป่าทำได้ตลอดปี และทั้งคู่จัดอยู่ในหมวด ทานพิธี"}, {"t": "พุทธมามกะ และ บรรพชา-อุปสมบท", "q": "การจุดธูปบูชาพระรัตนตรัย นิยมใช้ธูปกี่ดอก เพื่อบูชาสิ่งใด?", "c": ["3 ดอก บูชาพระพุทธ พระธรรม และพระสงฆ์", "1 ดอก บูชาเจ้าที่", "5 ดอก บูชาศีล 5", "9 ดอก บูชาเทวดา"], "e": "ธูป 3 ดอก ใช้บูชาพระรัตนตรัย ได้แก่ พระพุทธ พระธรรม และพระสงฆ์"}, {"t": "พุทธมามกะ และ บรรพชา-อุปสมบท", "q": "ข้อใดปฏิบัติถูกต้องในพิธีแสดงตนเป็นพุทธมามกะ?", "c": ["แต่งกายสุภาพสีขาว สำรวมกาย วาจา ใจ และกล่าวคำปฏิญาณด้วยตนเองต่อหน้าพระสงฆ์", "ให้ผู้ปกครองกล่าวคำปฏิญาณแทน", "แต่งกายสีฉูดฉาดเพื่อความเป็นสิริมงคล", "ต้องทำพิธีในเวลากลางคืนเท่านั้น"], "e": "ผู้แสดงตนแต่งกายสุภาพ (นิยมสีขาว) สำรวมกาย วาจา ใจ และกล่าวคำปฏิญาณด้วยตนเองต่อหน้าพระสงฆ์"}, {"t": "ภูมิศาสตร์: ภาคเหนือ", "q": "ยอดเขาที่สูงที่สุดในประเทศไทยคือข้อใด และลักษณะภูมิประเทศหลักของภาคเหนือเป็นอย่างไร?", "c": ["ดอยอินทนนท์ จ.เชียงใหม่ · ภูเขาสูงสลับหุบเขาแนวเหนือ–ใต้", "ภูกระดึง จ.เลย · ที่ราบสูงรูปแอ่งกระทะ", "เขาใหญ่ จ.นครราชสีมา · ที่ราบลุ่มแม่น้ำกว้างใหญ่", "ดอยสุเทพ จ.เชียงใหม่ · ชายฝั่งทะเลยาว"], "e": "ภาคเหนือเป็นภูเขาสูงสลับหุบเขา มียอดเขาสูงสุดคือ ดอยอินทนนท์ จ.เชียงใหม่ (สูงประมาณ 2,565 เมตร)", "img": "thai_3regions"}, {"t": "ภูมิศาสตร์: ภาคเหนือ", "q": "แม่น้ำสายสำคัญในภาคเหนือ <b>ปิง วัง ยม น่าน</b> ไหลลงใต้ไปรวมกันเป็นแม่น้ำสายใดที่ จ.นครสวรรค์?", "c": ["แม่น้ำเจ้าพระยา", "แม่น้ำโขง", "แม่น้ำมูล", "แม่น้ำป่าสัก"], "e": "แม่น้ำปิง วัง ยม น่าน เป็นต้นน้ำสำคัญของภาคเหนือ ไหลมารวมกันเป็น แม่น้ำเจ้าพระยา ที่ปากน้ำโพ จ.นครสวรรค์"}, {"t": "ภูมิศาสตร์: ภาคเหนือ", "q": "เพราะเหตุใดภาคเหนือจึงมีอากาศหนาวเย็นที่สุดในฤดูหนาว?", "c": ["เป็นพื้นที่ภูเขาสูง อยู่เหนือสุด และได้รับลมมรสุมตะวันออกเฉียงเหนือ", "อยู่ใกล้ทะเลมากที่สุด", "ได้รับลมมรสุมตะวันตกเฉียงใต้ตลอดทั้งปี", "มีแม่น้ำหลายสายไหลผ่าน"], "e": "พื้นที่สูง อยู่ละติจูดเหนือสุด และรับลมหนาวแห้งจาก ลมมรสุมตะวันออกเฉียงเหนือ (ต.ค.–ก.พ.)", "img": "monsoon_winds"}, {"t": "ภูมิศาสตร์: ภาคเหนือ", "q": "ชาวภาคเหนือนิยมทำ <b>นาขั้นบันได</b> เพราะเหตุใด?", "c": ["พื้นที่เป็นภูเขาลาดชัน ขั้นบันไดช่วยกักเก็บน้ำและลดการพังทลายของดิน", "เป็นที่ราบลุ่มกว้างใหญ่และน้ำท่วมทุกปี", "ดินเค็มจึงต้องยกชั้นดินขึ้นสูง", "อากาศร้อนจัดและแห้งแล้งตลอดปี"], "e": "ภาคเหนือมีที่ราบแคบและไหล่เขาลาดชัน การทำนาขั้นบันไดช่วยชะลอการไหลของน้ำและป้องกันดินถล่ม"}, {"t": "ภูมิศาสตร์: ภาคเหนือ", "q": "ปัญหาหมอกควัน PM2.5 ในภาคเหนือช่วงต้นปี มีสาเหตุหลักจากข้อใด?", "c": ["การเผาป่าและเผาเศษวัสดุทางการเกษตร", "น้ำท่วมขัง", "ดินเค็ม", "การทำนาเกลือ"], "e": "การเผาในที่โล่งทำให้เกิดควัน และภูมิประเทศแบบแอ่งหุบเขาทำให้ฝุ่นควันสะสมลอยค้าง"}, {"t": "ภูมิศาสตร์: ภาคเหนือ", "q": "แร่พลังงานสำคัญที่พบมากใน อ.แม่เมาะ จ.ลำปาง (ภาคเหนือ) เพื่อใช้ผลิตกระแสไฟฟ้าคือข้อใด?", "c": ["ถ่านหินลิกไนต์", "เกลือหินและโพแทช", "หินปูน", "น้ำมันดิบอ่าวไทย"], "e": "อ.แม่เมาะ จ.ลำปาง เป็นแหล่งถ่านหินลิกไนต์สำคัญของภาคเหนือ ใช้เป็นเชื้อเพลิงผลิตกระแสไฟฟ้า"}, {"t": "ภูมิศาสตร์: ภาคกลาง", "q": "ภาคใดได้ชื่อว่าเป็น <b>“อู่ข้าวอู่น้ำ”</b> ของประเทศไทย และมีลักษณะภูมิประเทศอย่างไร?", "c": ["ภาคกลาง · ที่ราบลุ่มแม่น้ำ ดินตะกอนอุดมสมบูรณ์", "ภาคเหนือ · ภูเขาสูงสลับหุบเขา", "ภาคตะวันออกเฉียงเหนือ · ที่ราบสูงดินทราย", "ภาคใต้ · คาบสมุทรและชายฝั่งทะเล"], "e": "ภาคกลางเป็นที่ราบลุ่มแม่น้ำเจ้าพระยา ดินตะกอนอุดมสมบูรณ์ มีระบบชลประทานดี เหมาะแก่การทำนาปลูกข้าว", "img": "thai_3regions"}, {"t": "ภูมิศาสตร์: ภาคกลาง", "q": "ภาคกลางมีโรงงานอุตสาหกรรมและประชากรหนาแน่นมากที่สุด เพราะเหตุใด?", "c": ["พื้นที่ราบ คมนาคมสะดวก ใกล้เมืองหลวงและท่าเรือ", "มีภูเขาสูงและอากาศหนาวเย็นตลอดปี", "มีพื้นที่มากที่สุดในประเทศไทย", "อยู่ติดแม่น้ำโขงและชายแดนประเทศเพื่อนบ้าน"], "e": "ภาคกลางเป็นที่ราบกว้าง มีกรุงเทพมหานครเป็นศูนย์กลางเศรษฐกิจ คมนาคมทั้งทางบก น้ำ อากาศสะดวก"}, {"t": "ภูมิศาสตร์: ภาคกลาง", "q": "ปัญหาสิ่งแวดล้อมที่พบมากที่สุดในภาคกลางคือข้อใด?", "c": ["น้ำท่วม น้ำเน่าเสีย และความแออัดของชุมชน", "ภัยแล้งและดินเค็ม", "ไฟป่าบนดอยสูง", "พายุหิมะ"], "e": "พื้นที่ราบลุ่มต่ำทำให้น้ำท่วมขังง่าย และมีชุมชนกับโรงงานอุตสาหกรรมหนาแน่นจึงเกิดน้ำเสียและความแออัด"}, {"t": "ภูมิศาสตร์: ภาคกลาง", "q": "ทรัพยากร <b>หินปูนที่ จ.สระบุรี</b> (ภาคกลาง) นำไปใช้ประโยชน์ด้านใดมากที่สุด?", "c": ["ผลิตปูนซีเมนต์", "ผลิตกระแสไฟฟ้า", "ทำเครื่องประดับ", "ทำนาเกลือ"], "e": "จ.สระบุรีมีแหล่งหินปูนขนาดใหญ่ เป็นศูนย์กลางอุตสาหกรรมผลิตปูนซีเมนต์ของไทย"}, {"t": "ภูมิศาสตร์: ภาคกลาง", "q": "จังหวัดนครนายก (เขื่อนขุนด่านปราการชล น้ำตกสาริกา) จัดอยู่ในภาคใดตามการแบ่ง 6 ภาค?", "c": ["ภาคกลาง", "ภาคเหนือ", "ภาคตะวันออกเฉียงเหนือ", "ภาคตะวันตก"], "e": "ตามการแบ่งภูมิภาค 6 ภาค (หลักสูตร ป.6) จ.นครนายก อยู่ในภาคกลาง (ภาคกลางมี 22 จังหวัดรวม กทม.)"}, {"t": "ภูมิศาสตร์: ภาคอีสาน", "q": "ลักษณะภูมิประเทศของภาคตะวันออกเฉียงเหนือ (ภาคอีสาน) คือข้อใด?", "c": ["ที่ราบสูงโคราช รูปคล้ายแอ่งกระทะ ขอบตะวันตกและใต้สูง ตรงกลางต่ำ", "ที่ราบลุ่มแม่น้ำดินตะกอน", "ภูเขาสูงสลับหุบเขาแคบ ๆ", "ชายฝั่งทะเลยาวและเกาะแก่ง"], "e": "ภาคอีสานเป็นที่ราบสูงโคราช มีทิวเขาเพชรบูรณ์และพนมดงรักเป็นขอบสูง คล้ายแอ่งกระทะ", "img": "thai_3regions"}, {"t": "ภูมิศาสตร์: ภาคอีสาน", "q": "แม่น้ำ <b>มูล</b> และ <b>แม่น้ำชี</b> ในภาคตะวันออกเฉียงเหนือ ไหลไปลงแม่น้ำสายใด?", "c": ["แม่น้ำโขง", "แม่น้ำเจ้าพระยา", "แม่น้ำป่าสัก", "อ่าวไทย"], "e": "แม่น้ำมูลและแม่น้ำชีไหลมารวมกันที่ จ.อุบลราชธานี แล้วไหลลงสู่ แม่น้ำโขง"}, {"t": "ภูมิศาสตร์: ภาคอีสาน", "q": "ดินส่วนใหญ่ของภาคตะวันออกเฉียงเหนือมีลักษณะอย่างไร และปลูกพืชไร่ชนิดใดได้ดี?", "c": ["ดินทราย เก็บน้ำไม่อยู่ มีดินเค็ม · เหมาะกับพืชทนแล้ง เช่น มันสำปะหลัง อ้อย", "ดินตะกอนอุดมสมบูรณ์มาก · เหมาะกับสวนผลไม้เมืองหนาว", "ดินเหนียวน้ำขังตลอดปี · เหมาะกับยางพารา", "ดินภูเขาไฟ · เหมาะกับชาและกาแฟ"], "e": "อีสานฝนน้อยและเป็นดินทรายไม่อุ้มน้ำ จึงนิยมปลูกพืชทนแล้งอย่างมันสำปะหลัง อ้อย และข้าวหอมมะลิ (เช่น ทุ่งกุลาร้องไห้)"}, {"t": "ภูมิศาสตร์: ภาคอีสาน", "q": "<b>ทุ่งกุลาร้องไห้</b> ในภาคตะวันออกเฉียงเหนือมีชื่อเสียงด้านผลผลิตใด และภาคอีสานมีแร่ธาตุเด่นอะไร?", "c": ["ข้าวหอมมะลิ · แร่เกลือหินและโพแทช", "ลำไย · ถ่านหินลิกไนต์", "ยางพารา · แร่ดีบุก", "สับปะรด · หินปูน"], "e": "ทุ่งกุลาร้องไห้ปลูกข้าวหอมมะลิคุณภาพดีเยี่ยม และใต้ดินภาคอีสานมีแร่เกลือหิน โพแทช และก๊าซธรรมชาติน้ำพอง"}, {"t": "ภูมิศาสตร์: ภาคอีสาน", "q": "ประเพณี <b>บุญบั้งไฟ</b> ของภาคอีสานสะท้อนความสัมพันธ์กับสิ่งแวดล้อมอย่างไร?", "c": ["ภาคอีสานแห้งแล้งฝนน้อย จึงจุดบั้งไฟบูชาพญาแถนเพื่อขอฝนก่อนฤดูทำนา", "ภาคอีสานน้ำท่วมทุกปีจึงจุดบั้งไฟไล่น้ำ", "ภาคอีสานหนาวจัดจึงจุดไฟให้ความอบอุ่น", "เพื่อฉลองการจับปลาทะเล"], "e": "ประเพณีบุญบั้งไฟ (เด่นที่ จ.ยโสธร) เกิดจากภูมิอากาศที่แห้งแล้ง ชาวบ้านจึงจัดพิธีขอฝนก่อนลงมือทำนา"}, {"t": "ภูมิศาสตร์: ภาคอีสาน", "q": "ภาคใดมี <b>พื้นที่มากที่สุด</b> ในประเทศไทย (ประมาณ 1 ใน 3 ของประเทศ)?", "c": ["ภาคตะวันออกเฉียงเหนือ (20 จังหวัด)", "ภาคกลาง (22 จังหวัด)", "ภาคเหนือ (9 จังหวัด)", "ภาคใต้ (14 จังหวัด)"], "e": "ภาคตะวันออกเฉียงเหนือมีพื้นที่มากที่สุดในประเทศ (20 จังหวัด) ส่วนภาคกลางมีจำนวนจังหวัดมากที่สุดตามการแบ่ง 6 ภาค (22 จังหวัดรวม กทม.)"}, {"t": "ภูมิศาสตร์: ลมมรสุม", "q": "<b>ลมมรสุมตะวันตกเฉียงใต้</b> (พ.ค.–ต.ค.) พัดจากทิศใดและนำสภาพอากาศแบบใดมาสู่ประเทศไทย?", "c": ["พัดจากทะเล/มหาสมุทรอินเดีย นำความชื้นและฝนมา ทำให้เกิดฤดูฝน", "พัดจากประเทศจีน นำอากาศหนาวและแห้งมา ทำให้เกิดฤดูหนาว", "พัดจากทะเลทราย นำพายุทรายมา", "ทำให้ประเทศไทยมีหิมะตกในภาคกลาง"], "e": "มรสุมตะวันตกเฉียงใต้พัดผ่านทะเล นำฝนมาให้ (ฤดูฝน) ส่วนมรสุมตะวันออกเฉียงเหนือพัดจากจีน นำอากาศหนาวแห้งมา (ฤดูหนาว)", "img": "monsoon_winds"}]}, "eng": {"name": "ภาษาอังกฤษ", "en": "English (อ16101)", "color": "#2563eb", "soft": "#dbeafe", "choiceLabels": "ABCD", "desc": "ฉบับสั้น 50 ข้อคัดเน้น: Signs 12 ป้าย, Conjunctions, Prepositions, Question Words, Error ID, Tenses, Reading & Vocab", "questions": [{"t": "Signs (ป้ายสัญลักษณ์)", "q": "What does this sign mean?", "c": ["Information", "Internet café", "Intersection", "Important"], "e": "ตัวอักษร i ในวงกลมสีน้ำเงิน หมายถึง <b>Information</b> (จุดให้ข้อมูล/ประชาสัมพันธ์)", "img": "sign_info"}, {"t": "Signs (ป้ายสัญลักษณ์)", "q": "What does this sign mean? (ดูตัวสะกดให้ถูกต้องด้วยนะ!)", "c": ["Pedestrian crossing", "Pedestrain crossing", "No walking", "School bus stop"], "e": "ป้ายสามเหลี่ยมรูปคนเดินข้ามทางม้าลาย หมายถึง <b>Pedestrian crossing</b> (ทางข้ามสำหรับคนเดินเท้า)", "img": "sign_pedestrian"}, {"t": "Signs (ป้ายสัญลักษณ์)", "q": "What does this sign mean?", "c": ["No food or drink", "Restaurant ahead", "Free drinks", "Picnic area"], "e": "รูปอาหารและเครื่องดื่มมีขีดฆ่าสีแดง หมายถึง <b>No food or drink</b> (ห้ามนำอาหารและเครื่องดื่มเข้า)", "img": "sign_nofood"}, {"t": "Signs (ป้ายสัญลักษณ์)", "q": "What does this sign mean?", "c": ["Speed limit (50 km/h)", "50 meters ahead", "Minimum speed 50", "Route number 50"], "e": "วงกลมขอบแดงมีตัวเลข 50 หมายถึง <b>Speed limit</b> (จำกัดความเร็วไม่เกิน 50 กม./ชม.)", "img": "sign_speed50"}, {"t": "Signs (ป้ายสัญลักษณ์)", "q": "What does this sign mean?", "c": ["Disabled / Wheelchair access", "Bicycle lane", "Hospital only", "No sitting"], "e": "ป้ายสีน้ำเงินรูปรถเข็น หมายถึง <b>Disabled / Wheelchair access</b> (พื้นที่หรือทางสำหรับผู้พิการ/ผู้ใช้รถเข็น)", "img": "sign_disabled"}, {"t": "Signs (ป้ายสัญลักษณ์)", "q": "What does this sign mean?", "c": ["No parking", "Parking area", "Police station", "No passing"], "e": "ตัว P มีวงกลมและขีดฆ่าสีแดง หมายถึง <b>No parking</b> (ห้ามจอดรถ)", "img": "sign_noparking"}, {"t": "Signs (ป้ายสัญลักษณ์)", "q": "What does this sign mean?", "c": ["No photography / No photos", "Camera shop", "Photo spot", "Turn on flash"], "e": "รูปกล้องถ่ายรูปมีขีดฆ่าสีแดง หมายถึง <b>No photography / No photos</b> (ห้ามถ่ายภาพ)", "img": "sign_nophoto"}, {"t": "Signs (ป้ายสัญลักษณ์)", "q": "What does this sign mean? (ดูตัวสะกดให้ถูกต้องด้วยนะ!)", "c": ["Road work / Construction", "Road work / Constuction", "Playground ahead", "Gardening area"], "e": "รูปคนกำลังขุดดินก่อสร้างในสามเหลี่ยมเตือน หมายถึง <b>Road work / Construction</b> (เขตก่อสร้าง/ซ่อมถนน)", "img": "sign_roadwork"}, {"t": "Signs (ป้ายสัญลักษณ์)", "q": "What does this sign mean?", "c": ["Fire exit / Emergency exit", "No running", "Entrance only", "Gymnasium"], "e": "ป้ายสีเขียวรูปคนวิ่งออกประตู หมายถึง <b>Fire exit / Emergency exit</b> (ทางหนีไฟ/ทางออกฉุกเฉิน)", "img": "sign_fireexit"}, {"t": "Signs (ป้ายสัญลักษณ์)", "q": "What does this sign mean?", "c": ["Poison / Toxic", "Pirate museum", "Halloween party", "High voltage"], "e": "รูปหัวกะโหลกไขว้ในสามเหลี่ยมเตือน หมายถึง <b>Poison / Toxic</b> (สารพิษ อันตรายถึงชีวิต)", "img": "sign_poison"}, {"t": "Signs (ป้ายสัญลักษณ์)", "q": "What does this sign mean?", "c": ["Danger / Warning", "Information", "Stop", "Quiet please"], "e": "เครื่องหมายอัศเจรีย์ (!) ในสามเหลี่ยมเตือน หมายถึง <b>Danger / Warning</b> (ระวังอันตราย)", "img": "sign_danger"}, {"t": "Signs (ป้ายสัญลักษณ์)", "q": "What does this sign mean?", "c": ["Toilet / Restroom", "Meeting room", "Elevator", "Waiting area"], "e": "ป้ายรูปชาย-หญิงคั่นด้วยเส้นตรง หมายถึง <b>Toilet / Restroom</b> (ห้องน้ำ)", "img": "sign_toilet"}, {"t": "Conjunctions", "q": "Do you like meat ball _____ pork ball?", "c": ["or", "and", "but", "because"], "e": "ใช้ <b>or</b> (หรือ) เพื่อเชื่อมตัวเลือกในประโยคคำถาม", "img": "conj_cheatsheet"}, {"t": "Conjunctions", "q": "Kate can play violin well _____ she can't play basketball.", "c": ["but", "so", "and", "because"], "e": "ใช้ <b>but</b> (แต่) เชื่อมสองประโยคที่มีความหมายขัดแย้งกัน (เล่นไวโอลินเก่ง แต่เล่นบาสเกตบอลไม่ได้)", "img": "conj_cheatsheet"}, {"t": "Conjunctions", "q": "Sam went to work late _____ he got up late this morning.", "c": ["because", "so", "but", "or"], "e": "ใช้ <b>because</b> (เพราะว่า) นำหน้าสาเหตุ (ไปทำงานสาย เพราะตื่นสาย)", "img": "conj_cheatsheet"}, {"t": "Conjunctions (2 ช่อง)", "q": "She saved her money _____ she could buy a new bike, _____ it was sold out.", "c": ["so - but", "and - because", "or - and", "because - or"], "e": "เก็บเงิน <b>เพื่อ/ดังนั้น</b> (so) จะได้ซื้อจักรยานใหม่ <b>แต่</b> (but) ของหมดเสียก่อน", "img": "conj_cheatsheet"}, {"t": "Conjunctions (2 ช่อง)", "q": "I brought an umbrella _____ it looked cloudy, _____ it never rained.", "c": ["because - but", "and - so", "or - but", "and - because"], "e": "เอาร่มมา <b>เพราะว่า</b> (because) ฟ้าครึ้ม <b>แต่</b> (but) ฝนไม่ตกเลย", "img": "conj_cheatsheet"}, {"t": "Prepositions & Passage", "q": "The book you're looking for is _____ the two shelves on the desk.", "c": ["between", "over", "after", "during"], "e": "อยู่ <b>ระหว่าง</b> สิ่งของ 2 สิ่ง (the two shelves) ใช้ <b>between</b>", "img": "prep_positions"}, {"t": "Prepositions & Passage", "q": "Penguins can slide on very smooth ice with the help of their wings _____ feet.", "c": ["and", "on", "because", "at"], "e": "เชื่อมคำนาม 2 คำคือ wings (ปีก) และ feet (เท้า) ต้องใช้คำสันธาน <b>and</b>", "img": "penguins_ice"}, {"t": "Prepositions & Passage", "q": "They have webbed feet with no feathers on them, _____ their feet do not feel cold, even when standing _____ ice and snow.", "c": ["but / on", "because / on", "and / in", "because / at"], "e": "เท้าไม่มีขน <b>แต่</b> (but) เท้าไม่รู้สึกหนาว (ความหมายขัดแย้งกัน) และยืน <b>บน</b> (on) น้ำแข็งและหิมะ", "img": "prep_positions"}, {"t": "Prepositions & Passage", "q": "ข้อใดเขียนประโยคเชื่อมต่อกับคำว่า <b>Although</b> ได้ถูกต้องตามหลักไวยากรณ์ภาษาอังกฤษ?", "c": ["Although they live in the sea, penguins build their nests on land.", "Although they live in the sea, but penguins build their nests on land.", "Although they live on the sea, because penguins build their nests in land.", "Because they live in the sea, but penguins build their nests on land."], "e": "กฎสำคัญ: เมื่อใช้ <b>Although</b> (แม้ว่า) แล้ว <b>ห้ามใช้ but ซ้ำ</b> ในประโยคเดียวกัน และใช้ <b>in the sea / on land</b>", "img": "penguins_ice"}, {"t": "Prepositions (Unit 5–6)", "q": "I finished my homework _____ dinner and sat _____ my sister.", "c": ["before - next to", "with - between", "above - during", "between - behind"], "e": "ทำการบ้านเสร็จ <b>ก่อน</b> (before) มื้อเย็น และนั่ง <b>ข้าง ๆ</b> (next to) น้องสาว", "img": "prep_positions"}, {"t": "Prepositions (Unit 5–6)", "q": "The tall man standing _____ me at the cinema blocked my view of the screen.", "c": ["in front of", "behind", "above", "during"], "e": "ชายตัวสูงที่ยืน <b>ข้างหน้า</b> (in front of) ฉันในโรงหนังบังหน้าจอจนมองไม่เห็น", "img": "prep_positions"}, {"t": "Question Words", "q": "_____ hands are dirty? — Amy's.", "c": ["Whose", "Who", "Which", "What"], "e": "คำตอบแสดงความเป็นเจ้าของ (Amy's) ต้องถามด้วย <b>Whose</b> (ของใคร)"}, {"t": "Question Words", "q": "This pen is mine. แปลงเป็นประโยคคำถามด้วย Whose ได้อย่างไร?", "c": ["Whose pen is this?", "Whose pens is this?", "Whose is pen this?", "Who pen is this?"], "e": "กริยาเป็น <b>is</b> และคำชี้เฉพาะเป็น <b>this</b> (เอกพจน์) คำนามจึงต้องเป็นเอกพจน์ <b>pen</b> (ไม่เติม s)"}, {"t": "Question Words", "q": "_____ is that woman? — She is a nurse.", "c": ["What", "Where", "Whose", "When"], "e": "ใช้ <b>What is + บุคคล?</b> เพื่อถามอาชีพ (หล่อนทำอาชีพอะไร → เป็นพยาบาล)"}, {"t": "Question Words", "q": "Helen moved to Japan 5 years ago. สร้างประโยคคำถามด้วย When ได้ถูกต้องอย่างไร?", "c": ["When did Helen move to Japan?", "When did Helen moved to Japan?", "When does Helen move to Japan?", "When was Helen move to Japan?"], "e": "ประโยคเป็นอดีต (moved / 5 years ago) ใช้กริยาช่วย <b>did</b> แล้วเปลี่ยนกริยาแท้กลับเป็น V.1 คือ <b>move</b>"}, {"t": "Question Words", "q": "Library Dialogue: A: “_____ chapters do you have to read?” — B: “At least four.”", "c": ["How many", "How much", "How often", "How"], "e": "chapters (บท) เป็นคำนามนับได้พหูพจน์ ต้องถามจำนวนด้วย <b>How many</b>"}, {"t": "Error ID (Past Simple)", "q": "Find the error: “Alice <u>writed</u> a long email to her pen pal in Japan last week.” ควรแก้คำที่ผิดเป็นข้อใด?", "c": ["wrote", "writes", "written", "writing"], "e": "กริยาช่อง 2 (V.2) ของ write คือ <b>wrote</b> (ไม่ใช่ writed)", "img": "past_simple_rule"}, {"t": "Error ID (Past Simple)", "q": "Find the error: “The little bird <u>flied</u> out of the open window and landed on a tall tree.” ควรแก้เป็นข้อใด?", "c": ["flew", "flies", "flown", "flyed"], "e": "กริยาช่อง 2 (V.2) ของ fly คือ <b>flew</b> (กริยาอปกติ ไม่เติม -ed)", "img": "past_simple_rule"}, {"t": "Error ID (Past Simple)", "q": "Find the error: “Tony <u>studyed</u> hard for his English test with his friends at the library yesterday.” ควรแก้เป็นข้อใด?", "c": ["studied", "studies", "studying", "did studied"], "e": "กริยาที่ลงท้ายด้วยพยัญชนะ + y (study) เมื่อทำเป็นช่อง 2 ต้องเปลี่ยน y เป็น i แล้วเติม -ed เป็น <b>studied</b>", "img": "past_simple_rule"}, {"t": "Error ID (Past Simple)", "q": "Find the error: “He didn't <u>ate</u> his breakfast this morning because he woke up late.” ควรแก้เป็นข้อใด?", "c": ["eat", "eats", "eaten", "eating"], "e": "หลัง <b>didn't</b> ต้องใช้กริยาช่อง 1 (V.1 รูปเดิมไม่ผัน) เสมอ คือ <b>eat</b>", "img": "past_simple_rule"}, {"t": "Error ID (Past Simple)", "q": "Find the error: “How many mangoes did Lisa <u>had</u> in her basket?” ควรแก้เป็นข้อใด?", "c": ["have", "has", "having", "was have"], "e": "ในประโยคคำถามที่ใช้ <b>did</b> ช่วย กริยาแท้ต้องกลับเป็น V.1 รูปเดิม คือ <b>have</b>", "img": "past_simple_rule"}, {"t": "Error ID (Past Simple)", "q": "Find the error: “<u>Were</u> she at home when you called her yesterday evening?” ควรแก้เป็นข้อใด?", "c": ["Was", "Did", "Is", "Does"], "e": "ประธาน <b>she</b> เป็นเอกพจน์ Verb to be ในอดีตต้องใช้ <b>Was</b> (Were ใช้กับ you/we/they)", "img": "past_simple_rule"}, {"t": "Tenses & V.1–V.2", "q": "_____ they (play) _____ in the field 5 minutes ago?", "c": ["Did / play", "Do / play", "Did / played", "Were / play"], "e": "มี <b>5 minutes ago</b> เป็นอดีต ประโยคคำถามใช้ <b>Did + ประธาน + V.1 (play)</b>", "img": "past_simple_rule"}, {"t": "Tenses & V.1–V.2", "q": "ข้อใดจับคู่กริยาช่องที่ 2 (V.2) ของ <b>bring, cost, give</b> ได้ถูกต้องทั้งหมด?", "c": ["brought, cost, gave", "cost, gave, grew", "brang, costed, gived", "bought, cost, gave"], "e": "bring → <b>brought</b> (นำมา), cost → <b>cost</b> (มีราคา คงรูปเดิม), give → <b>gave</b> (ให้) · ระวังอย่าสับสนกับ buy → bought", "img": "past_simple_rule"}, {"t": "Tenses & V.1–V.2", "q": "กริยาช่องที่ 2 (V.2) ของคำว่า <b>fly</b> (บิน) และ <b>fry</b> (ทอด) คือข้อใดตามลำดับ?", "c": ["flew และ fried", "fried และ flew", "flied และ fried", "flown และ fryed"], "e": "<b>fly → flew</b> (กริยาอปกติ) ส่วน <b>fry → fried</b> (เปลี่ยน y เป็น i แล้วเติม ed)", "img": "past_simple_rule"}, {"t": "Tenses & V.1–V.2", "q": "กริยาช่องที่ 2 (V.2) ของ <b>stay</b> (พัก/อยู่) และ <b>teach</b> (สอน) คือข้อใดตามลำดับ?", "c": ["stayed และ taught", "taught และ taught", "staid และ teached", "stood และ taught"], "e": "<b>stay → stayed</b> (เติม -ed ปกติ) ส่วน <b>teach → taught</b>", "img": "past_simple_rule"}, {"t": "Tenses & V.1–V.2", "q": "ข้อใดสะกดกริยาช่องที่ 2 (V.2) ของ <b>carry, listen, walk</b> ได้ถูกต้องทั้งหมด?", "c": ["carried, listened, walked", "crried, listen, walker", "carryed, listend, walkd", "carried, listen, walked"], "e": "carry (ลงท้ายพยัญชนะ+y) → <b>carried</b>, listen → <b>listened</b>, walk → <b>walked</b>", "img": "past_simple_rule"}, {"t": "Reading & Dialogue", "passage": "<b>Passage:</b> How does a butterfly grow? It starts out as a tiny egg. It becomes a caterpillar. It eats lots of leaves. It grows and grows. Then it goes inside a cocoon. At last, it comes out. It's a butterfly!<br>How does a frog grow? It starts out as a tiny egg in the water. The egg grows into a tadpole. It keeps changing. It eats tiny plants. It grows and grows. At last, it hops out of the pond. It's a frog!", "q": "From the passage, where does a <b>tadpole</b> live?", "c": ["in the pond", "in a tree", "under a rock", "in the sky"], "e": "ลูกอ๊อด (tadpole) ฟักจากไข่ในน้ำและอาศัยอยู่ในสระน้ำ (in the pond) ก่อนจะโตเป็นกบแล้วกระโดดขึ้นบก"}, {"t": "Reading & Dialogue", "passage": "<b>Short Dialogue:</b><br>Mary: Jane, I'm going for a swim tomorrow. ____(A)____<br>Jane: ____(B)____, I'll see you at the pool, then.", "q": "Choose the best expressions for (A) and (B).", "c": ["A: Would you like to come? · B: I'd love to.", "A: Can you swim? · B: Swimming is difficult.", "A: What do you want to do? · B: I don't like swimming.", "A: Where do you like to swim? · B: Oh no, I can't swim."], "e": "Mary ชวน Jane ไปว่ายน้ำด้วยกัน (Would you like to come?) และ Jane ตอบรับด้วยความยินดี (I'd love to.) เพราะประโยคหลังบอกว่า 'แล้วเจอกันที่สระนะ'"}, {"t": "Reading & Dialogue", "passage": "<b>Passage:</b> (อ้างอิงบทความเด็กป่วยด้านบน)", "q": "What <b>didn't</b> the boy do during his day at home?", "c": ["watch television", "eat", "listen to music/radio", "read"], "e": "เขาขอแม่ลุกขึ้นมาดูทีวี (watch television) แต่แม่ไม่อนุญาต (she said no)"}, {"t": "Reading: Secrets of the Desert", "img": "desert_scene", "passage": "<b>Secrets of the Desert:</b> During her school vacation, Maya traveled to the Atacama Desert in South America with her aunt, Dr. Elena, who is a famous biologist. They walked along a rocky trail early in the morning before the sun got too hot. Maya was surprised to see a small mammal, the viscacha, resting near a spiny plant.<br>“How do they survive here?” Maya asked. Dr. Elena explained that every living thing in this extreme environment must <u>manage</u> its water and body temperature carefully. For example, the desert plants store water in their thick stems, while animals stay in the shade during the day and look for food at night. Dr. Elena reminded Maya that protecting these unique places is important for the health of our entire planet.", "q": "1. Why did Maya and Dr. Elena start their walk early in the morning?", "c": ["They wanted to avoid the extreme heat of the sun.", "They wanted to finish the trail before lunch.", "The animals only appear in the early morning.", "Dr. Elena had to go to work in the afternoon."], "e": "ในบทความระบุว่า 'walked along a rocky trail early in the morning before the sun got too hot' (เพื่อหลีกเลี่ยงแดดที่ร้อนจัด)"}, {"t": "Reading: Secrets of the Desert", "passage": "<b>Secrets of the Desert</b> (อ้างอิงบทความด้านบน)", "q": "3. How do desert plants survive in this environment?", "c": ["By keeping water inside their thick stems", "By moving into the shade during the day", "By growing only during the winter season", "By drinking water from nearby rivers"], "e": "บทความระบุชัดเจนว่า 'the desert plants store water in their thick stems' (เก็บน้ำไว้ในลำต้นที่หนา)"}, {"t": "Reading: Tim's Saturday", "img": "farm_scene", "passage": "<b>Tim's Amazing Saturday:</b> Last Saturday, Tim woke up early at 7:00 AM. The weather was sunny and warm. He ate a big breakfast with his family. After breakfast, Tim and his father went to the farm. They planted some small trees and watered the flowers. Tim saw a cute little rabbit behind the bush. He wanted to catch it, but the rabbit ran away quickly. At noon, they ate delicious sandwiches under a big mango tree. In the afternoon, Tim swam in the small pond with his dog, Lucky. They were very tired, but they felt very happy. Tim came back home at 5:00 PM, took a shower, and went to bed early.", "q": "1. What time did Tim wake up, and where did he and his father go after breakfast?", "c": ["At 7:00 AM · To the farm", "At 6:00 AM · To the zoo", "At 8:00 AM · To the beach", "At 5:00 PM · To the park"], "e": "Tim ตื่นตอน 7:00 AM และหลังมื้อเช้าไปที่ฟาร์ม (went to the farm) กับคุณพ่อ"}, {"t": "Vocabulary (คำศัพท์)", "q": "Which word means <b>“no longer existing, living, or active”</b> (สูญพันธุ์)?", "c": ["extinct", "habitat", "protect", "creature"], "e": "<b>extinct</b> = สูญพันธุ์ (ไม่มีชีวิตหลงเหลืออยู่แล้ว)"}, {"t": "Vocabulary (คำศัพท์)", "q": "คำว่า <b>marine</b> มีความหมายตรงกับข้อใดมากที่สุด?", "c": ["เกี่ยวกับทะเล / ทางทะเล", "สัตว์เลี้ยงลูกด้วยนม", "จิตรกรรมฝาผนัง", "เจ้าหน้าที่พิทักษ์ป่า"], "e": "<b>marine</b> เป็นคำคุณศัพท์ (adjective) แปลว่า เกี่ยวกับทะเล / ทางทะเล เช่น marine animals = สัตว์ทะเล"}, {"t": "Vocabulary (คำศัพท์)", "q": "ข้อใดสะกดคำศัพท์ภาษาอังกฤษของคำว่า <b>“สิ่งแวดล้อม”</b> และ <b>“ภูมิอากาศ”</b> ได้ถูกต้อง?", "c": ["environment และ climate", "enviroment และ climeate", "envirnment และ climet", "environment และ weather"], "e": "<b>environment</b> (en-vi-ron-ment มีตัว n ก่อน m) = สิ่งแวดล้อม · <b>climate</b> (cli-mate) = ภูมิอากาศ (ระยะยาว)"}, {"t": "Vocabulary (Unit 5–6)", "q": "It is a scientific _____ that water boils at 100 _____ Celsius.", "c": ["fact / degrees", "experience / temperature", "climate / degrees", "fact / weather"], "e": "<b>scientific fact</b> = ข้อเท็จจริงทางวิทยาศาสตร์ · <b>100 degrees Celsius</b> = 100 องศาเซลเซียส"}, {"t": "Vocabulary (Unit 5–6)", "q": "You should stay on the walking _____ so you don't get lost in the forest, and a park _____ helps keep visitors safe.", "c": ["trail / ranger", "habitat / biologist", "adventure / mechanic", "climate / creature"], "e": "<b>walking trail</b> = เส้นทางเดินป่า · <b>park ranger</b> = เจ้าหน้าที่พิทักษ์ป่า"}]}};
+const KEYS = ['sci', 'soc', 'eng'];
+const STORE_KEY = 'p6_day2_short_150_v1';
+
+// Deterministic choice permutation per question so choices are well-shuffled
+const PERMS = {};
+KEYS.forEach((sk, sIdx) => {
+  PERMS[sk] = DATA[sk].questions.map((q, i) => {
+    let x = ((sIdx + 1) * 97 + i + 13) * 2654435761 % 2147483647;
+    const o = [0, 1, 2, 3];
+    for (let k = 3; k > 0; k--) {
+      x = (x * 16807) % 2147483647;
+      const j = x % (k + 1);
+      [o[k], o[j]] = [o[j], o[k]];
+    }
+    return o;
+  });
+});
+
+let state = {
+  subj: 'sci',
+  filt: 'ทั้งหมด',
+  ans: { sci: {}, soc: {}, eng: {} },
+  ord: {
+    sci: DATA.sci.questions.map((_, i) => i),
+    soc: DATA.soc.questions.map((_, i) => i),
+    eng: DATA.eng.questions.map((_, i) => i),
+  }
+};
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (saved && saved.ans) {
+      KEYS.forEach(k => {
+        if (saved.ans[k]) state.ans[k] = saved.ans[k];
+        if (saved.ord && saved.ord[k] && saved.ord[k].length === DATA[k].questions.length) {
+          state.ord[k] = saved.ord[k];
+        }
+      });
+      if (saved.subj && DATA[saved.subj]) state.subj = saved.subj;
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      subj: state.subj,
+      ans: state.ans,
+      ord: state.ord
+    }));
+  } catch (e) {}
+}
+
+function getStats(sk) {
+  const qs = DATA[sk].questions;
+  const a = state.ans[sk];
+  const answered = Object.keys(a).length;
+  let right = 0;
+  for (const [idx, val] of Object.entries(a)) {
+    if (val === 0) right++;
+  }
+  return { total: qs.length, answered, right };
+}
+
+function renderOverview() {
+  const el = document.getElementById('overview');
+  el.innerHTML = KEYS.map(k => {
+    const s = DATA[k];
+    const st = getStats(k);
+    const pct = Math.round((st.answered / st.total) * 100);
+    return `<button type="button" class="ov-card ${k === state.subj ? 'active' : ''}" data-sk="${k}" style="--c:${s.color}">
+      <div class="ov-title"><span>${s.name}</span><span>${st.right}/${st.total}</span></div>
+      <div class="ov-sub">ตอบแล้ว ${st.answered} ข้อ (${pct}%)</div>
+      <div class="ov-bar"><i style="width:${pct}%"></i></div>
+    </button>`;
+  }).join('');
+}
+
+function renderTabs() {
+  const el = document.getElementById('tabs');
+  el.innerHTML = KEYS.map(k => {
+    const s = DATA[k];
+    const st = getStats(k);
+    return `<button type="button" role="tab" class="tab" aria-selected="${k === state.subj}" data-sk="${k}" style="--c:${s.color}">
+      ${s.name} (${st.total} ข้อ)
+    </button>`;
+  }).join('');
+}
+
+function render() {
+  const sk = state.subj;
+  const s = DATA[sk];
+  const qs = s.questions;
+  const a = state.ans[sk];
+  const ord = state.ord[sk];
+  const labels = s.choiceLabels;
+
+  document.documentElement.style.setProperty('--c', s.color);
+  document.getElementById('subjTitle').textContent = `${s.name} (${s.en})`;
+  document.getElementById('subjDesc').textContent = s.desc;
+
+  renderOverview();
+  renderTabs();
+
+  // Score bar
+  const st = getStats(sk);
+  document.getElementById('scoreNum').textContent = st.right;
+  document.getElementById('scoreInfo').textContent = `ถูก ${st.right} ข้อ · ตอบแล้ว ${st.answered} / ${st.total} ข้อ`;
+  document.getElementById('scoreBar').style.width = `${(st.answered / st.total) * 100}%`;
+
+  // Filters
+  const topics = [...new Set(qs.map(q => q.t))];
+  const wrongCount = Object.entries(a).filter(([_, v]) => v !== 0).length;
+  const filtList = [
+    { id: 'ทั้งหมด', label: `ทั้งหมด (${qs.length})` },
+    ...topics.map(t => ({ id: t, label: t })),
+    ...(wrongCount ? [{ id: '__WRONG__', label: `ข้อที่ตอบผิด (${wrongCount})`, warn: true }] : [])
+  ];
+  if (!filtList.some(f => f.id === state.filt)) state.filt = 'ทั้งหมด';
+
+  document.getElementById('filts').innerHTML = filtList.map(f =>
+    `<button type="button" class="fbtn ${f.warn ? 'warn' : ''}" data-f="${f.id}" aria-pressed="${f.id === state.filt}">${f.label}</button>`
+  ).join('');
+
+  // Filtered indices
+  const visible = ord.filter(i => {
+    if (state.filt === 'ทั้งหมด') return true;
+    if (state.filt === '__WRONG__') return a[i] !== undefined && a[i] !== 0;
+    return qs[i].t === state.filt;
+  });
+
+  const qlist = document.getElementById('qlist');
+  if (!visible.length) {
+    qlist.innerHTML = `<li class="empty-msg">ไม่มีข้อสอบในตัวกรองนี้</li>`;
+  } else {
+    qlist.innerHTML = visible.map(i => {
+      const q = qs[i];
+      const chosen = a[i];
+      const done = chosen !== undefined;
+      const isRight = done && chosen === 0;
+      const perm = PERMS[sk][i];
+      const correctPos = perm.indexOf(0);
+      const qNum = ord.indexOf(i) + 1;
+
+      const visualHtml = q.img ? `<div class="visual">${SVGS[q.img]}</div>` : '';
+      const passageHtml = q.passage ? `<div class="passage">${q.passage}</div>` : '';
+
+      const choicesHtml = perm.map((origIdx, pos) => {
+        let cls = '';
+        if (done) {
+          if (origIdx === 0) cls = 'ok';
+          else if (origIdx === chosen) cls = 'no';
+        }
+        return `<button type="button" data-j="${origIdx}" class="${cls}" ${done ? 'disabled' : ''}>${labels[pos]}. ${q.c[origIdx]}</button>`;
+      }).join('');
+
+      const exHtml = done ? `<div class="ex-box">
+        <div class="ex-status">${isRight ? 'ถูกต้อง!' : `ยังไม่ถูก · คำตอบที่ถูกต้องคือ ${labels[correctPos]}.`}</div>
+        <div>${q.e}</div>
+      </div>` : '';
+
+      return `<li class="q ${done ? (isRight ? 'right' : 'wrong') : ''}" data-i="${i}">
+        <div class="q-meta">
+          <span>ข้อ ${qNum} · <span class="badge">${q.t}</span></span>
+        </div>
+        ${passageHtml}
+        ${visualHtml}
+        <h4>${q.q}</h4>
+        <div class="ch">${choicesHtml}</div>
+        ${exHtml}
+      </li>`;
+    }).join('');
+  }
+
+  // Completion summary
+  const doneCard = document.getElementById('doneCard');
+  doneCard.hidden = st.answered < st.total;
+  if (st.answered === st.total) {
+    const by = {};
+    qs.forEach((q, i) => {
+      by[q.t] = by[q.t] || [0, 0];
+      by[q.t][1]++;
+      if (a[i] === 0) by[q.t][0]++;
+    });
+    const weak = Object.entries(by).filter(([_, v]) => v[0] < v[1]).map(([t, v]) => `${t} (${v[0]}/${v[1]})`);
+    const pct = Math.round((st.right / st.total) * 100);
+    document.getElementById('doneText').textContent =
+      `ทำครบ ${st.total} ข้อ ได้ ${st.right} คะแนน (${pct}%) ` +
+      (weak.length ? `— หัวข้อที่ควรทบทวนเพิ่ม: ${weak.join(', ')}` : '— เก่งมาก ตอบถูกครบทุกข้อ!');
+  }
+}
+
+// Events
+document.getElementById('overview').addEventListener('click', e => {
+  const b = e.target.closest('.ov-card');
+  if (!b) return;
+  state.subj = b.dataset.sk;
+  state.filt = 'ทั้งหมด';
+  saveState();
+  render();
+});
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (!b) return;
+  state.subj = b.dataset.sk;
+  state.filt = 'ทั้งหมด';
+  saveState();
+  render();
+});
+
+document.getElementById('filts').addEventListener('click', e => {
+  const b = e.target.closest('.fbtn');
+  if (!b) return;
+  state.filt = b.dataset.f;
+  render();
+});
+
+document.getElementById('qlist').addEventListener('click', e => {
+  const b = e.target.closest('.ch button');
+  if (!b) return;
+  const li = b.closest('.q');
+  const idx = Number(li.dataset.i);
+  if (state.ans[state.subj][idx] !== undefined) return;
+  state.ans[state.subj][idx] = Number(b.dataset.j);
+  saveState();
+  render();
+});
+
+document.getElementById('shufBtn').addEventListener('click', () => {
+  const ord = [...state.ord[state.subj]];
+  for (let i = ord.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [ord[i], ord[j]] = [ord[j], ord[i]];
+  }
+  state.ord[state.subj] = ord;
+  state.ans[state.subj] = {};
+  saveState();
+  render();
+});
+
+document.getElementById('resetSubjBtn').addEventListener('click', () => {
+  state.ans[state.subj] = {};
+  state.ord[state.subj] = DATA[state.subj].questions.map((_, i) => i);
+  saveState();
+  render();
+});
+
+document.getElementById('resetAllBtn').addEventListener('click', () => {
+  if (!confirm('ต้องการล้างคะแนนทั้งหมดทั้ง 3 วิชาใช่ไหม?')) return;
+  KEYS.forEach(k => {
+    state.ans[k] = {};
+    state.ord[k] = DATA[k].questions.map((_, i) => i);
+  });
+  saveState();
+  render();
+});
+
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  themeBtn.textContent = next === 'dark' ? 'โหมดกลางวัน' : 'โหมดกลางคืน';
+});
+
+loadState();
+render();
+</script>
+</body>
+</html>
