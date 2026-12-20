@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Revision Midterm 2 (2026) — แบบฝึกหัดภาษาอังกฤษ ป.6 (100 ข้อ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f8fc, #0f172a);
+  --surface: light-dark(#ffffff, #1e293b);
+  --surface2: light-dark(#eef2f7, #162032);
+  --ink: light-dark(#111827, #f1f5f9);
+  --mut: light-dark(#4b5563, #94a3b8);
+  --line: light-dark(#dbe3ee, #334155);
+  --ok: light-dark(#15803d, #4ade80);
+  --ok-bg: light-dark(#dcfce7, #123524);
+  --no: light-dark(#dc2626, #f87171);
+  --no-bg: light-dark(#fee2e2, #3b171c);
+  --hint-bg: light-dark(#fef3c7, #3d2c0a);
+  --hint-ink: light-dark(#92400e, #fcd34d);
+  --c: #2563eb;
+  --c-soft: color-mix(in srgb, var(--c) 12%, var(--surface));
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 130px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 "Sarabun", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  overflow-x: clip;
+  padding-bottom: env(safe-area-inset-bottom, 24px);
+}
+h1, h2, h3, h4, .m {
+  font-family: "Mitr", "Sarabun", -apple-system, sans-serif;
+  font-weight: 500;
+  line-height: 1.3;
+}
+button, input {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid var(--c);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 max(16px, env(safe-area-inset-left)) 0 max(16px, env(safe-area-inset-right));
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+  color: #fff;
+  padding: max(20px, env(safe-area-inset-top)) 0 22px;
+}
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 999px;
+  padding: 3px 13px;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.hero h1 {
+  margin: 0 0 4px;
+  font-size: clamp(24px, 3.6vw, 36px);
+}
+.hero p {
+  margin: 0;
+  color: #e0f2fe;
+  font-size: 16px;
+}
+.hero-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pill-btn {
+  font: 500 15px "Mitr", sans-serif;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,.35);
+  border-radius: 999px;
+  padding: 9px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.pill-btn:hover { background: rgba(255,255,255,.26); }
+
+/* Total bar in Hero */
+.total-bar {
+  margin-top: 16px;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+.total-score {
+  font: 600 26px/1 "Mitr", sans-serif;
+  white-space: nowrap;
+}
+.total-score small {
+  font-size: 15px;
+  font-weight: 400;
+  opacity: .9;
+}
+.total-meter-wrap {
+  flex: 1 1 220px;
+}
+.total-meta {
+  font-size: 14.5px;
+  opacity: .95;
+  margin-bottom: 5px;
+}
+.total-meter {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.24);
+  overflow: hidden;
+}
+.total-meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #4ade80;
+  border-radius: 999px;
+  transition: width .3s;
+}
+
+/* Part Overview Cards */
+.part-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.pcard {
+  background: rgba(255,255,255,.13);
+  border: 1.5px solid rgba(255,255,255,.22);
+  border-radius: 14px;
+  padding: 11px 14px;
+  text-align: left;
+  color: #fff;
+  cursor: pointer;
+  min-height: 76px;
+  transition: transform .15s, background .15s;
+}
+.pcard:active { transform: scale(.98); }
+.pcard.active {
+  background: #fff;
+  color: #0f172a;
+  border-color: #fff;
+  box-shadow: 0 8px 22px rgba(0,0,0,.18);
+}
+.pcard .pt {
+  font: 600 16px "Mitr", sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.pcard .ps {
+  font-size: 13.5px;
+  opacity: .88;
+  margin-top: 2px;
+}
+.pcard .pbar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148,163,184,.35);
+  margin-top: 8px;
+  overflow: hidden;
+}
+.pcard .pbar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--pc, #2563eb);
+  transition: width .3s;
+}
+
+/* Sticky Toolbar */
+.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 3px 12px rgba(0,0,0,.05);
+}
+.sbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+.part-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 220px;
+}
+.part-score b {
+  font: 600 28px/1 "Mitr", sans-serif;
+  color: var(--c);
+  min-width: 44px;
+}
+.part-score .pmeta {
+  flex: 1;
+}
+.part-score .pmeta span {
+  display: block;
+  font-size: 14.5px;
+  color: var(--mut);
+}
+.meter {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--c);
+  transition: width .3s;
+}
+.tools {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tbtn {
+  font: 500 14.5px "Mitr", sans-serif;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 14px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.tbtn[aria-pressed="true"] {
+  background: var(--c);
+  color: #fff;
+  border-color: var(--c);
+}
+.tbtn.danger {
+  color: var(--no);
+  border-color: color-mix(in srgb, var(--no) 40%, var(--line));
+}
+.filts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 0 0 10px;
+}
+.fbtn {
+  font: 14.5px "Sarabun", sans-serif;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 14px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.fbtn[aria-pressed="true"] {
+  background: var(--c);
+  color: #fff;
+  border-color: var(--c);
+  font-weight: 600;
+}
+
+/* Main Area */
+main {
+  padding: 20px 0 48px;
+}
+.part-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.part-head h2 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 28px);
+  color: var(--c);
+}
+.part-head p {
+  margin: 4px 0 0;
+  color: var(--mut);
+  font-size: 15.5px;
+}
+
+/* Question List */
+.qs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.qs.single {
+  grid-template-columns: minmax(0, 740px);
+  justify-content: center;
+}
+.qs.verbs-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Question Card */
+.q {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--c);
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color .2s;
+}
+.q.right {
+  border-color: var(--ok);
+  border-top-color: var(--ok);
+}
+.q.wrong {
+  border-color: var(--no);
+  border-top-color: var(--no);
+}
+.q-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.qnum {
+  font: 600 14px "Mitr", sans-serif;
+  color: var(--c);
+  background: var(--c-soft);
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+.q.right .qnum { color: var(--ok); background: var(--ok-bg); }
+.q.wrong .qnum { color: var(--no); background: var(--no-bg); }
+.qstatus {
+  font: 500 14px "Mitr", sans-serif;
+  color: var(--mut);
+}
+.q.right .qstatus { color: var(--ok); }
+.q.wrong .qstatus { color: var(--no); }
+
+.q-stem {
+  font-size: 18.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.q-stem .dlg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.q-stem .spk {
+  font-weight: 700;
+  color: var(--c);
+  margin-right: 4px;
+}
+.blank-slot {
+  display: inline-block;
+  min-width: 78px;
+  border-bottom: 2.5px dashed var(--c);
+  text-align: center;
+  padding: 0 6px;
+  font-weight: 700;
+  color: var(--c);
+  margin: 0 2px;
+}
+.q.right .blank-slot { border-bottom-color: var(--ok); color: var(--ok); }
+.q.wrong .blank-slot { border-bottom-color: var(--no); color: var(--no); }
+
+.note-pill {
+  font-size: 13.5px;
+  color: var(--hint-ink);
+  background: var(--hint-bg);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+/* Multiple Choice Buttons (iPad Touch Friendly) */
+.ch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.ch.one-col {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ch button {
+  text-align: left;
+  font: 17px/1.35 "Sarabun", sans-serif;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 11px 14px;
+  min-height: 52px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+.ch button:active:not(:disabled) { transform: scale(.985); }
+.ch button .lbl {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  display: grid;
+  place-items: center;
+  font: 600 14px "Mitr", sans-serif;
+  color: var(--mut);
+}
+.ch button:hover:not(:disabled) {
+  border-color: var(--c);
+  background: var(--c-soft);
+}
+.ch button.ok {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  font-weight: 700;
+}
+.ch button.ok .lbl {
+  background: var(--ok);
+  color: #fff;
+  border-color: var(--ok);
+}
+.ch button.no {
+  border-color: var(--no);
+  background: var(--no-bg);
+}
+.ch button.no .lbl {
+  background: var(--no);
+  color: #fff;
+  border-color: var(--no);
+}
+
+/* Part 2: Word-Bank Builder & Typing */
+.mode-mini {
+  display: inline-flex;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+  align-self: flex-start;
+}
+.mode-mini button {
+  border: 0;
+  background: transparent;
+  color: var(--mut);
+  font: 500 14px "Mitr", sans-serif;
+  padding: 6px 13px;
+  border-radius: 999px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.mode-mini button[aria-pressed="true"] {
+  background: var(--c);
+  color: #fff;
+}
+
+.build-tray {
+  min-height: 58px;
+  background: var(--bg);
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.q.right .build-tray { border-style: solid; border-color: var(--ok); background: var(--ok-bg); }
+.q.wrong .build-tray { border-style: solid; border-color: var(--no); background: var(--no-bg); }
+
+.chip-fixed {
+  background: var(--c);
+  color: #fff;
+  border-radius: 10px;
+  padding: 7px 13px;
+  font: 600 16.5px "Sarabun", sans-serif;
+}
+.chip {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 11px;
+  padding: 8px 14px;
+  min-height: 44px;
+  font: 600 16.5px "Sarabun", sans-serif;
+  cursor: pointer;
+  transition: transform .1s, border-color .15s, opacity .15s;
+}
+.chip:active:not(:disabled) { transform: scale(.95); }
+.chip.in-tray {
+  border-color: var(--c);
+  background: var(--c-soft);
+}
+.chip.used {
+  opacity: .32;
+  pointer-events: none;
+}
+.bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Text Inputs (17px+ to prevent iOS Safari zoom) */
+.text-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ans-input {
+  flex: 1 1 200px;
+  font-size: 18px;
+  padding: 11px 14px;
+  min-height: 48px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  width: 100%;
+}
+.ans-input:focus {
+  outline: none;
+  border-color: var(--c);
+}
+.inline-input {
+  display: inline-block;
+  width: 145px;
+  max-width: 100%;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 6px 10px;
+  min-height: 42px;
+  border: 2px solid var(--c);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  margin: 3px 4px;
+  vertical-align: middle;
+}
+.inline-input.short { width: 110px; }
+.inline-input:focus { outline: none; box-shadow: 0 0 0 3px var(--c-soft); }
+.q.right .inline-input { border-color: var(--ok); background: var(--ok-bg); }
+.q.wrong .inline-input { border-color: var(--no); background: var(--no-bg); }
+
+.verb-hint {
+  display: inline-block;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--c);
+  background: var(--c-soft);
+  padding: 1px 8px;
+  border-radius: 8px;
+  margin-left: 2px;
+}
+
+.act-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.btn-check {
+  font: 500 15.5px "Mitr", sans-serif;
+  background: var(--c);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 20px;
+  min-height: 46px;
+  cursor: pointer;
+}
+.btn-check:active { transform: scale(.97); }
+.btn-sec {
+  font: 500 14.5px "Mitr", sans-serif;
+  background: var(--surface2);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 15px;
+  min-height: 46px;
+  cursor: pointer;
+}
+
+/* Verb Card (Part 6) */
+.vcard {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vcard.right { border-color: var(--ok); border-top-color: var(--ok); }
+.vcard.wrong { border-color: var(--no); border-top-color: var(--no); }
+.vcard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.v1-word {
+  font: 600 20px "Mitr", sans-serif;
+  color: var(--ink);
+}
+.v1-th {
+  font-size: 14px;
+  color: var(--mut);
+}
+.v-input-row {
+  display: flex;
+  gap: 6px;
+}
+.v-input-row .ans-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 11px;
+  min-height: 44px;
+  font-size: 17px;
+}
+.v-input-row .btn-check {
+  padding: 8px 14px;
+  min-height: 44px;
+  font-size: 14.5px;
+}
+
+/* Explanation Box */
+.ex {
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.q.right .ex, .vcard.right .ex {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.q.wrong .ex, .vcard.wrong .ex {
+  background: var(--no-bg);
+  color: var(--no);
+}
+.ex b { font-weight: 700; }
+
+/* Focus Navigation */
+.focus-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  max-width: 740px;
+  margin: 18px auto 0;
+}
+.fnav-btn {
+  font: 500 16px "Mitr", sans-serif;
+  border: 2px solid var(--c);
+  background: var(--surface);
+  color: var(--c);
+  border-radius: 14px;
+  padding: 11px 22px;
+  min-height: 50px;
+  cursor: pointer;
+}
+.fnav-btn.primary {
+  background: var(--c);
+  color: #fff;
+}
+.fnav-btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+.dots {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 740px;
+  margin: 14px auto 0;
+}
+.dots button {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--mut);
+  font: 500 14px "Mitr", sans-serif;
+  cursor: pointer;
+}
+.dots button.cur { border: 2.5px solid var(--c); color: var(--c); font-weight: 600; }
+.dots button.r { background: var(--ok); color: #fff; border-color: var(--ok); }
+.dots button.w { background: var(--no); color: #fff; border-color: var(--no); }
+
+/* Summary Footer Card */
+.summary-box {
+  margin-top: 24px;
+  background: var(--surface);
+  border: 2px solid var(--c);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.summary-box h3 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  color: var(--c);
+}
+.summary-box p {
+  margin: 0;
+  color: var(--mut);
+  font-size: 15.5px;
+}
+
+.empty-msg {
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--surface);
+  border: 1.5px dashed var(--line);
+  border-radius: 18px;
+  color: var(--mut);
+  font-size: 17px;
+}
+
+@media (max-width: 960px) {
+  .part-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qs.verbs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .qs { grid-template-columns: minmax(0, 1fr); }
+  .ch { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .part-grid { grid-template-columns: minmax(0, 1fr); }
+  .qs.verbs-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <span class="hero-badge">ป.6 เทอม 2 · ภาษาอังกฤษ · iPad Interactive</span>
+        <h1>Revision Midterm 2 (2026)</h1>
+        <p>ครบทุกข้อจากใบงานทั้ง 6 หน้า (รวม 100 ข้อ) แตะตอบ ตรวจทันที พร้อมคำอธิบายภาษาไทยและบันทึกอัตโนมัติ</p>
+      </div>
+      <div class="hero-actions">
+        <button class="pill-btn" id="themeBtn" type="button">โหมดกลางคืน</button>
+        <button class="pill-btn" id="resetAllBtn" type="button">ล้างคะแนนทั้งหมด</button>
+      </div>
+    </div>
+
+    <div class="total-bar">
+      <div class="total-score"><span id="totRight">0</span> <small>/ 100 คะแนน</small></div>
+      <div class="total-meter-wrap">
+        <div class="total-meta" id="totMeta">ทำไปแล้ว 0 / 100 ข้อ (0%)</div>
+        <div class="total-meter"><i id="totFill"></i></div>
+      </div>
+    </div>
+
+    <div class="part-grid" id="partGrid" role="tablist" aria-label="เลือกตอนข้อสอบ"></div>
+  </div>
+</header>
+
+<div class="sticky">
+  <div class="wrap">
+    <div class="sbar">
+      <div class="part-score">
+        <b id="partRight">0/26</b>
+        <div class="pmeta">
+          <span id="partMeta">ทำแล้ว 0 ข้อ</span>
+          <div class="meter"><i id="partFill"></i></div>
+        </div>
+      </div>
+      <div class="tools">
+        <button class="tbtn" id="modeListBtn" type="button" aria-pressed="true">แสดงทั้งหมด</button>
+        <button class="tbtn" id="modeFocusBtn" type="button" aria-pressed="false">ทำทีละข้อ</button>
+        <button class="tbtn" id="retryWrongBtn" type="button">ทำข้อที่ผิดใหม่</button>
+        <button class="tbtn danger" id="resetPartBtn" type="button">เริ่มตอนนี้ใหม่</button>
+      </div>
+    </div>
+    <div class="filts" id="filterRow">
+      <button class="fbtn" data-f="all" type="button" aria-pressed="true">ทั้งหมด</button>
+      <button class="fbtn" data-f="todo" type="button" aria-pressed="false">ยังไม่ทำ</button>
+      <button class="fbtn" data-f="wrong" type="button" aria-pressed="false">ตอบผิด</button>
+      <button class="fbtn" data-f="right" type="button" aria-pressed="false">ตอบถูก</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="part-head">
+    <div>
+      <h2 id="partTitle"></h2>
+      <p id="partDesc"></p>
+    </div>
+    <div id="partExtraTools"></div>
+  </div>
+
+  <ol class="qs" id="qList"></ol>
+  <div id="focusArea"></div>
+  <div id="summaryArea"></div>
+</main>
+
+<script>
+const STORAGE_KEY = "khongkwan_p6_eng_midterm2_2026_v1";
+
+const PARTS = [
+  {
+    id: "p1",
+    short: "Part 1: Question Words",
+    title: "Part 1: Question Words — Choose the best answer (26 ข้อ)",
+    desc: "เลือกคำถาม Wh- / How ที่สอดคล้องกับคำตอบที่กำหนด (หน้า 1–3)",
+    color: "#2563eb",
+    type: "mcq",
+    items: [
+      { id: "p1_1", num: 1, dlg: ["A: ___ chapters do you have to read?", "B: At least three."], ch: ["How many", "How much", "How", "How often"], ans: [0], ex: "ตอบ <b>How many</b> เพราะ chapters เป็นคำนามนับได้พหูพจน์ และคำตอบบอกจำนวน (At least three = อย่างน้อย 3 บท)" },
+      { id: "p1_2", num: 2, dlg: ["A: ___ are you looking for?", "B: A science textbook."], ch: ["What", "Where", "When", "Who"], ans: [0], ex: "ตอบ <b>What</b> เพราะถามถึงสิ่งของ (A science textbook = หนังสือเรียนวิทยาศาสตร์)" },
+      { id: "p1_3", num: 3, dlg: ["A: ___ do you come to the library?", "B: Almost every week."], ch: ["How far", "How often", "How long", "How many"], ans: [1], ex: "ตอบ <b>How often</b> เพราะคำตอบบอกความถี่ (Almost every week = เกือบทุกสัปดาห์)" },
+      { id: "p1_4", num: 4, dlg: ["A: ___ book list are you using?", "B: The teacher's list."], ch: ["Who", "Which", "Whose", "Where"], ans: [2], ex: "ตอบ <b>Whose</b> (ของใคร) เพราะคำตอบแสดงความเป็นเจ้าของด้วย 's (The teacher's list = รายชื่อหนังสือของคุณครู)" },
+      { id: "p1_5", num: 5, dlg: ["A: ___ topic do you need?", "B: Human biology."], ch: ["When", "Who", "Which", "What"], ans: [2, 3], note: "ข้อนี้ใช้ได้ทั้ง Which (เลือกหัวข้อไหนจากรายการ) และ What (ต้องการหัวข้ออะไร)", ex: "ตอบได้ทั้ง <b>Which</b> และ <b>What</b>: <b>Which topic</b> ใช้เมื่อเลือกจากรายการหัวข้อที่มีให้ ส่วน <b>What topic</b> ใช้ถามทั่วไปว่าต้องการหัวข้ออะไร" },
+      { id: "p1_6", num: 6, dlg: ["Q: ___ are in the box?", "A: Some books."], ch: ["When", "Why", "Where", "What"], ans: [3], ex: "ตอบ <b>What</b> เพราะถามว่าอะไรอยู่ในกล่อง (Some books = หนังสือบางเล่ม)" },
+      { id: "p1_7", num: 7, dlg: ["Q: ___ car is that?", "A: It's Jack's."], ch: ["Where", "Whose", "What", "How"], ans: [1], ex: "ตอบ <b>Whose</b> เพราะคำตอบแสดงความเป็นเจ้าของ (It's Jack's = ของแจ็ค)" },
+      { id: "p1_8", num: 8, dlg: ["Q: ___ food does he like?", "A: He likes pizza."], ch: ["Who", "What", "When", "Where"], ans: [1], ex: "ตอบ <b>What</b> เพราะถามว่าเขาชอบอาหารอะไร (pizza)" },
+      { id: "p1_9", num: 9, dlg: ["Q: ___ is it from here to the hospital?", "A: 5 miles."], ch: ["How often", "How much", "How long", "How far"], ans: [3], ex: "ตอบ <b>How far</b> เพราะคำตอบบอกระยะทาง (5 miles = 5 ไมล์)" },
+      { id: "p1_10", num: 10, dlg: ["Q: ___ do they have dinner together?", "A: Twice a week."], ch: ["How often", "How far", "How many", "How"], ans: [0], ex: "ตอบ <b>How often</b> เพราะคำตอบบอกความถี่ (Twice a week = สัปดาห์ละ 2 ครั้ง)" },
+      { id: "p1_11", num: 11, dlg: ["Q: ___ does he call his aunt?", "A: Once a month."], ch: ["Why", "Who", "How much", "How often"], ans: [3], ex: "ตอบ <b>How often</b> เพราะคำตอบบอกความถี่ (Once a month = เดือนละครั้ง)" },
+      { id: "p1_12", num: 12, dlg: ["Q: ___ can drive a lorry?", "A: Tom can."], ch: ["How", "How often", "Who", "Where"], ans: [2], ex: "ตอบ <b>Who</b> เพราะถามหาบุคคล (Tom)" },
+      { id: "p1_13", num: 13, dlg: ["Q: ___ do you practice your powerful speech for debate club?", "A: I practice it every day for about two hours."], ch: ["How often", "How", "How far", "When"], ans: [0], ex: "ตอบ <b>How often</b> เพราะคำตอบบอกความถี่ (every day = ทุกวัน)" },
+      { id: "p1_14", num: 14, dlg: ["Q: ___ design did your art group choose for the project?", "A: We choose the one that uses wood and bright colors."], ch: ["When", "How", "How many", "Which"], ans: [3], ex: "ตอบ <b>Which</b> เพราะเป็นการเลือกแบบไหนจากหลายแบบ (the one that...)" },
+      { id: "p1_15", num: 15, dlg: ["Q: ___ is your father?"], ch: ["How", "Why", "Who", "What"], ans: [0, 2, 3], note: "ใบงานต้นฉบับไม่ได้พิมพ์บรรทัดคำตอบในข้อนี้ จึงสามารถตอบได้ 3 ข้อตามความหมาย", ex: "ใช้ได้ทั้ง <b>How</b> (คุณพ่อสบายดีไหม), <b>Who</b> (คุณพ่อคือใคร) และ <b>What</b> (คุณพ่อทำอาชีพอะไร) — ยกเว้น Why ที่ไม่ถูกไวยากรณ์" },
+      { id: "p1_16", num: 16, dlg: ["Q: ___ is your mother?", "A: She is fine."], ch: ["Why", "What", "How", "Who"], ans: [2], ex: "ตอบ <b>How</b> เพราะคำตอบคือ She is fine (ถามสารทุกข์สุกดิบ)" },
+      { id: "p1_17", num: 17, dlg: ["Q: ___ does it take to go there?", "A: 3 hours."], ch: ["How", "Why", "Who", "How long"], ans: [3], ex: "ตอบ <b>How long</b> เพราะคำตอบบอกระยะเวลา (3 hours = 3 ชั่วโมง)" },
+      { id: "p1_18", num: 18, dlg: ["Q: ___ does Dave work?", "A: At the AIA company."], ch: ["What", "Where", "Why", "How"], ans: [1], ex: "ตอบ <b>Where</b> เพราะคำตอบบอกสถานที่ (At the AIA company)" },
+      { id: "p1_19", num: 19, dlg: ["Q: ___ did you stay there?", "A: Two months."], ch: ["How often", "Why", "How long", "Why"], ans: [2], ex: "ตอบ <b>How long</b> เพราะคำตอบบอกระยะเวลา (Two months = 2 เดือน)" },
+      { id: "p1_20", num: 20, dlg: ["Q: ___ were you born?", "A: 5 March."], ch: ["Whose", "When", "What", "Which"], ans: [1], ex: "ตอบ <b>When</b> เพราะคำตอบบอกวันที่ (5 March)" },
+      { id: "p1_21", num: 21, dlg: ["Q: ___ sport does she like?", "A: She likes tennis."], ch: ["Why", "How", "What", "Who"], ans: [2], ex: "ตอบ <b>What</b> เพราะถามว่าชอบกีฬาอะไร (tennis)" },
+      { id: "p1_22", num: 22, dlg: ["Q: ___ car is clean?", "A: That car is David's."], ch: ["Why", "How", "Whose", "Who"], ans: [2], ex: "ตอบ <b>Whose</b> เพราะคำตอบแสดงความเป็นเจ้าของ (David's)" },
+      { id: "p1_23", num: 23, dlg: ["Q: ___ is in the box?", "A: An old book."], ch: ["Who", "Whose", "How", "What"], ans: [3], ex: "ตอบ <b>What</b> เพราะถามถึงสิ่งของ (An old book)" },
+      { id: "p1_24", num: 24, dlg: ["Q: ___ is the youngest in your family?", "A: Alice."], ch: ["What", "How", "Why", "Who"], ans: [3], ex: "ตอบ <b>Who</b> เพราะถามถึงบุคคล (Alice)" },
+      { id: "p1_25", num: 25, dlg: ["Q: ___ do they go to Korea?", "A: By air."], ch: ["How", "Why", "Who", "What"], ans: [0], ex: "ตอบ <b>How</b> เพราะถามวิธีการเดินทาง (By air = โดยเครื่องบิน)" },
+      { id: "p1_26", num: 26, dlg: ["Q: ___ were you at the bookshop?", "A: This morning."], ch: ["When", "How", "Where", "What"], ans: [0], ex: "ตอบ <b>When</b> เพราะคำตอบบอกเวลา (This morning = เช้านี้)" }
+    ]
+  },
+  {
+    id: "p2",
+    short: "Part 2: Make Questions",
+    title: "Part 2: Make Questions — แต่งประโยคคำถาม (10 ข้อ)",
+    desc: "แตะเรียงคำให้เป็นประโยคคำถามที่ถูกต้อง หรือสลับเป็นโหมดพิมพ์เองได้ (หน้า 3)",
+    color: "#7c3aed",
+    type: "makeq",
+    items: [
+      { id: "p2_1", num: 1, stmt: "George stayed in BKK for a few months.", start: "How long", tokens: ["did", "George", "stay", "in", "BKK", "?"], accept: ["How long did George stay in BKK?", "How long did George stay in BKK", "How long did George stay in Bangkok?", "How long did George stay in Bangkok"], ex: "<b>How long did George stay in BKK?</b> — เป็นอดีต (stayed) ใช้ did ช่วย แล้วเปลี่ยน stayed กลับเป็น V1 (stay)" },
+      { id: "p2_2", num: 2, stmt: "Paul went for a walk this morning.", start: "When", tokens: ["did", "Paul", "go", "for", "a", "walk", "?"], accept: ["When did Paul go for a walk?", "When did Paul go for a walk"], ex: "<b>When did Paul go for a walk?</b> — went เป็นอดีต ใช้ did ช่วย แล้วเปลี่ยน went กลับเป็น go" },
+      { id: "p2_3", num: 3, stmt: "The big round tables are in the kitchen.", start: "Where", tokens: ["are", "the", "big", "round", "tables", "?"], accept: ["Where are the big round tables?", "Where are the big round tables"], ex: "<b>Where are the big round tables?</b> — มี verb to be (are) อยู่แล้ว ย้าย are มาวางหน้าประธานได้เลย" },
+      { id: "p2_4", num: 4, stmt: "It rained heavily yesterday.", start: "How", tokens: ["did", "it", "rain", "yesterday", "?"], accept: ["How did it rain yesterday?", "How did it rain yesterday"], ex: "<b>How did it rain yesterday?</b> — ถามลักษณะฝนตก (ตัด heavily ออก) ใช้ did + rain (V1)" },
+      { id: "p2_5", num: 5, stmt: "They painted their house last month.", start: "When", tokens: ["did", "they", "paint", "their", "house", "?"], accept: ["When did they paint their house?", "When did they paint their house"], ex: "<b>When did they paint their house?</b> — ถามเวลา (ตัด last month ออก) ใช้ did + paint (V1)" },
+      { id: "p2_6", num: 6, stmt: "Tony has 3 brothers.", start: "How many", tokens: ["brothers", "does", "Tony", "have", "?"], accept: ["How many brothers does Tony have?", "How many brothers does Tony have"], ex: "<b>How many brothers does Tony have?</b> — หลัง How many ตามด้วยคำนามพหูพจน์ (brothers) + does (Present Simple ประธานเอกพจน์) + have" },
+      { id: "p2_7", num: 7, stmt: "Alan visited Japan 2 months ago.", start: "When", tokens: ["did", "Alan", "visit", "Japan", "?"], accept: ["When did Alan visit Japan?", "When did Alan visit Japan"], ex: "<b>When did Alan visit Japan?</b> — ถามเวลา (ตัด 2 months ago ออก) ใช้ did + visit (V1)" },
+      { id: "p2_8", num: 8, stmt: "That car is Bob's.", start: "Whose", tokens: ["car", "is", "that", "?"], accept: ["Whose car is that?", "Whose car is that", "Whose is that car?", "Whose is that car"], ex: "<b>Whose car is that?</b> — หลัง Whose ตามด้วยคำนาม (car) แล้วตามด้วย is that" },
+      { id: "p2_9", num: 9, stmt: "Alice bought a new car yesterday.", start: "What", tokens: ["did", "Alice", "buy", "yesterday", "?"], accept: ["What did Alice buy yesterday?", "What did Alice buy yesterday"], ex: "<b>What did Alice buy yesterday?</b> — bought เป็นอดีต ใช้ did + buy (V1) และตัด a new car ออก" },
+      { id: "p2_10", num: 10, stmt: "They clean their class in the morning.", start: "When", tokens: ["do", "they", "clean", "their", "class", "?"], accept: ["When do they clean their class?", "When do they clean their class"], ex: "<b>When do they clean their class?</b> — clean เป็น Present Simple ประธานพหูพจน์ (they) จึงใช้ do ช่วย" }
+    ]
+  },
+  {
+    id: "p3",
+    short: "Part 3: Prepositions",
+    title: "Part 3: Choose the best prepositions (10 ข้อ)",
+    desc: "เลือกคู่คำบุพบท (Prepositions) ให้ตรงความหมายทั้งสองช่องว่าง (หน้า 4)",
+    color: "#0f766e",
+    type: "mcq",
+    items: [
+      { id: "p3_1", num: 1, text: "The keys were ___ the lamp ___ the small table.", ch: ["with - between", "before - next to", "in front of - above", "between - behind"], ans: [2], ex: "ตอบ <b>in front of - above</b> เพราะบอกตำแหน่งได้ถูกต้อง (between ต้องใช้กับของ 2 สิ่ง และ before ใช้กับเวลา)" },
+      { id: "p3_2", num: 2, text: "I stood ___ the window ___ the long lecture.", ch: ["with - between", "next - during", "above - during", "between - behind"], ans: [1], note: "หมายเหตุ: ตามหลักไวยากรณ์คือ next to แต่ในใบงานพิมพ์เป็น next - during", ex: "ตอบ <b>next - during</b> (ยืนข้างหน้าต่าง ระหว่างการบรรยายอันยาวนาน)" },
+      { id: "p3_3", num: 3, text: "The plane flew ___ the clouds ___ the early morning flight.", ch: ["with - between", "before - next to", "above - during", "between - behind"], ans: [2], ex: "ตอบ <b>above - during</b> (เครื่องบินบินเหนือเมฆ ระหว่างเที่ยวบินเช้าตรู่)" },
+      { id: "p3_4", num: 4, text: "John hid ___ the tree ___ hearing strange footsteps.", ch: ["behind - after", "before - next to", "above - during", "between - behind"], ans: [0], ex: "ตอบ <b>behind - after</b> (จอห์นซ่อนหลังต้นไม้ หลังจากได้ยินเสียงฝีเท้าประหลาด)" },
+      { id: "p3_5", num: 5, text: "The cat slept ___ the piano ___ the living room door.", ch: ["with - between", "before - next to", "behind - next to", "between - before"], ans: [2], ex: "ตอบ <b>behind - next to</b> (แมวหลับอยู่หลังเปียโน ข้าง ๆ ประตูห้องนั่งเล่น)" },
+      { id: "p3_6", num: 6, text: "I finished my homework ___ dinner and sat ___ my sister.", ch: ["with - between", "before - next to", "above - during", "between - behind"], ans: [1], ex: "ตอบ <b>before - next to</b> (ทำการบ้านเสร็จก่อนอาหารเย็น และนั่งข้างน้องสาว/พี่สาว)" },
+      { id: "p3_7", num: 7, text: "Jim walked ___ his teammates ___ the big win.", ch: ["with - after", "before - next to", "above - during", "between - behind"], ans: [0], ex: "ตอบ <b>with - after</b> (จิมเดินไปกับเพื่อนร่วมทีม หลังจากชัยชนะครั้งใหญ่)" },
+      { id: "p3_8", num: 8, text: "She ran ___ the red cones ___ starting the main exercise.", ch: ["with - between", "before - next to", "above - during", "between - before"], ans: [3], ex: "ตอบ <b>between - before</b> (เธอวิ่งระหว่างกรวยสีแดง ก่อนเริ่มการออกกำลังกายหลัก)" },
+      { id: "p3_9", num: 9, text: "We had lunch ___ our cousins ___ leaving the park.", ch: ["with - before", "before - next to", "above - during", "between - behind"], ans: [0], ex: "ตอบ <b>with - before</b> (เรากินอาหารกลางวันกับลูกพี่ลูกน้อง ก่อนออกจากสวน)" },
+      { id: "p3_10", num: 10, text: "The dog slept ___ the radiator fan ___ the living room door.", ch: ["with - between", "before - next to", "above - next to", "between - behind"], ans: [2], ex: "ตอบ <b>above - next to</b> เป็นข้อเดียวที่ใช้คำบุพบทบอกสถานที่ถูกต้องทั้งสองตำแหน่ง" }
+    ]
+  },
+  {
+    id: "p4",
+    short: "Part 4: Conjunctions",
+    title: "Part 4: Choose the correct Conjunctions (10 ข้อ)",
+    desc: "เลือกคู่คำสันธาน (and, but, or, so, because) เชื่อมประโยคให้ได้ใจความ (หน้า 5)",
+    color: "#c2410c",
+    type: "mcq",
+    items: [
+      { id: "p4_1", num: 1, text: "She wanted to travel, ___ flights were too expensive, ___ she stayed home.", ch: ["and - because", "or - and", "and - or", "but - so"], ans: [3], ex: "ตอบ <b>but - so</b> (อยากไปเที่ยว <b>แต่</b>ค่าตั๋วแพงเกินไป <b>ดังนั้น</b>จึงอยู่บ้าน)" },
+      { id: "p4_2", num: 2, text: "We practice every day ___ we love music, ___ we want to improve.", ch: ["or - but", "but - because", "because - and", "and - because"], ans: [2], ex: "ตอบ <b>because - and</b> (ซ้อมทุกวัน<b>เพราะ</b>รักดนตรี <b>และ</b>ต้องการพัฒนา)" },
+      { id: "p4_3", num: 3, text: "You can choose tea ___ coffee, ___ both are freshly made.", ch: ["or - and", "but - because", "so - because", "because - and"], ans: [0], ex: "ตอบ <b>or - and</b> (เลือกชา<b>หรือ</b>กาแฟก็ได้ <b>และ</b>ทั้งสองอย่างชงสดใหม่)" },
+      { id: "p4_4", num: 4, text: "You can move with us ___ stay home, ___ it's your decision.", ch: ["because - and", "but - and", "or - because", "because - so"], ans: [2], ex: "ตอบ <b>or - because</b> (จะย้ายไปกับเรา<b>หรือ</b>อยู่บ้านก็ได้ <b>เพราะ</b>เป็นการตัดสินใจของคุณ)" },
+      { id: "p4_5", num: 5, text: "They cleaned the room ___ decorated it ___ the guests would feel welcome.", ch: ["and - so", "or - but", "because - or", "but - because"], ans: [0], ex: "ตอบ <b>and - so</b> (ทำความสะอาดห้อง<b>และ</b>ตกแต่งห้อง <b>เพื่อว่า/ดังนั้น</b>แขกจะได้รู้สึกอบอุ่น)" },
+      { id: "p4_6", num: 6, text: "I bought an umbrella ___ it looked cloudy, ___ it never rained.", ch: ["and - so", "or - but", "because - but", "and - because"], ans: [2], ex: "ตอบ <b>because - but</b> (ซื้อร่ม<b>เพราะ</b>ท้องฟ้ามีเมฆมาก <b>แต่</b>ฝนกลับไม่ตกเลย)" },
+      { id: "p4_7", num: 7, text: "I wanted to sleep in ___ my alarm went off early, ___ I woke up.", ch: ["so - and", "but - so", "or - and", "because - or"], ans: [1], ex: "ตอบ <b>but - so</b> (อยากนอนตื่นสาย <b>แต่</b>นาฬิกาปลุกดังเร็ว <b>ดังนั้น</b>ฉันจึงตื่น)" },
+      { id: "p4_8", num: 8, text: "We can play outside ___ we can stay inside, ___ choose quickly.", ch: ["and - because", "but - and", "or - so", "because - but"], ans: [2], ex: "ตอบ <b>or - so</b> (เล่นข้างนอก<b>หรือ</b>อยู่ข้างในก็ได้ <b>ดังนั้น</b>รีบเลือกนะ)" },
+      { id: "p4_9", num: 9, text: "She saved her money ___ she could buy a new bike, ___ it was sold out.", ch: ["and - because", "so - but", "or - and", "because - or"], ans: [1], ex: "ตอบ <b>so - but</b> (เก็บเงิน<b>เพื่อจะได้</b>ซื้อจักรยานใหม่ <b>แต่</b>มันขายหมดแล้ว)" },
+      { id: "p4_10", num: 10, text: "Paul read the book ___ watched the movie, ___ he loved the story.", ch: ["and - because", "so - but", "or - and", "because - or"], ans: [0], ex: "ตอบ <b>and - because</b> (พอลอ่านหนังสือ<b>และ</b>ดูหนัง <b>เพราะ</b>เขาชอบเรื่องนี้มาก)" }
+    ]
+  },
+  {
+    id: "p5",
+    short: "Part 5: Past Simple Sentences",
+    title: "Part 5: Past Simple Tense — เติมคำกริยาให้ถูกต้อง (20 ข้อ)",
+    desc: "เปลี่ยนคำกริยาในวงเล็บให้เป็น Past Simple (บอกเล่า V2 / ปฏิเสธ didn't + V1 / คำถาม Did + S + V1) (หน้า 6 บน)",
+    color: "#be123c",
+    type: "fill",
+    items: [
+      { id: "p5_1", num: 1, parts: ["Jenet ", " (wear) a new skirt to the party last night."], blanks: [["wore"]], ex: "<b>wore</b> — ช่อง 2 ของ wear คือ wore (last night = เมื่อคืน)" },
+      { id: "p5_2", num: 2, parts: ["They ", " (fly) to BKK an hour ago."], blanks: [["flew"]], ex: "<b>flew</b> — ช่อง 2 ของ fly คือ flew (an hour ago = 1 ชั่วโมงก่อน)" },
+      { id: "p5_3", num: 3, parts: ["I ", " (not be) here last month."], blanks: [["wasn't", "was not"]], ex: "<b>wasn't / was not</b> — ปฏิเสธของ be ในอดีตกับประธาน I ใช้ wasn't (was not)" },
+      { id: "p5_4", num: 4, parts: ["The workers ", " (build) the bridge in 2022."], blanks: [["built"]], ex: "<b>built</b> — ช่อง 2 ของ build คือ built (เปลี่ยน d เป็น t)" },
+      { id: "p5_5", num: 5, parts: ["They ", " (not go) to school yesterday."], blanks: [["didn't go", "did not go"]], ex: "<b>didn't go / did not go</b> — ปฏิเสธในอดีตใช้ didn't + V1 (go)" },
+      { id: "p5_6", num: 6, parts: ["Toby ", " (go) to bed late last night."], blanks: [["went"]], ex: "<b>went</b> — ช่อง 2 ของ go คือ went" },
+      { id: "p5_7", num: 7, parts: ["Dave ", " (work) at the office an hour ago."], blanks: [["worked"]], ex: "<b>worked</b> — กริยาปกติ (regular verb) เติม -ed" },
+      { id: "p5_8", num: 8, parts: ["Joe ", " (have) milk and toast for breakfast this morning."], blanks: [["had"]], ex: "<b>had</b> — ช่อง 2 ของ have คือ had" },
+      { id: "p5_9", num: 9, parts: ["We ", " (wear) white shirts to work all last week."], blanks: [["wore"]], ex: "<b>wore</b> — ช่อง 2 ของ wear คือ wore" },
+      { id: "p5_10", num: 10, parts: ["You ", " (play) tennis with them last Friday."], blanks: [["played"]], ex: "<b>played</b> — หน้า y เป็นสระ (a) เติม -ed ได้เลย" },
+      { id: "p5_11", num: 11, parts: ["We ", " (not enjoy) the movie because it was too long."], blanks: [["didn't enjoy", "did not enjoy"]], ex: "<b>didn't enjoy / did not enjoy</b> — ปฏิเสธใช้ didn't + V1 (enjoy)" },
+      { id: "p5_12", num: 12, parts: ["Where ", " you ", " (spend) your last summer holiday?"], blanks: [["did"], ["spend"]], ex: "<b>did ... spend</b> — ประโยคคำถาม Past Simple ใช้ did + ประธาน + V1 (spend)" },
+      { id: "p5_13", num: 13, parts: ["My old sister ", " (buy) a new pair of sneakers two weeks ago."], blanks: [["bought"]], ex: "<b>bought</b> — ช่อง 2 ของ buy คือ bought" },
+      { id: "p5_14", num: 14, parts: ["", " they ", " (play) tennis last Sunday?"], blanks: [["Did", "did"], ["play"]], ex: "<b>Did ... play</b> — ประโยคคำถามขึ้นต้นด้วย Did แล้วกริยาหลักกลับเป็น V1 (play)" },
+      { id: "p5_15", num: 15, parts: ["I ", " (not see) David at the canteen this morning."], blanks: [["didn't see", "did not see"]], ex: "<b>didn't see / did not see</b> — ปฏิเสธใช้ didn't + V1 (see)" },
+      { id: "p5_16", num: 16, parts: ["They ", " (not see) the movie last week."], blanks: [["didn't see", "did not see"]], ex: "<b>didn't see / did not see</b> — ปฏิเสธใช้ didn't + V1 (see)" },
+      { id: "p5_17", num: 17, parts: ["", " Alice ", " (bring) her camera to the trip?"], blanks: [["Did", "did"], ["bring"]], ex: "<b>Did ... bring</b> — ประโยคคำถามขึ้นต้นด้วย Did + ประธาน + V1 (bring)" },
+      { id: "p5_18", num: 18, parts: ["He ", " (not clean) his bedroom yesterday."], blanks: [["didn't clean", "did not clean"]], ex: "<b>didn't clean / did not clean</b> — ปฏิเสธใช้ didn't + V1 (clean)" },
+      { id: "p5_19", num: 19, parts: ["We ", " (visit) our aunt in the countryside last week."], blanks: [["visited"]], ex: "<b>visited</b> — กริยาปกติเติม -ed" },
+      { id: "p5_20", num: 20, parts: ["How many books ", " you ", " (read) last month?"], blanks: [["did"], ["read"]], ex: "<b>did ... read</b> — ประโยคคำถามใช้ did + you + V1 (read)" }
+    ]
+  },
+  {
+    id: "p6",
+    short: "Part 6: Verbs V1 → V2",
+    title: "Part 6: Put the correct verbs — กริยาช่อง 2 (24 ข้อ)",
+    desc: "พิมพ์รูป Past Simple (V2) ของคำกริยาแต่ละคำ แล้วกดตรวจทีละข้อหรือตรวจทั้งหมดพร้อมกัน (หน้า 6 ล่าง)",
+    color: "#0369a1",
+    type: "verbs",
+    items: [
+      { id: "p6_1", num: 1, v1: "finish", th: "ทำเสร็จ", v2: "finished", ex: "กริยาปกติ เติม -ed → <b>finished</b>" },
+      { id: "p6_2", num: 2, v1: "begin", th: "เริ่มต้น", v2: "began", ex: "เปลี่ยน i เป็น a → <b>began</b>" },
+      { id: "p6_3", num: 3, v1: "visit", th: "เยี่ยมชม", v2: "visited", ex: "กริยาปกติ เติม -ed → <b>visited</b>" },
+      { id: "p6_4", num: 4, v1: "meet", th: "พบ", v2: "met", ex: "ตัด e ออก 1 ตัว → <b>met</b>" },
+      { id: "p6_5", num: 5, v1: "teach", th: "สอน", v2: "taught", ex: "กริยาเปลี่ยนรูป → <b>taught</b>" },
+      { id: "p6_6", num: 6, v1: "make", th: "ทำ/สร้าง", v2: "made", ex: "เปลี่ยน k เป็น d → <b>made</b>" },
+      { id: "p6_7", num: 7, v1: "hide", th: "ซ่อน", v2: "hid", ex: "ตัด e ท้ายคำ → <b>hid</b>" },
+      { id: "p6_8", num: 8, v1: "wear", th: "สวมใส่", v2: "wore", ex: "กริยาเปลี่ยนรูป → <b>wore</b>" },
+      { id: "p6_9", num: 9, v1: "write", th: "เขียน", v2: "wrote", ex: "เปลี่ยน i เป็น o → <b>wrote</b>" },
+      { id: "p6_10", num: 10, v1: "break", th: "ทำแตก/หัก", v2: "broke", ex: "กริยาเปลี่ยนรูป → <b>broke</b>" },
+      { id: "p6_11", num: 11, v1: "build", th: "สร้าง", v2: "built", ex: "เปลี่ยน d เป็น t → <b>built</b>" },
+      { id: "p6_12", num: 12, v1: "leave", th: "ออกจาก/ทิ้งไว้", v2: "left", ex: "กริยาเปลี่ยนรูป → <b>left</b>" },
+      { id: "p6_13", num: 13, v1: "have", th: "มี", v2: "had", ex: "กริยาเปลี่ยนรูป → <b>had</b>" },
+      { id: "p6_14", num: 14, v1: "keep", th: "เก็บ/รักษา", v2: "kept", ex: "กริยาเปลี่ยนรูป → <b>kept</b>" },
+      { id: "p6_15", num: 15, v1: "cost", th: "มีราคา", v2: "cost", ex: "รูปเดิมทั้ง 3 ช่อง (cost-cost-cost) → <b>cost</b>" },
+      { id: "p6_16", num: 16, v1: "read", th: "อ่าน", v2: "read", ex: "สะกดเหมือนเดิม <b>read</b> (แต่ออกเสียงว่า เรด /red/)" },
+      { id: "p6_17", num: 17, v1: "ride", th: "ขี่", v2: "rode", ex: "เปลี่ยน i เป็น o → <b>rode</b>" },
+      { id: "p6_18", num: 18, v1: "drive", th: "ขับรถ", v2: "drove", ex: "เปลี่ยน i เป็น o → <b>drove</b>" },
+      { id: "p6_19", num: 19, v1: "study", th: "เรียน", v2: "studied", ex: "หน้า y เป็นพยัญชนะ เปลี่ยน y เป็น i แล้วเติม -ed → <b>studied</b>" },
+      { id: "p6_20", num: 20, v1: "work", th: "ทำงาน", v2: "worked", ex: "กริยาปกติ เติม -ed → <b>worked</b>" },
+      { id: "p6_21", num: 21, v1: "run", th: "วิ่ง", v2: "ran", ex: "เปลี่ยน u เป็น a → <b>ran</b>" },
+      { id: "p6_22", num: 22, v1: "do", th: "ทำ", v2: "did", ex: "กริยาเปลี่ยนรูป → <b>did</b>" },
+      { id: "p6_23", num: 23, v1: "eat", th: "กิน", v2: "ate", ex: "กริยาเปลี่ยนรูป → <b>ate</b>" },
+      { id: "p6_24", num: 24, v1: "cut", th: "ตัด", v2: "cut", ex: "รูปเดิมทั้ง 3 ช่อง (cut-cut-cut) → <b>cut</b>" }
+    ]
+  }
+];
+
+// State
+let state = loadState();
+let curPartId = state.curPartId || "p1";
+let viewMode = state.viewMode || "list"; // "list" | "focus"
+let filterMode = "all"; // "all" | "todo" | "wrong" | "right"
+let focusIdx = 0;
+let makeqInputMode = {}; // { [itemId]: "chips" | "type" }
+let makeqTray = {}; // { [itemId]: [tokenIndex, ...] }
+let makeqShuffled = {}; // deterministic shuffle per item
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { answers: {}, curPartId: "p1", viewMode: "list", theme: "" };
+}
+
+function saveState() {
+  state.curPartId = curPartId;
+  state.viewMode = viewMode;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function normalizeStr(s) {
+  return String(s || "")
+    .trim()
+    .replace(/[’‘`]/g, "'")
+    .replace(/\s+/g, " ")
+    .replace(/\s+\?/g, "?")
+    .toLowerCase();
+}
+
+function getShuffledIndices(item) {
+  if (!makeqShuffled[item.id]) {
+    const arr = item.tokens.map((_, i) => i);
+    // Deterministic Fisher-Yates seeded by item.id
+    let seed = 0;
+    for (let i = 0; i < item.id.length; i++) seed = (seed * 31 + item.id.charCodeAt(i)) >>> 0;
+    for (let i = arr.length - 1; i > 0; i--) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const j = seed % (i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    // Ensure not already in exact sorted order
+    if (arr.every((v, idx) => v === idx) && arr.length > 1) {
+      [arr[0], arr[1]] = [arr[1], arr[0]];
+    }
+    makeqShuffled[item.id] = arr;
+  }
+  return makeqShuffled[item.id];
+}
+
+function getPart(id) {
+  return PARTS.find(p => p.id === id) || PARTS[0];
+}
+
+function getPartStats(part) {
+  let right = 0, done = 0, wrong = 0;
+  for (const it of part.items) {
+    const a = state.answers[it.id];
+    if (a && a.checked) {
+      done++;
+      if (a.ok) right++;
+      else wrong++;
+    }
+  }
+  return { total: part.items.length, done, right, wrong };
+}
+
+function getTotalStats() {
+  let total = 0, done = 0, right = 0;
+  for (const p of PARTS) {
+    const s = getPartStats(p);
+    total += s.total;
+    done += s.done;
+    right += s.right;
+  }
+  return { total, done, right };
+}
+
+function applyTheme(t) {
+  const root = document.documentElement;
+  if (t === "dark" || t === "light") {
+    root.setAttribute("data-theme", t);
+  } else {
+    root.removeAttribute("data-theme");
+  }
+  const btn = document.getElementById("themeBtn");
+  const isDark = t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  btn.textContent = isDark ? "โหมดสว่าง" : "โหมดกลางคืน";
+}
+
+function updateHeaderAndBars() {
+  const tot = getTotalStats();
+  document.getElementById("totRight").textContent = tot.right;
+  const pctDone = Math.round((tot.done / tot.total) * 100);
+  document.getElementById("totMeta").textContent = `ทำไปแล้ว ${tot.done} / ${tot.total} ข้อ (${pctDone}%)`;
+  document.getElementById("totFill").style.width = `${(tot.right / tot.total) * 100}%`;
+
+  const grid = document.getElementById("partGrid");
+  grid.innerHTML = "";
+  for (const p of PARTS) {
+    const s = getPartStats(p);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pcard" + (p.id === curPartId ? " active" : "");
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", p.id === curPartId ? "true" : "false");
+    btn.style.setProperty("--pc", p.color);
+    btn.innerHTML = `
+      <div class="pt"><span>${p.short}</span><span>${s.right}/${s.total}</span></div>
+      <div class="ps">ทำแล้ว ${s.done}/${s.total} ข้อ${s.wrong ? ` · ผิด ${s.wrong}` : ""}</div>
+      <div class="pbar"><i style="width:${(s.right / s.total) * 100}%"></i></div>
+    `;
+    btn.addEventListener("click", () => {
+      curPartId = p.id;
+      filterMode = "all";
+      focusIdx = 0;
+      saveState();
+      renderAll();
+    });
+    grid.appendChild(btn);
+  }
+
+  const part = getPart(curPartId);
+  document.documentElement.style.setProperty("--c", part.color);
+  const ps = getPartStats(part);
+  document.getElementById("partRight").textContent = `${ps.right}/${ps.total}`;
+  document.getElementById("partMeta").textContent = `ทำแล้ว ${ps.done} / ${ps.total} ข้อ · ผิด ${ps.wrong} ข้อ`;
+  document.getElementById("partFill").style.width = `${(ps.right / ps.total) * 100}%`;
+
+  document.getElementById("modeListBtn").setAttribute("aria-pressed", viewMode === "list" ? "true" : "false");
+  document.getElementById("modeFocusBtn").setAttribute("aria-pressed", viewMode === "focus" ? "true" : "false");
+
+  // Update filter pills
+  document.querySelectorAll("#filterRow .fbtn").forEach(b => {
+    const f = b.dataset.f;
+    b.setAttribute("aria-pressed", f === filterMode ? "true" : "false");
+    if (f === "all") b.textContent = `ทั้งหมด (${ps.total})`;
+    if (f === "todo") b.textContent = `ยังไม่ทำ (${ps.total - ps.done})`;
+    if (f === "wrong") b.textContent = `ตอบผิด (${ps.wrong})`;
+    if (f === "right") b.textContent = `ตอบถูก (${ps.right})`;
+  });
+
+  const retryBtn = document.getElementById("retryWrongBtn");
+  retryBtn.disabled = ps.wrong === 0;
+  retryBtn.style.opacity = ps.wrong === 0 ? ".45" : "1";
+}
+
+function getFilteredItems(part) {
+  return part.items.filter(it => {
+    const a = state.answers[it.id];
+    if (filterMode === "todo") return !a || !a.checked;
+    if (filterMode === "wrong") return a && a.checked && !a.ok;
+    if (filterMode === "right") return a && a.checked && a.ok;
+    return true;
+  });
+}
+
+function renderAll() {
+  updateHeaderAndBars();
+  const part = getPart(curPartId);
+  document.getElementById("partTitle").textContent = part.title;
+  document.getElementById("partDesc").textContent = part.desc;
+
+  // Extra tools for Part 6 (Check all verbs button)
+  const extra = document.getElementById("partExtraTools");
+  extra.innerHTML = "";
+  if (part.type === "verbs") {
+    const checkAllBtn = document.createElement("button");
+    checkAllBtn.type = "button";
+    checkAllBtn.className = "btn-check";
+    checkAllBtn.textContent = "ตรวจคำตอบที่พิมพ์ทั้งหมด";
+    checkAllBtn.addEventListener("click", () => checkAllVerbs(part));
+    extra.appendChild(checkAllBtn);
+  }
+
+  const items = getFilteredItems(part);
+  const list = document.getElementById("qList");
+  const focusArea = document.getElementById("focusArea");
+  const summaryArea = document.getElementById("summaryArea");
+  list.innerHTML = "";
+  focusArea.innerHTML = "";
+
+  list.className = "qs";
+  if (viewMode === "focus") list.classList.add("single");
+  else if (part.type === "verbs") list.classList.add("verbs-grid");
+
+  if (items.length === 0) {
+    list.innerHTML = `<div class="empty-msg" style="grid-column:1/-1">ไม่มีข้อสอบในตัวกรองนี้</div>`;
+    renderSummary(part, summaryArea);
+    return;
+  }
+
+  if (viewMode === "focus") {
+    if (focusIdx >= items.length) focusIdx = items.length - 1;
+    if (focusIdx < 0) focusIdx = 0;
+    const it = items[focusIdx];
+    list.appendChild(renderItemCard(part, it));
+
+    // Focus navigation
+    const nav = document.createElement("div");
+    nav.className = "focus-nav";
+    nav.innerHTML = `
+      <button type="button" class="fnav-btn" id="prevBtn" ${focusIdx === 0 ? "disabled" : ""}>← ข้อก่อนหน้า</button>
+      <span class="m" style="color:var(--mut)">ข้อ ${focusIdx + 1} / ${items.length}</span>
+      <button type="button" class="fnav-btn primary" id="nextBtn" ${focusIdx === items.length - 1 ? "disabled" : ""}>ข้อถัดไป →</button>
+    `;
+    focusArea.appendChild(nav);
+    nav.querySelector("#prevBtn").addEventListener("click", () => { focusIdx--; renderAll(); });
+    nav.querySelector("#nextBtn").addEventListener("click", () => { focusIdx++; renderAll(); });
+
+    const dots = document.createElement("div");
+    dots.className = "dots";
+    items.forEach((item, idx) => {
+      const a = state.answers[item.id];
+      const d = document.createElement("button");
+      d.type = "button";
+      d.textContent = item.num;
+      if (idx === focusIdx) d.classList.add("cur");
+      if (a && a.checked) d.classList.add(a.ok ? "r" : "w");
+      d.addEventListener("click", () => { focusIdx = idx; renderAll(); });
+      dots.appendChild(d);
+    });
+    focusArea.appendChild(dots);
+  } else {
+    for (const it of items) {
+      list.appendChild(renderItemCard(part, it));
+    }
+  }
+
+  renderSummary(part, summaryArea);
+}
+
+function renderSummary(part, container) {
+  const s = getPartStats(part);
+  const idx = PARTS.findIndex(p => p.id === part.id);
+  const nextPart = PARTS[idx + 1];
+  let msg = "แตะทำข้อสอบให้ครบทุกข้อเพื่อดูสรุปคะแนนตอนนี้";
+  if (s.done === s.total) {
+    const pct = Math.round((s.right / s.total) * 100);
+    if (pct === 100) msg = "ยอดเยี่ยมมาก! ทำถูกครบ 100% ทุกข้อในตอนนี้เลย";
+    else if (pct >= 80) msg = `เก่งมาก! ได้ ${s.right}/${s.total} คะแนน (${pct}%) ลองกด "ทำข้อที่ผิดใหม่" เพื่อเก็บเต็ม`;
+    else msg = `ได้ ${s.right}/${s.total} คะแนน (${pct}%) ลองอ่านคำอธิบายแล้วกด "ทำข้อที่ผิดใหม่" ดูนะ`;
+  }
+  container.innerHTML = `
+    <div class="summary-box">
+      <div>
+        <h3>สรุป ${part.short}: ${s.right} / ${s.total} คะแนน</h3>
+        <p>${msg}</p>
+      </div>
+      <div class="act-row">
+        ${s.wrong > 0 ? `<button type="button" class="btn-sec" id="sumRetry">ทำข้อที่ผิดใหม่ (${s.wrong} ข้อ)</button>` : ""}
+        ${nextPart ? `<button type="button" class="btn-check" id="sumNext">ไปตอนถัดไป: ${nextPart.short} →</button>` : ""}
+      </div>
+    </div>
+  `;
+  const sr = container.querySelector("#sumRetry");
+  if (sr) sr.addEventListener("click", () => retryWrongInCurrentPart());
+  const sn = container.querySelector("#sumNext");
+  if (sn) sn.addEventListener("click", () => {
+    curPartId = nextPart.id;
+    filterMode = "all";
+    focusIdx = 0;
+    saveState();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+function renderItemCard(part, it) {
+  if (part.type === "mcq") return renderMcqCard(part, it);
+  if (part.type === "makeq") return renderMakeQCard(part, it);
+  if (part.type === "fill") return renderFillCard(part, it);
+  return renderVerbCard(part, it);
+}
+
+// 1. Multiple Choice Card (Parts 1, 3, 4)
+function renderMcqCard(part, it) {
+  const a = state.answers[it.id];
+  const li = document.createElement("li");
+  li.className = "q" + (a && a.checked ? (a.ok ? " right" : " wrong") : "");
+
+  // Format blanks
+  let chosenParts = null;
+  if (a && a.checked) {
+    chosenParts = it.ch[a.val].split(" - ");
+  }
+
+  let stemHtml = "";
+  if (it.dlg) {
+    stemHtml = `<div class="dlg">` + it.dlg.map(line => {
+      const m = line.match(/^([ABQ]:)\s*(.*)$/);
+      const prefix = m ? `<span class="spk">${m[1]}</span>` : "";
+      const body = (m ? m[2] : line).replace("___", `<span class="blank-slot">${chosenParts ? chosenParts[0] : "&nbsp;"}</span>`);
+      return `<div>${prefix}${body}</div>`;
+    }).join("") + `</div>`;
+  } else {
+    let bIdx = 0;
+    stemHtml = it.text.replace(/___/g, () => {
+      const fill = chosenParts ? (chosenParts[bIdx] || chosenParts[0]) : "&nbsp;";
+      bIdx++;
+      return `<span class="blank-slot">${fill}</span>`;
+    });
+  }
+
+  const labels = ["a", "b", "c", "d"];
+  li.innerHTML = `
+    <div class="q-head">
+      <span class="qnum">ข้อ ${it.num}</span>
+      <span class="qstatus">${a && a.checked ? (a.ok ? "ถูกต้อง ✓" : "ยังไม่ถูก ✗") : ""}</span>
+    </div>
+    <div class="q-stem">${stemHtml}</div>
+    ${it.note ? `<div class="note-pill">${it.note}</div>` : ""}
+    <div class="ch"></div>
+    ${a && a.checked ? `<div class="ex">${it.ex}</div>` : ""}
+  `;
+
+  const chBox = li.querySelector(".ch");
+  it.ch.forEach((choiceText, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.innerHTML = `<span class="lbl">${labels[idx]}</span><span>${choiceText}</span>`;
+    if (a && a.checked) {
+      btn.disabled = true;
+      if (it.ans.includes(idx)) btn.classList.add("ok");
+      else if (a.val === idx) btn.classList.add("no");
+    }
+    btn.addEventListener("click", () => {
+      const ok = it.ans.includes(idx);
+      state.answers[it.id] = { checked: true, ok, val: idx };
+      saveState();
+      renderAll();
+    });
+    chBox.appendChild(btn);
+  });
+
+  return li;
+}
+
+// 2. Make Questions Card (Part 2 — Chips or Type)
+function renderMakeQCard(part, it) {
+  const a = state.answers[it.id];
+  const mode = makeqInputMode[it.id] || "chips";
+  if (!makeqTray[it.id]) makeqTray[it.id] = [];
+
+  const li = document.createElement("li");
+  li.className = "q" + (a && a.checked ? (a.ok ? " right" : " wrong") : "");
+
+  li.innerHTML = `
+    <div class="q-head">
+      <span class="qnum">ข้อ ${it.num}</span>
+      <div class="mode-mini">
+        <button type="button" data-m="chips" aria-pressed="${mode === "chips"}">แตะเรียงคำ</button>
+        <button type="button" data-m="type" aria-pressed="${mode === "type"}">พิมพ์เอง</button>
+      </div>
+    </div>
+    <div class="q-stem">
+      <div style="font-size:15px;color:var(--mut);margin-bottom:2px">ประโยคบอกเล่า:</div>
+      <div style="font-weight:700">${it.stmt}</div>
+    </div>
+    <div class="makeq-body"></div>
+    ${a && a.checked ? `<div class="ex">${a.ok ? "ถูกต้อง! " : `คำตอบที่ถูกต้อง: `} ${it.ex}</div>` : ""}
+  `;
+
+  li.querySelectorAll(".mode-mini button").forEach(b => {
+    b.addEventListener("click", () => {
+      makeqInputMode[it.id] = b.dataset.m;
+      renderAll();
+    });
+  });
+
+  const body = li.querySelector(".makeq-body");
+
+  if (mode === "chips") {
+    const tray = document.createElement("div");
+    tray.className = "build-tray";
+    const startSpan = document.createElement("span");
+    startSpan.className = "chip-fixed";
+    startSpan.textContent = it.start;
+    tray.appendChild(startSpan);
+
+    const chosenIdxs = makeqTray[it.id];
+    chosenIdxs.forEach((tokIdx, pos) => {
+      const c = document.createElement("button");
+      c.type = "button";
+      c.className = "chip in-tray";
+      c.textContent = it.tokens[tokIdx];
+      c.disabled = !!(a && a.checked);
+      c.addEventListener("click", () => {
+        makeqTray[it.id].splice(pos, 1);
+        renderAll();
+      });
+      tray.appendChild(c);
+    });
+    body.appendChild(tray);
+
+    if (!a || !a.checked) {
+      const bank = document.createElement("div");
+      bank.className = "bank";
+      bank.style.marginTop = "10px";
+      getShuffledIndices(it).forEach(tokIdx => {
+        const c = document.createElement("button");
+        c.type = "button";
+        c.className = "chip" + (chosenIdxs.includes(tokIdx) ? " used" : "");
+        c.textContent = it.tokens[tokIdx];
+        c.addEventListener("click", () => {
+          makeqTray[it.id].push(tokIdx);
+          renderAll();
+        });
+        bank.appendChild(c);
+      });
+      body.appendChild(bank);
+
+      const acts = document.createElement("div");
+      acts.className = "act-row";
+      acts.style.marginTop = "12px";
+      acts.innerHTML = `
+        <button type="button" class="btn-check">ตรวจคำตอบ</button>
+        <button type="button" class="btn-sec">ล้างคำ</button>
+      `;
+      acts.querySelector(".btn-check").addEventListener("click", () => {
+        const built = it.start + " " + makeqTray[it.id].map(i => it.tokens[i]).join(" ");
+        const norm = normalizeStr(built);
+        const ok = it.accept.some(acc => normalizeStr(acc) === norm);
+        state.answers[it.id] = { checked: true, ok, val: built };
+        saveState();
+        renderAll();
+      });
+      acts.querySelector(".btn-sec").addEventListener("click", () => {
+        makeqTray[it.id] = [];
+        renderAll();
+      });
+      body.appendChild(acts);
+    } else if (!a.ok) {
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "btn-sec";
+      retry.style.marginTop = "10px";
+      retry.textContent = "ลองเรียงใหม่";
+      retry.addEventListener("click", () => {
+        delete state.answers[it.id];
+        makeqTray[it.id] = [];
+        saveState();
+        renderAll();
+      });
+      body.appendChild(retry);
+    }
+  } else {
+    // Typing mode
+    const row = document.createElement("div");
+    row.className = "text-row";
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.className = "ans-input";
+    inp.setAttribute("autocapitalize", "off");
+    inp.setAttribute("autocomplete", "off");
+    inp.setAttribute("autocorrect", "off");
+    inp.setAttribute("spellcheck", "false");
+    inp.placeholder = `${it.start} ...?`;
+    inp.value = (a && a.val) ? a.val : `${it.start} `;
+    inp.disabled = !!(a && a.checked);
+    row.appendChild(inp);
+
+    const acts = document.createElement("div");
+    acts.className = "act-row";
+    acts.style.marginTop = "10px";
+
+    if (!a || !a.checked) {
+      const chk = document.createElement("button");
+      chk.type = "button";
+      chk.className = "btn-check";
+      chk.textContent = "ตรวจคำตอบ";
+      const submit = () => {
+        const val = inp.value.trim();
+        if (!val) return;
+        const norm = normalizeStr(val);
+        const ok = it.accept.some(acc => normalizeStr(acc) === norm);
+        state.answers[it.id] = { checked: true, ok, val };
+        saveState();
+        renderAll();
+      };
+      chk.addEventListener("click", submit);
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+      acts.appendChild(chk);
+    } else if (!a.ok) {
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "btn-sec";
+      retry.textContent = "ลองพิมพ์ใหม่";
+      retry.addEventListener("click", () => {
+        delete state.answers[it.id];
+        saveState();
+        renderAll();
+      });
+      acts.appendChild(retry);
+    }
+    body.appendChild(row);
+    body.appendChild(acts);
+  }
+
+  return li;
+}
+
+// 3. Fill-in-the-blank Card (Part 5 — 1 or 2 inline inputs)
+function renderFillCard(part, it) {
+  const a = state.answers[it.id];
+  const li = document.createElement("li");
+  li.className = "q" + (a && a.checked ? (a.ok ? " right" : " wrong") : "");
+
+  li.innerHTML = `
+    <div class="q-head">
+      <span class="qnum">ข้อ ${it.num}</span>
+      <span class="qstatus">${a && a.checked ? (a.ok ? "ถูกต้อง ✓" : "ยังไม่ถูก ✗") : ""}</span>
+    </div>
+    <div class="q-stem"></div>
+    <div class="act-row"></div>
+    ${a && a.checked ? `<div class="ex">${a.ok ? "ถูกต้อง! " : "เฉลย: "}${it.ex}</div>` : ""}
+  `;
+
+  const stem = li.querySelector(".q-stem");
+  const inputs = [];
+  it.parts.forEach((seg, idx) => {
+    // Highlight (verb) hints nicely
+    const span = document.createElement("span");
+    span.innerHTML = seg.replace(/\(([^)]+)\)/g, `<span class="verb-hint">($1)</span>`);
+    stem.appendChild(span);
+
+    if (idx < it.blanks.length) {
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.className = "inline-input" + (it.blanks.length > 1 ? " short" : "");
+      inp.setAttribute("autocapitalize", "off");
+      inp.setAttribute("autocomplete", "off");
+      inp.setAttribute("autocorrect", "off");
+      inp.setAttribute("spellcheck", "false");
+      inp.placeholder = "...";
+      if (a && Array.isArray(a.val)) inp.value = a.val[idx] || "";
+      inp.disabled = !!(a && a.checked);
+      stem.appendChild(inp);
+      inputs.push(inp);
+    }
+  });
+
+  const acts = li.querySelector(".act-row");
+  if (!a || !a.checked) {
+    const chk = document.createElement("button");
+    chk.type = "button";
+    chk.className = "btn-check";
+    chk.textContent = "ตรวจคำตอบ";
+    const submit = () => {
+      const vals = inputs.map(i => i.value.trim());
+      if (vals.some(v => !v)) {
+        inputs.find(i => !i.value.trim()).focus();
+        return;
+      }
+      const ok = vals.every((v, i) => it.blanks[i].some(acc => normalizeStr(acc) === normalizeStr(v)));
+      state.answers[it.id] = { checked: true, ok, val: vals };
+      saveState();
+      renderAll();
+    };
+    chk.addEventListener("click", submit);
+    inputs.forEach((inp, i) => {
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          if (i < inputs.length - 1) inputs[i + 1].focus();
+          else submit();
+        }
+      });
+    });
+    acts.appendChild(chk);
+  } else if (!a.ok) {
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "btn-sec";
+    retry.textContent = "ลองพิมพ์ใหม่";
+    retry.addEventListener("click", () => {
+      delete state.answers[it.id];
+      saveState();
+      renderAll();
+    });
+    acts.appendChild(retry);
+  }
+
+  return li;
+}
+
+// 4. Verb Card (Part 6 — V1 -> V2)
+function renderVerbCard(part, it) {
+  const a = state.answers[it.id];
+  const li = document.createElement("li");
+  li.className = "vcard" + (a && a.checked ? (a.ok ? " right" : " wrong") : "");
+
+  li.innerHTML = `
+    <div class="vcard-top">
+      <div><span class="qnum" style="margin-right:6px">${it.num}</span><span class="v1-word">${it.v1}</span></div>
+      <span class="v1-th">${it.th}</span>
+    </div>
+    <div class="v-input-row">
+      <input type="text" class="ans-input" data-vid="${it.id}" placeholder="พิมพ์ V2..." autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">
+      <button type="button" class="btn-check">${a && a.checked && !a.ok ? "ใหม่" : "ตรวจ"}</button>
+    </div>
+    ${a && a.checked ? `<div class="ex">${a.ok ? "ถูก ✓ " : "เฉลย: "}${it.ex}</div>` : ""}
+  `;
+
+  const inp = li.querySelector("input");
+  const btn = li.querySelector("button");
+  if (a && a.val) inp.value = a.val;
+  if (a && a.checked) {
+    inp.disabled = true;
+    if (a.ok) btn.style.display = "none";
+  }
+
+  const submit = () => {
+    if (a && a.checked && !a.ok) {
+      delete state.answers[it.id];
+      saveState();
+      renderAll();
+      return;
+    }
+    const val = inp.value.trim();
+    if (!val) { inp.focus(); return; }
+    const ok = normalizeStr(val) === normalizeStr(it.v2);
+    state.answers[it.id] = { checked: true, ok, val };
+    saveState();
+    renderAll();
+  };
+
+  btn.addEventListener("click", submit);
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+
+  return li;
+}
+
+function checkAllVerbs(part) {
+  let changed = false;
+  document.querySelectorAll("input[data-vid]").forEach(inp => {
+    const id = inp.dataset.vid;
+    const val = inp.value.trim();
+    if (!val) return;
+    if (state.answers[id] && state.answers[id].checked) return;
+    const it = part.items.find(x => x.id === id);
+    if (!it) return;
+    const ok = normalizeStr(val) === normalizeStr(it.v2);
+    state.answers[id] = { checked: true, ok, val };
+    changed = true;
+  });
+  if (changed) {
+    saveState();
+    renderAll();
+  }
+}
+
+function retryWrongInCurrentPart() {
+  const part = getPart(curPartId);
+  for (const it of part.items) {
+    const a = state.answers[it.id];
+    if (a && a.checked && !a.ok) {
+      delete state.answers[it.id];
+      makeqTray[it.id] = [];
+    }
+  }
+  filterMode = "todo";
+  focusIdx = 0;
+  saveState();
+  renderAll();
+}
+
+// Global Controls
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+  state.theme = next;
+  applyTheme(next);
+  saveState();
+});
+
+document.getElementById("modeListBtn").addEventListener("click", () => {
+  viewMode = "list";
+  saveState();
+  renderAll();
+});
+
+document.getElementById("modeFocusBtn").addEventListener("click", () => {
+  viewMode = "focus";
+  focusIdx = 0;
+  saveState();
+  renderAll();
+});
+
+document.getElementById("retryWrongBtn").addEventListener("click", () => retryWrongInCurrentPart());
+
+document.getElementById("resetPartBtn").addEventListener("click", () => {
+  const part = getPart(curPartId);
+  if (!confirm(`ล้างคำตอบทั้งหมดใน ${part.short} เพื่อทำใหม่?`)) return;
+  for (const it of part.items) {
+    delete state.answers[it.id];
+    makeqTray[it.id] = [];
+  }
+  filterMode = "all";
+  focusIdx = 0;
+  saveState();
+  renderAll();
+});
+
+document.getElementById("resetAllBtn").addEventListener("click", () => {
+  if (!confirm("ล้างคำตอบทั้งหมดทุกตอน (100 ข้อ) เพื่อเริ่มใหม่?")) return;
+  state.answers = {};
+  makeqTray = {};
+  filterMode = "all";
+  focusIdx = 0;
+  saveState();
+  renderAll();
+});
+
+document.querySelectorAll("#filterRow .fbtn").forEach(b => {
+  b.addEventListener("click", () => {
+    filterMode = b.dataset.f;
+    focusIdx = 0;
+    renderAll();
+  });
+});
+
+// Init
+applyTheme(state.theme || "");
+renderAll();
+</script>
+</body>
+</html>
